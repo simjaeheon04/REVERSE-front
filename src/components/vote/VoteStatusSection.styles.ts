@@ -1,12 +1,11 @@
 import styled from "styled-components";
+import { buttonIcon } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 74px 20px 112px;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.04), transparent 32%),
-    linear-gradient(180deg, #252933 0%, #20242d 100%);
-  color: #ffffff;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -20,7 +19,7 @@ export const Header = styled.header`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 42px;
   font-weight: 800;
   line-height: 1;
@@ -30,40 +29,35 @@ export const Rule = styled.div`
   width: min(100%, 620px);
   height: 1px;
   margin: 38px auto 44px;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--site-border);
 `;
 
 export const Panel = styled.section`
   width: min(100%, 820px);
   margin: 0 auto;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: rgba(144, 141, 158, 0.7);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
 `;
 
 export const PanelInner = styled.div`
   position: relative;
   min-height: 390px;
   padding: 30px 34px 34px;
-  border: 1px solid rgba(255, 255, 255, 0.46);
+  border: 1px solid var(--site-border);
   box-sizing: border-box;
 `;
 
 export const CloseButton = styled.button`
+  ${buttonIcon}
   position: absolute;
   top: 2px;
   right: 8px;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
 `;
 
 export const VoteTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 22px;
   font-weight: 900;
 `;
@@ -71,7 +65,7 @@ export const VoteTitle = styled.h2`
 export const Underline = styled.div`
   height: 3px;
   margin: 22px 0 30px;
-  background: rgba(255, 255, 255, 0.74);
+  background: var(--site-border);
 `;
 
 export const ResultList = styled.div`
@@ -85,8 +79,8 @@ export const ResultRow = styled.div`
   display: grid;
   grid-template-columns: 132px 66px minmax(0, 1fr);
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
 
   @media (max-width: 720px) {
     grid-template-columns: 108px 56px minmax(0, 1fr);
@@ -104,8 +98,8 @@ export const OptionPill = styled.span`
   height: 30px;
   padding: 0 12px;
   border-radius: 12px;
-  background: rgba(234, 234, 240, 0.72);
-  color: #ffffff;
+  background: var(--site-highlight);
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 900;
   overflow: hidden;
@@ -119,8 +113,8 @@ export const Count = styled.span`
   display: flex;
   align-items: center;
   justify-content: center;
-  border-right: 1px solid rgba(255, 255, 255, 0.66);
-  color: #ffffff;
+  border-right: 1px solid var(--site-border);
+  color: var(--site-text);
   font-size: 15px;
   font-weight: 900;
 `;
@@ -140,13 +134,13 @@ export const Members = styled.div`
 `;
 
 export const EmptyText = styled.span`
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 800;
 `;
 
 export const AnonymousText = styled.span`
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 900;
 `;
@@ -155,7 +149,7 @@ export const Member = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 800;
 `;
@@ -163,9 +157,9 @@ export const Member = styled.span`
 export const AvatarImage = styled.img`
   width: 28px;
   height: 28px;
-  border: 2px solid rgba(255, 255, 255, 0.84);
+  border: 2px solid var(--site-border);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--site-surface);
   box-sizing: border-box;
   object-fit: cover;
 `;
@@ -175,7 +169,7 @@ export const StateMessage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 800;
 `;

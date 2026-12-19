@@ -4,7 +4,7 @@ export const Page = styled.main`
   min-height: calc(100vh - 70px);
   display: flex;
   flex-direction: column;
-  background: #20242d;
+  background: var(--site-background);
 `;
 
 export const CompleteSection = styled.section`
@@ -14,9 +14,7 @@ export const CompleteSection = styled.section`
   align-items: center;
   justify-content: center;
   padding: 96px 24px 120px;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(86, 96, 122, 0.18), transparent 32%),
-    linear-gradient(180deg, #252936 0%, #1e222c 100%);
+  background: var(--site-background);
 `;
 
 export const Content = styled.div`
@@ -40,7 +38,7 @@ export const LogoImage = styled.img`
 
 export const Message = styled.p`
   margin: 54px 0 0;
-  color: #b8c4df;
+  color: var(--site-muted);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.5;
@@ -48,7 +46,7 @@ export const Message = styled.p`
 
 export const Description = styled.p`
   margin: 34px 0 0;
-  color: #b8c4df;
+  color: var(--site-muted);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.65;

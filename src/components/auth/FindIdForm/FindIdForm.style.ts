@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { buttonPrimary } from "../../../styles/buttonStyles";
 
 export const Message = styled.p<{ $type?: "error" | "success" }>`
   margin: 14px 0 0;
@@ -8,10 +9,10 @@ export const Message = styled.p<{ $type?: "error" | "success" }>`
 
   color: ${({ $type }) =>
     $type === "error"
-      ? "#ff7b7b"
+      ? "var(--site-error)"
       : $type === "success"
-      ? "#7ea6ff"
-      : "rgba(255,255,255,0.7)"};
+      ? "var(--site-accent)"
+      : "var(--site-muted)"};
 `;
 
 export const ModalOverlay = styled.div`
@@ -21,7 +22,7 @@ export const ModalOverlay = styled.div`
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(17, 20, 28, 0.52);
+  background: var(--site-surface);
 `;
 
 export const ModalCard = styled.div`
@@ -63,17 +64,6 @@ export const FoundUserId = styled.p`
 `;
 
 export const ModalConfirmButton = styled.button`
+  ${buttonPrimary}
   width: 100%;
-  height: 42px;
-  border: none;
-  border-radius: 10px;
-  background: #bac2ea;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-
-  &:hover {
-    background: #aeb8dc;
-  }
 `;

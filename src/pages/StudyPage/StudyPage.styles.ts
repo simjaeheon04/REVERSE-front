@@ -1,12 +1,11 @@
 import styled from "styled-components";
+import { buttonPrimary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 42px 24px 0;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.05), transparent 34%),
-    linear-gradient(180deg, #282c36 0%, #20242d 100%);
-  color: #f7f7fb;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -20,7 +19,7 @@ export const Hero = styled.header`
 
 export const Eyebrow = styled.p`
   margin: 0 0 6px;
-  color: #ffffff;
+  color: var(--site-text);
   font-family: "Jersey 25", "Noto Sans KR", sans-serif;
   font-size: 26px;
   line-height: 1;
@@ -29,7 +28,7 @@ export const Eyebrow = styled.p`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #d7d8ef;
+  color: var(--site-text);
   font-family: "Jersey 25", "Noto Sans KR", sans-serif;
   font-size: clamp(58px, 8vw, 86px);
   font-weight: 400;
@@ -60,10 +59,10 @@ export const SemesterButton = styled.button`
   width: 100%;
   height: 38px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--site-border);
   border-radius: 999px;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 700;
   outline: none;
@@ -76,9 +75,9 @@ export const SemesterMenu = styled.div`
   left: 50%;
   width: 112px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--site-border);
   border-radius: 8px;
-  background: rgba(226, 228, 235, 0.92);
+  background: var(--site-highlight);
   transform: translateX(-50%);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
 `;
@@ -90,7 +89,7 @@ export const SemesterOption = styled.button`
   border: none;
   border-bottom: 1px solid rgba(62, 66, 78, 0.14);
   background: transparent;
-  color: #575c68;
+  color: var(--site-text);
   font-size: 11px;
   font-weight: 800;
   text-align: left;
@@ -112,7 +111,7 @@ export const SearchBox = styled.label`
   height: 40px;
   padding: 0 16px 0 22px;
   border-radius: 999px;
-  background: #f0edf6;
+  background: var(--site-surface);
 `;
 
 export const SearchInput = styled.input`
@@ -120,13 +119,13 @@ export const SearchInput = styled.input`
   min-width: 0;
   border: none;
   background: transparent;
-  color: #4d5060;
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 600;
   outline: none;
 
   &::placeholder {
-    color: #aaa8b4;
+    color: var(--site-muted);
   }
 `;
 
@@ -137,9 +136,9 @@ export const SearchIcon = styled.span`
   align-items: center;
   justify-content: center;
   margin-left: 10px;
-  border: 1px solid #4d5060;
+  border: 1px solid var(--site-text);
   border-radius: 999px;
-  color: #4d5060;
+  color: var(--site-text);
   font-size: 10px;
   font-weight: 900;
 `;
@@ -147,7 +146,7 @@ export const SearchIcon = styled.span`
 export const Divider = styled.div`
   height: 1px;
   margin: 40px 0 22px;
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--site-border);
 `;
 
 export const ContentArea = styled.section`
@@ -177,7 +176,7 @@ export const StudyCard = styled.button`
   padding: 0;
   border: none;
   border-radius: 10px;
-  background: #5a5f69;
+  background: var(--site-highlight);
   text-align: left;
   cursor: pointer;
   box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
@@ -201,12 +200,12 @@ export const StudyImage = styled.img`
 export const StudyInfo = styled.div`
   min-height: 48px;
   padding: 12px 16px;
-  background: rgba(94, 99, 110, 0.96);
+  background: var(--site-surface);
 `;
 
 export const StudyTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-family: "Jersey 25", "Noto Sans KR", sans-serif;
   font-size: 20px;
   font-weight: 400;
@@ -216,7 +215,7 @@ export const StudyTitle = styled.h2`
 
 export const StudySummary = styled.p`
   margin: 6px 0 0;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--site-muted);
   font-size: 11px;
   line-height: 1.35;
 `;
@@ -227,7 +226,7 @@ export const EmptyState = styled.div`
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #ffffff;
+  color: var(--site-text);
 `;
 
 export const EmptyIcon = styled.span`
@@ -236,7 +235,7 @@ export const EmptyIcon = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #ffffff;
+  border: 1px solid var(--site-border);
   border-radius: 999px;
   font-size: 12px;
   font-weight: 900;
@@ -244,7 +243,7 @@ export const EmptyIcon = styled.span`
 
 export const EmptyText = styled.p`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 700;
 `;
@@ -255,7 +254,7 @@ export const Pagination = styled.nav`
   align-items: center;
   gap: 12px;
   margin-top: 34px;
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--site-muted);
   font-size: 11px;
 `;
 
@@ -264,23 +263,16 @@ export const PageButton = styled.button<{ $active?: boolean }>`
   height: 18px;
   border: none;
   background: transparent;
-  color: ${({ $active }) => ($active ? "#ffffff" : "rgba(255, 255, 255, 0.62)")};
+  color: ${({ $active }) => ($active ? "var(--site-text)" : "var(--site-muted)")};
   font-size: 11px;
   font-weight: ${({ $active }) => ($active ? 800 : 600)};
   cursor: pointer;
 `;
 
 export const WriteButton = styled.button`
+  ${buttonPrimary}
   position: absolute;
   right: 8px;
   bottom: 8px;
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
+  width: auto;
 `;

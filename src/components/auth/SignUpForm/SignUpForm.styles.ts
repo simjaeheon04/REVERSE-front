@@ -1,78 +1,55 @@
 import styled from "styled-components";
+import { buttonPrimary } from "../../../styles/buttonStyles";
 
-export const TermsSection = styled.section`
-  margin-top: 50px;
+export const FieldGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
 `;
 
-export const TermsTitle = styled.h2`
-  margin: 0 0 14px;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 500;
+export const FormSection = styled.section`
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--site-border);
+`;
+
+export const SectionTitle = styled.h2`
+  font-size: 16px;
+  font-weight: 650;
 `;
 
 export const TermsList = styled.div`
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 10px;
+  > label {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--site-border);
+    font-weight: 650;
+  }
 `;
 
 export const TermsGroup = styled.div`
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 10px;
-  padding-left: 28px;
 `;
 
 export const CheckItem = styled.label`
   display: flex;
   align-items: center;
+  min-height: 26px;
   gap: 10px;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 300;
+  font-size: 13px;
   cursor: pointer;
-
   input {
-    width: 13px;
-    height: 13px;
-    appearance: none;
-    border: 1px solid #ffffffa2;
-    border-radius: 2px;
-    background: transparent;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    accent-color: var(--site-text);
     cursor: pointer;
-    display: inline-block;
   }
-
-  input:checked {
-    background-color: #7a7a7a;
-    border-color: #7a7a7a;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8' fill='none'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 10px 8px;
-  }
-
-  span {
-    line-height: 1.4;
-  }
-
-  @media (max-width: 768px) {
-    align-items: flex-start;
-    font-size: 13px;
-  }
-`;
-
-export const Message = styled.p<{ $type?: "error" | "success" }>`
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: ${({ $type }) =>
-    $type === "error"
-      ? "#ff7b7b"
-      : $type === "success"
-      ? "#7ea6ff"
-    : "rgba(255,255,255,0.7)"};
 `;
 
 export const ModalOverlay = styled.div`
@@ -82,22 +59,22 @@ export const ModalOverlay = styled.div`
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(17, 20, 28, 0.52);
+  background: rgb(38 70 83 / 52%);
 `;
 
 export const ModalCard = styled.div`
   width: min(100%, 360px);
   padding: 30px 28px 26px;
   border-radius: 14px;
-  background: #ffffff;
-  color: #222631;
+  background: var(--site-background);
+  color: var(--site-text);
   text-align: center;
   box-shadow: 0 22px 46px rgba(0, 0, 0, 0.28);
 `;
 
 export const ModalTitle = styled.h2`
   margin: 0;
-  color: #252936;
+  color: var(--site-text);
   font-size: 20px;
   font-weight: 800;
   line-height: 1.35;
@@ -105,24 +82,13 @@ export const ModalTitle = styled.h2`
 
 export const ModalText = styled.p`
   margin: 12px 0 24px;
-  color: rgba(37, 41, 54, 0.68);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
 `;
 
 export const ModalConfirmButton = styled.button`
+  ${buttonPrimary}
   width: 100%;
-  height: 42px;
-  border: none;
-  border-radius: 10px;
-  background: #bac2ea;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-
-  &:hover {
-    background: #aeb8dc;
-  }
 `;

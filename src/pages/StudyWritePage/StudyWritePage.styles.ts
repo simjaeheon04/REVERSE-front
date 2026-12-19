@@ -1,12 +1,11 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 54px 24px 72px;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.045), transparent 34%),
-    linear-gradient(180deg, #2a2e38 0%, #20242d 100%);
-  color: #ffffff;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -16,7 +15,7 @@ export const Inner = styled.div`
 
 export const Title = styled.h1`
   margin: 0 0 34px;
-  color: #d7d8ef;
+  color: var(--site-text);
   font-family: "Jersey 25", "Noto Sans KR", sans-serif;
   font-size: clamp(54px, 7vw, 78px);
   font-weight: 400;
@@ -38,7 +37,7 @@ export const SectionTitle = styled.h2`
   z-index: 1;
   width: fit-content;
   margin: 0 0 -2px;
-  color: #ffffff;
+  color: var(--site-text);
   font-family: "Jersey 25", "Noto Sans KR", sans-serif;
   font-size: 32px;
   font-weight: 400;
@@ -59,9 +58,9 @@ export const SectionTitle = styled.h2`
 export const Box = styled.div`
   min-height: 520px;
   padding: 44px 36px 38px;
-  border: 2px solid rgba(255, 255, 255, 0.68);
+  border: 2px solid var(--site-border);
   border-radius: 4px;
-  background: rgba(130, 135, 146, 0.42);
+  background: var(--site-surface);
 `;
 
 export const CurriculumBox = styled(Box)`
@@ -85,7 +84,7 @@ export const FieldRow = styled.div`
 `;
 
 export const Label = styled.label`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 900;
   line-height: 1.35;
@@ -95,15 +94,15 @@ export const Input = styled.input`
   width: 100%;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--site-border);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 13px;
   outline: none;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.58);
+    color: var(--site-muted);
   }
 `;
 
@@ -111,17 +110,17 @@ export const TextArea = styled.textarea`
   width: 100%;
   min-height: 66px;
   padding: 9px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--site-border);
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 13px;
   line-height: 1.45;
   resize: vertical;
   outline: none;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.58);
+    color: var(--site-muted);
   }
 `;
 
@@ -139,10 +138,10 @@ export const Select = styled.select`
   width: 100%;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  border: 1px solid var(--site-border);
   border-radius: 2px;
-  background: rgba(72, 77, 88, 0.72);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 12px;
   outline: none;
 
@@ -165,26 +164,20 @@ export const CurriculumRow = styled.div`
 `;
 
 export const WeekLabel = styled.span`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 900;
 `;
 
 export const AddButton = styled.button`
+  ${buttonSecondary}
   width: 46px;
-  height: 24px;
   margin-top: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 12px;
-  cursor: pointer;
 `;
 
 export const ErrorText = styled.p`
   margin: 0;
-  color: #ffb0b0;
+  color: var(--site-error);
   font-size: 13px;
   font-weight: 700;
   text-align: center;
@@ -198,25 +191,11 @@ export const ActionRow = styled.div`
 `;
 
 export const SubmitButton = styled.button`
+  ${buttonPrimary}
   width: 210px;
-  height: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.56);
-  border-radius: 3px;
-  background: rgba(48, 48, 48, 0.72);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
 `;
 
 export const CancelButton = styled.button`
+  ${buttonSecondary}
   width: 86px;
-  height: 34px;
-  border: none;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.72);
-  color: #30343c;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
 `;

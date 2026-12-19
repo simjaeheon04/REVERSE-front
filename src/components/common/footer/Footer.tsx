@@ -1,79 +1,53 @@
+import { SiteWordmark } from "../SiteWordmark";
 import * as S from "./Footer.styles";
-import footerLogo from "../../../assets/logos/Logo_5.png";
 
-const footerMenus = ["About Us", "활동 및 참여", "정보 및 교류", "게시판"];
-
-const footerPolicies = [
-  "Privacy Policy",
-  "Terms of Service",
-  "Cookies Settings",
+const footerMenus = [
+  { label: "Projects", href: "/#project-intro" },
+  { label: "Our Team", href: "/#officer-intro" },
+  { label: "Club Guidelines", href: "/#regulations" },
 ];
 
-export default function Footer() {
+export default function Footer({ compact = false }: { compact?: boolean }) {
   return (
     <S.Footer>
-      <S.Inner>
-        <S.TopRow>
-          <S.TopSpacer />
-
-          <S.Nav>
+      <S.Inner $compact={compact}>
+        <S.Brand href="/" aria-label="REVERSE 홈">
+          <SiteWordmark>REVERSE</SiteWordmark>
+        </S.Brand>
+        <S.CopyText>© REVERSE · Namseoul University</S.CopyText>
+        {!compact && (
+          <S.Nav aria-label="푸터 메뉴">
             {footerMenus.map((menu) => (
-              <S.NavButton key={menu} type='button'>
-                {menu}
-              </S.NavButton>
+              <a key={menu.href} href={menu.href}>{menu.label}</a>
             ))}
           </S.Nav>
-
-          <S.IconButton
-            type='button'
-            aria-label='Instagram'
-            onClick={() =>
-              window.open("https://www.instagram.com/nsu_reverse/", "_blank")
-            }
+        )}
+        <S.ExternalLinks aria-label="공식 외부 링크">
+          <a
+            href="https://www.instagram.com/nsu_reverse/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="REVERSE 인스타그램 (새 탭)"
           >
-            <S.InstagramIcon viewBox='0 0 24 24' fill='none'>
-              <rect
-                x='5.25'
-                y='5.25'
-                width='13.5'
-                height='13.5'
-                rx='3.75'
-                stroke='currentColor'
-                strokeWidth='1.5'
-              />
-              <circle
-                cx='12'
-                cy='12'
-                r='3.2'
-                stroke='currentColor'
-                strokeWidth='1.5'
-              />
-              <circle cx='16.5' cy='7.5' r='1' fill='currentColor' />
-            </S.InstagramIcon>
-          </S.IconButton>
-        </S.TopRow>
-
-        <S.BottomBlock>
-          <S.BrandRow>
-            <S.LogoButton type='button' aria-label='REVERSE home'>
-              <S.LogoImage src={footerLogo} alt='REVERSE logo' />
-            </S.LogoButton>
-
-            <S.Divider />
-          </S.BrandRow>
-
-          <S.BottomRow>
-            <S.CopyText>© 2024 Relume. All rights reserved.</S.CopyText>
-
-            <S.PolicyList>
-              {footerPolicies.map((item) => (
-                <S.PolicyButton key={item} type='button'>
-                  {item}
-                </S.PolicyButton>
-              ))}
-            </S.PolicyList>
-          </S.BottomRow>
-        </S.BottomBlock>
+            <S.LinkIcon aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </S.LinkIcon>
+            Instagram
+          </a>
+          <a
+            href="https://nsu.ac.kr/?m1=home"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="남서울대학교 홈페이지 (새 탭)"
+          >
+            <S.LinkIcon aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m3 9 9-6 9 6H3ZM5 10v9m5-9v9m4-9v9m5-9v9M3 21h18" />
+            </S.LinkIcon>
+            남서울대학교
+          </a>
+        </S.ExternalLinks>
       </S.Inner>
     </S.Footer>
   );

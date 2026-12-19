@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import AuthShell from "../AuthShell/AuthShell";
+import PasswordInput from "../AccountEntry/PasswordInput";
+import { Status, TextLink } from "../AccountEntry/AccountEntry.styles";
 import * as C from "../FormField/AuthControls.styles";
 import FormField from "../FormField/FormField";
 import * as S from "./LoginForm.styles";
@@ -11,18 +12,12 @@ type LoginValues = {
 
 type LoginFormProps = {
   onSubmit: (values: LoginValues) => void | Promise<void>;
-  onClickSignUp?: () => void;
-  onClickFindId?: () => void;
-  onClickFindPassword?: () => void;
   isSubmitting?: boolean;
   submitError?: string | null;
 };
 
 export default function LoginForm({
   onSubmit,
-  onClickSignUp,
-  onClickFindId,
-  onClickFindPassword,
   isSubmitting = false,
   submitError = null,
 }: LoginFormProps) {
@@ -41,11 +36,11 @@ export default function LoginForm({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    await onSubmit(values);
+    if (!isSubmitting) await onSubmit(values);
   };
 
   return (
-    <AuthShell title="로그인">
+    <>
       <C.Form onSubmit={handleSubmit}>
         <FormField label="아이디" htmlFor="login-id">
           <C.Input
@@ -55,42 +50,35 @@ export default function LoginForm({
             value={values.id}
             onChange={handleChange("id")}
             autoComplete="username"
+            required
           />
         </FormField>
 
         <FormField label="비밀번호" htmlFor="login-password">
-          <C.Input
+          <PasswordInput
             id="login-password"
-            type="password"
             placeholder="비밀번호를 입력하세요."
             value={values.password}
             onChange={handleChange("password")}
             autoComplete="current-password"
+            required
           />
         </FormField>
+
+        <S.UtilityRow aria-label="계정 찾기">
+          <TextLink to="/find-id">아이디 찾기</TextLink>
+          <TextLink to="/find-password">비밀번호 찾기</TextLink>
+        </S.UtilityRow>
+
+        {submitError ? <Status $type="error" role="alert">{submitError}</Status> : null}
 
         <C.PrimaryButton type="submit" disabled={isSubmitting}>
           {isSubmitting ? "로그인 중..." : "로그인"}
         </C.PrimaryButton>
-
-        {submitError ? <S.ErrorText>{submitError}</S.ErrorText> : null}
-
-        <S.BottomText>
-          아직 회원이 아니신가요?
-          <C.TextButton type="button" onClick={onClickSignUp}>
-            [회원가입 하기]
-          </C.TextButton>
-        </S.BottomText>
-
-        <S.UtilityRow>
-          <S.UtilityButton type="button" onClick={onClickFindId}>
-            아이디 찾기
-          </S.UtilityButton>
-          <S.UtilityButton type="button" onClick={onClickFindPassword}>
-            비밀번호 찾기
-          </S.UtilityButton>
-        </S.UtilityRow>
       </C.Form>
-    </AuthShell>
+      <S.SignUpPrompt>
+        아직 회원이 아니신가요? <TextLink to="/signup">회원가입 →</TextLink>
+      </S.SignUpPrompt>
+    </>
   );
 }

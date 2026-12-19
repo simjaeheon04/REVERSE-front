@@ -1,323 +1,103 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  getBoardCategories,
-  getBoardErrorMessage,
-  getAllBoardPosts,
-  getMultiBoardPosts,
-  type AdminBoard,
-  type BoardPostDetail,
-  type BoardPostListItem,
-} from "../../services/boardApi";
+import { useState } from "react";
+import CommunityHeading from "./CommunityHeading";
+import BoardPostRow from "./BoardPostRow";
+import { useBoardList } from "../../hooks/useBoardList";
 import { useLoginRequiredNavigation } from "../../hooks/useLoginRequiredNavigation";
 import LoginRequiredModal from "../common/LoginRequiredModal/LoginRequiredModal";
+import {
+  getBoardPageNumbers, getPostCategory, getPostId,
+  type BoardSearchField, type BoardSearchQuery,
+} from "./boardListUtils";
 import * as S from "./BoardSection.styles";
 
-type SearchField = "제목" | "본문" | "작성자";
-
-const SEARCH_FIELDS: SearchField[] = ["제목", "본문", "작성자"];
-const AVATAR_COLORS = ["#8990a3", "#51a8ff", "#62c9e5", "#c8df3e", "#c69a58", "#ff6e57"];
-
-const getPostId = (post: BoardPostListItem) => post.postId || post.id;
-
-const getAuthor = (post: BoardPostListItem) =>
-  post.author ?? post.authorName ?? post.writerName ?? post.nickname ?? post.userId ?? "익명 회원";
-
-const formatDate = (date: string) => {
-  if (!date) {
-    return "";
-  }
-
-  return date.slice(0, 10).replaceAll("-", ".");
-};
-
-const matchesSearch = (post: BoardPostListItem, searchField: SearchField, keyword: string) => {
-  const normalizedKeyword = keyword.trim().toLowerCase();
-
-  if (!normalizedKeyword) {
-    return true;
-  }
-
-  if (searchField === "제목") {
-    return post.title.toLowerCase().includes(normalizedKeyword);
-  }
-
-  if (searchField === "본문") {
-    return (post.content ?? "").toLowerCase().includes(normalizedKeyword);
-  }
-
-  return getAuthor(post).toLowerCase().includes(normalizedKeyword);
-};
-
-const getPostCategory = (post: BoardPostListItem, boards: AdminBoard[]) => {
-  const matchedBoard = boards.find((board) => board.boardId === post.boardId);
-
-  if (matchedBoard) {
-    return matchedBoard.boardName;
-  }
-
-  if (typeof post.category === "string" && post.category.trim()) {
-    return post.category.trim();
-  }
-
-  return post.boardType ?? "";
-};
-
-const toBoardPostDetailFallback = (post: BoardPostListItem): BoardPostDetail => ({
-  id: getPostId(post),
-  boardId: post.boardId,
-  category: post.category,
-  title: post.title,
-  content: post.content ?? "",
-  userId: getAuthor(post),
-  createdAt: post.createdAt,
-  modifiedAt: null,
-  commentCount: post.commentCount,
-  likeCount: post.likeCount,
-  imageUrls: post.imageUrls,
-});
+const searchFields: Array<{ value: BoardSearchField; label: string }> = [
+  { value: "title", label: "제목" },
+  { value: "author", label: "작성자" },
+  { value: "content", label: "내용" },
+];
 
 export default function BoardSection() {
-  const navigate = useNavigate();
-  const { isLoginRequiredOpen, moveToLogin, navigateWithAuth } =
-    useLoginRequiredNavigation();
-  const [boards, setBoards] = useState<AdminBoard[]>([]);
+  const { isLoginRequiredOpen, moveToLogin, navigateWithAuth } = useLoginRequiredNavigation();
   const [activeBoardId, setActiveBoardId] = useState<number | null>(null);
-  const [searchField, setSearchField] = useState<SearchField>("제목");
+  const [searchField, setSearchField] = useState<BoardSearchField>("title");
   const [keyword, setKeyword] = useState("");
-  const [submittedKeyword, setSubmittedKeyword] = useState("");
+  const [query, setQuery] = useState<BoardSearchQuery>({ field: "title", keyword: "" });
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [posts, setPosts] = useState<BoardPostListItem[]>([]);
-  const [isLoadingBoards, setIsLoadingBoards] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [statusMessage, setStatusMessage] = useState("");
-
-  const filteredPosts = useMemo(() => {
-    return posts.filter((post) => matchesSearch(post, searchField, submittedKeyword));
-  }, [posts, searchField, submittedKeyword]);
-
-  const pages = useMemo(() => {
-    const visiblePages = Math.min(totalPages, 3);
-    return Array.from({ length: visiblePages }, (_, index) => index + 1);
-  }, [totalPages]);
-
-  useEffect(() => {
-    const fetchBoards = async () => {
-      try {
-        setIsLoadingBoards(true);
-        const result = await getBoardCategories();
-        setBoards(result);
-      } catch (error) {
-        console.warn("[board] category list failed", error);
-        setBoards([]);
-      } finally {
-        setIsLoadingBoards(false);
-      }
-    };
-
-    void fetchBoards();
-  }, []);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        setIsLoading(true);
-        setStatusMessage("");
-
-        const result =
-          activeBoardId === null
-            ? await getAllBoardPosts(currentPage - 1)
-            : await getMultiBoardPosts(activeBoardId, { page: currentPage - 1 });
-
-        setPosts(result.content);
-        setTotalPages(Math.max(1, result.totalPages || 1));
-        setStatusMessage(result.content.length ? "" : "게시글이 없습니다.");
-
-      } catch (error) {
-        console.error("board posts fetch failed", error);
-        setPosts([]);
-        setTotalPages(1);
-        setStatusMessage(getBoardErrorMessage(error, "게시글 목록을 불러오지 못했습니다."));
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    void fetchPosts();
-  }, [activeBoardId, currentPage]);
-
-  const handleBoardChange = (boardId: number | null) => {
-    setActiveBoardId(boardId);
-    setCurrentPage(1);
-  };
-
-  const handleSearch = () => {
-    setSubmittedKeyword(keyword);
-  };
+  const { boards, isLoadingBoards, categoryError, posts, totalCount, totalPages, isLoading, error, reload } = useBoardList(activeBoardId, currentPage, query);
+  const pages = getBoardPageNumbers(currentPage, totalPages);
+  const visiblePosts = [...posts].sort((a, b) => Number(!!b.isPinned) - Number(!!a.isPinned));
+  const changeBoard = (id: number | null) => { setActiveBoardId(id); setCurrentPage(1); };
 
   return (
     <>
-      <S.HeroSection>
-        <S.HeroOverlay />
-        <S.HeroTextWrap>
-          <S.HeroTitle>게시판</S.HeroTitle>
-          <S.HeroDesc>
-            리버스 게시판 페이지입니다. 자유롭게 소통하고 필요한 게시물을 확인할 수 있습니다.
-            <br />
-            자유롭게 글을 남겨 주세요.
-          </S.HeroDesc>
-        </S.HeroTextWrap>
-      </S.HeroSection>
-
-      <S.Section>
-        <S.Inner>
+      <S.Page>
+        <S.Section>
           <S.Toolbar>
-            <S.CategoryList aria-label="게시판 카테고리">
-              <S.CategoryButton
-                type="button"
-                $active={activeBoardId === null}
-                onClick={() => handleBoardChange(null)}
-              >
-                전체
-              </S.CategoryButton>
-              {isLoadingBoards ? (
-                <S.StatusText>게시판을 불러오는 중입니다.</S.StatusText>
-              ) : (
-                boards.map((board) => (
-                  <S.CategoryButton
-                    key={board.boardId}
-                    type="button"
-                    $active={activeBoardId === board.boardId}
-                    onClick={() => handleBoardChange(board.boardId)}
-                  >
-                    {board.boardName}
-                  </S.CategoryButton>
-                ))
-              )}
-            </S.CategoryList>
-
-            <S.SearchArea>
-              <S.Select
-                value={searchField}
-                onChange={(event) => setSearchField(event.target.value as SearchField)}
-                aria-label="검색 조건"
-              >
-                {SEARCH_FIELDS.map((field) => (
-                  <option key={field} value={field}>
-                    {field}
-                  </option>
-                ))}
+            <S.TitleGroup>
+              <CommunityHeading title="게시판" />
+              <S.Count aria-live="polite">{isLoading ? "목록을 불러오는 중" : error ? "게시글 목록" : `게시글 ${totalCount.toLocaleString()}개`}</S.Count>
+            </S.TitleGroup>
+            <S.SearchArea role="search" onSubmit={(event) => {
+              event.preventDefault();
+              setQuery({ field: searchField, keyword: keyword.trim() });
+              setCurrentPage(1);
+            }}>
+              <S.Select value={searchField} onChange={(event) => setSearchField(event.target.value as BoardSearchField)} aria-label="검색 기준">
+                {searchFields.map((field) => <option key={field.value} value={field.value}>{field.label}</option>)}
               </S.Select>
-
               <S.SearchBox>
-                <S.SearchInput
-                  value={keyword}
-                  onChange={(event) => setKeyword(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      handleSearch();
-                    }
-                  }}
-                  placeholder="search"
-                  aria-label="게시판 검색어"
-                />
-                <S.SearchButton type="button" onClick={handleSearch} aria-label="검색">
-                  <S.SearchIcon />
+                <S.SearchInput type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder="게시글 검색" aria-label="게시글 검색어" />
+                <S.SearchButton type="submit" aria-label="검색">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
                 </S.SearchButton>
               </S.SearchBox>
             </S.SearchArea>
+            <S.WriteButton type="button" onClick={() => navigateWithAuth("/board/write")}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              글쓰기
+            </S.WriteButton>
           </S.Toolbar>
-
-          <S.PostList>
-            {isLoading ? <S.StatusText>게시글을 불러오는 중입니다.</S.StatusText> : null}
-            {!isLoading && statusMessage ? <S.StatusText>{statusMessage}</S.StatusText> : null}
-            {!isLoading && !statusMessage && filteredPosts.length === 0 ? (
-              <S.StatusText>조건에 맞는 게시글이 없습니다.</S.StatusText>
-            ) : null}
-
-            {!isLoading &&
-              !statusMessage &&
-              filteredPosts.map((post, index) => {
-                const category = getPostCategory(post, boards);
-
-                return (
-                  <S.PostCard
-                    key={getPostId(post)}
-                    type="button"
-                    onClick={() =>
-                      navigate(`/board/${getPostId(post)}?boardId=${post.boardId ?? ""}`, {
-                        state: {
-                          boardPostFallback: toBoardPostDetailFallback(post),
-                        },
-                      })
-                    }
-                  >
-                    <S.PostInfo>
-                      <S.PostTitleRow>
-                        <S.PostTitle>{post.title}</S.PostTitle>
-                        {category ? <S.PostCategory>{category}</S.PostCategory> : null}
-                      </S.PostTitleRow>
-
-                      <S.MetaRow>
-                        <S.Avatar $color={AVATAR_COLORS[index % AVATAR_COLORS.length]}>
-                          {getAuthor(post).slice(0, 1)}
-                        </S.Avatar>
-                        <S.MetaText>
-                          <span>{getAuthor(post)}</span>
-                          <span>{formatDate(post.createdAt)}</span>
-                        </S.MetaText>
-                      </S.MetaRow>
-                    </S.PostInfo>
-
-                    <S.ApplyText>
-                      자세히 보기
-                      <S.Arrow aria-hidden="true" />
-                    </S.ApplyText>
-                  </S.PostCard>
-                );
-              })}
-          </S.PostList>
-
-          <S.Pagination aria-label="게시판 페이지">
-            <S.PageNavButton
-              type="button"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
+          <S.Filters>
+            <S.MobileCategory
+              aria-label="게시판 분류"
+              value={activeBoardId ?? ""}
+              onChange={(event) => changeBoard(event.target.value ? Number(event.target.value) : null)}
             >
-              Previous
-            </S.PageNavButton>
-            {pages.map((page) => (
-              <S.PageNumberButton
-                key={page}
-                type="button"
-                $active={currentPage === page}
-                onClick={() => setCurrentPage(page)}
-              >
-                {page}
-              </S.PageNumberButton>
-            ))}
-            {totalPages > 3 ? (
-              <>
-                <S.PageDots>...</S.PageDots>
-                <S.PageStaticNumber>{totalPages - 1}</S.PageStaticNumber>
-                <S.PageStaticNumber>{totalPages}</S.PageStaticNumber>
-              </>
-            ) : null}
-            <S.PageNavButton
-              type="button"
-              disabled={currentPage >= totalPages}
-              onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
-            >
-              Next
-            </S.PageNavButton>
-          </S.Pagination>
-
-          <S.WriteButton type="button" aria-label="게시글 작성" onClick={() => navigateWithAuth("/board/write")}>
-            <S.WriteIcon />
-          </S.WriteButton>
-        </S.Inner>
-      </S.Section>
+              <option value="">전체 게시판</option>
+              {boards.map((board) => (
+                <option key={board.boardId} value={board.boardId}>{board.boardName}</option>
+              ))}
+            </S.MobileCategory>
+            <S.CategoryList role="group" aria-label="게시판 분류">
+              <S.CategoryButton type="button" $active={activeBoardId === null} aria-pressed={activeBoardId === null} onClick={() => changeBoard(null)}>전체</S.CategoryButton>
+              {boards.map((board) => (
+                <S.CategoryButton key={board.boardId} type="button" $active={activeBoardId === board.boardId} aria-pressed={activeBoardId === board.boardId} onClick={() => changeBoard(board.boardId)}>{board.boardName}</S.CategoryButton>
+              ))}
+            </S.CategoryList>
+          </S.Filters>
+          {isLoadingBoards && <S.CategoryNote role="status">게시판 분류를 불러오는 중입니다.</S.CategoryNote>}
+          {categoryError && <S.CategoryNote role="alert">{categoryError}</S.CategoryNote>}
+          <S.Results aria-busy={isLoading}>
+            {isLoading ? <S.StatusText role="status">게시글을 불러오는 중입니다.</S.StatusText>
+              : error ? <S.StatusText role="alert"><p>{error}</p><S.RetryButton type="button" onClick={reload}>다시 시도</S.RetryButton></S.StatusText>
+                : posts.length === 0 ? <S.StatusText>{query.keyword ? "검색 결과가 없습니다." : "등록된 게시글이 없습니다."}</S.StatusText>
+                  : <S.PostList>
+                    {visiblePosts.map((post) => (
+                      <BoardPostRow key={getPostId(post)} post={post} category={getPostCategory(post, boards)} />
+                    ))}
+                  </S.PostList>}
+          </S.Results>
+          {!error && totalPages > 1 && (
+            <S.Pagination aria-label="게시판 페이지">
+              <S.PageNavButton type="button" disabled={isLoading || currentPage <= 1} onClick={() => setCurrentPage((page) => page - 1)} aria-label="이전 페이지">이전</S.PageNavButton>
+              {pages[0] > 1 && <><S.PageNumberButton type="button" $active={false} disabled={isLoading} onClick={() => setCurrentPage(1)}>1</S.PageNumberButton>{pages[0] > 2 && <S.PageDots aria-hidden="true">…</S.PageDots>}</>}
+              {pages.map((page) => <S.PageNumberButton key={page} type="button" $active={currentPage === page} aria-current={currentPage === page ? "page" : undefined} aria-label={`${page}페이지`} disabled={isLoading} onClick={() => setCurrentPage(page)}>{page}</S.PageNumberButton>)}
+              {pages[pages.length - 1] < totalPages && <>{pages[pages.length - 1] < totalPages - 1 && <S.PageDots aria-hidden="true">…</S.PageDots>}<S.PageNumberButton type="button" $active={false} disabled={isLoading} onClick={() => setCurrentPage(totalPages)}>{totalPages}</S.PageNumberButton></>}
+              <S.PageNavButton type="button" disabled={isLoading || currentPage >= totalPages} onClick={() => setCurrentPage((page) => page + 1)} aria-label="다음 페이지">다음</S.PageNavButton>
+            </S.Pagination>
+          )}
+        </S.Section>
+      </S.Page>
       <LoginRequiredModal isOpen={isLoginRequiredOpen} onConfirm={moveToLogin} />
     </>
   );

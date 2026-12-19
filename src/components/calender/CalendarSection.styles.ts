@@ -1,206 +1,119 @@
 import styled from "styled-components";
+import { buttonSecondary } from "../../styles/buttonStyles";
 
-export const Wrapper = styled.section`
-  width: 100%;
+export const Page = styled.main`
+  width: min(100%, var(--site-shell));
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 72px) var(--site-gutter);
+  line-height: 1.55;
 `;
-
-export const Hero = styled.section<{ $image: string }>`
-  position: relative;
-  width: 100%;
-  height: 300px;
-  overflow: hidden;
-
-  background-image: url(${(props) => props.$image});
-  background-size: cover;
-  background-position: center 50%;
+export const Heading = styled.header`
+  margin-bottom: var(--site-space-8);
+  h1 { font-size: var(--site-title); letter-spacing: -.04em; }
+  p { color: var(--site-muted); margin-top: var(--site-space-2); }
 `;
-
-export const HeroOverlay = styled.div`
-  position: absolute;
-  inset: 0;
-  background: rgba(45, 48, 58, 0.9);
+export const Layout = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+  gap: var(--site-space-8);
+  @media (max-width: 850px) { grid-template-columns: minmax(0, 1fr); }
 `;
-
-export const HeroContent = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-
+export const Toolbar = styled.div`
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-
-  transform: translateY(-8px);
-  text-align: center;
+  flex-wrap: wrap;
+  gap: var(--site-space-2);
+  margin-bottom: var(--site-space-4);
+  h2 { font-size: clamp(18px, 3vw, 24px); }
 `;
-
-export const HeroTitle = styled.h1`
-  margin: 20px 0 45px;
-  color: #e6e7ff;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  font-family: "Roboto", sans-serif;
+export const Controls = styled.div`display: flex; gap: var(--site-space-1);`;
+export const Control = styled.button`
+  ${buttonSecondary}
+  min-width: 32px;
+  &:hover:not(:disabled) { background: var(--site-surface); }
 `;
-
-export const HeroDesc = styled.p`
-  margin: 0;
-  color: rgba(230, 231, 255, 0.92);
-  font-size: 12px;
-  line-height: 1.65;
-  white-space: pre-line;
-`;
-
-export const HeroLine = styled.div`
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: 50%;
-  min-width: 800px;
-  height: 1px;
-  background: #b7c2d4;
-`;
-
-export const Section = styled.div`
-  position: relative;
-  width: 100%;
-  padding: 45px 20px 60px;
-  overflow: hidden;
-`;
-
-export const Content = styled.div`
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
-  margin: 0 auto;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-`;
-
-export const MonthHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 8px 0 50px;
-`;
-
-export const YearText = styled.p`
-  margin: 0;
-  color: #eef2ff;
-  font-size: 18px;
-`;
-
-export const MonthText = styled.h2`
-  margin: 0;
-  color: #eef2ff;
-  font-size: 48px;
-  font-weight: 400;
-`;
-
-export const MonthNavButton = styled.button`
-  min-width: 36px;
-  height: 36px;
-  border: 1px solid #8088a7;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #eef2ff;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-`;
-
-export const CalendarBox = styled.div`
-  width: 100%;
-  border: 1px solid #8088a7;
-  border-bottom: none;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(4px);
-`;
-
 export const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 1px solid var(--site-border);
+  border-top: 1px solid var(--site-border);
+  background: var(--site-panel);
 `;
-
+export const Weekday = styled.span`
+  padding: 8px 0;
+  border-right: 1px solid var(--site-border);
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-muted);
+  font-size: 12px;
+  text-align: center;
+`;
 export const Cell = styled.div`
-  position: relative;
-  height: 95px;
-  padding: 10px;
-  border-right: 1px solid #8088a7;
-  border-bottom: 1px solid #8088a7;
-
-  &:nth-child(7n) {
-    border-right: none;
-  }
+  min-height: clamp(64px, 10vw, 106px);
+  padding: clamp(2px, .8vw, 8px);
+  border-right: 1px solid var(--site-border);
+  border-bottom: 1px solid var(--site-border);
+  &[aria-hidden=true] { background: var(--site-surface); }
 `;
-
-export const HolidayText = styled.span<{ $variant?: "blue" | "white" }>`
-  position: absolute;
-  top: 32px;
-  left: 10px;
-  right: 10px;
-
-  color: ${({ $variant }) => ($variant === "blue" ? "#70e0ff" : "#8088a7")};
-  font-size: 8px;
-  font-weight: 400;
-  line-height: 1.25;
-  white-space: normal;
-  word-break: keep-all;
+export const Day = styled.time`
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  &[aria-current=date] { background: var(--site-accent); color: var(--site-panel); font-weight: 700; }
 `;
-
-export const DayNumber = styled.span<{ $variant?: "blue" | "white"; $color?: string }>`
-  position: absolute;
-  top: 10px;
-  left: 10px;
-
-  color: ${({ $variant, $color }) =>
-    $variant === "blue" ? "#70e0ff" : $color || "#8088a7"};
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1;
+export const Holiday = styled.p`
+  margin-block: 4px;
+  color: var(--site-error);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
-
-export const EventText = styled.p<{ $color?: string }>`
-  position: absolute;
-  top: 34px;
-  left: 10px;
-  right: 10px;
-
-  margin: 0;
-  color: ${({ $color }) => $color || "#8088a7"};
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: normal;
-  word-break: keep-all;
-  text-align: left;
-`;
-
-export const EventSummaryBox = styled.div`
+export const DayEvent = styled.button<{ $eventColor?: string }>`
+  display: block;
   width: 100%;
-  margin-top: 15px;
-  padding: 18px 24px;
-
-  background: rgba(217, 217, 217, 0.2);
-  border: 1px solid #aeb2ba;
+  margin-top: 4px;
+  padding: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 0;
+  border-inline-start: 2px solid ${({ $eventColor }) => $eventColor || "var(--site-cyan)"};
+  border-radius: 3px;
+  background: var(--site-success-surface);
+  color: var(--site-text);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  &:hover { background: var(--site-highlight); }
 `;
-
-export const EventSummaryItem = styled.p`
-  margin: 0;
-  color: #b2b2b2;
-  font-size: 14px;
-  line-height: 1.8;
+export const Agenda = styled.aside`
+  border-left: 1px solid var(--site-border);
+  padding-left: var(--site-space-6);
+  h2 { font-size: 16px; margin-bottom: var(--site-space-4); }
+  ul { list-style: none; }
+  @media (max-width: 850px) { border-left: 0; padding-left: 0; }
 `;
-
-export const StateMessage = styled.p`
-  margin: 0 0 24px;
-  color: #d9dcec;
-  font-size: 14px;
-  line-height: 1.6;
+export const AgendaButton = styled.button`
+  display: grid;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--site-border);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover { color: var(--site-accent); }
+  time, small { color: var(--site-muted); font-size: 12px; }
 `;
+export const State = styled.p`
+  padding-block: var(--site-space-2);
+  color: var(--site-muted);
+  font-size: 13px;
+`;
+export const Description = styled.p`margin-top: var(--site-space-4); white-space: pre-wrap;`;

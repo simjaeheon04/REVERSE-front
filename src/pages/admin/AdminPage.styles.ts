@@ -3,10 +3,8 @@ import styled from "styled-components";
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 48px 32px 88px;
-  background:
-    radial-gradient(circle at top left, rgba(99, 117, 204, 0.18), transparent 34%),
-    linear-gradient(180deg, #10131b 0%, #141a24 100%);
-  color: #eef2ff;
+  background: var(--site-background);
+  color: var(--site-text);
 
   *,
   *::before,
@@ -32,7 +30,7 @@ export const Header = styled.header`
 `;
 
 export const Eyebrow = styled.span`
-  color: #aebcff;
+  color: var(--site-accent);
   font-size: 17px;
   font-weight: 800;
   letter-spacing: 0;
@@ -40,7 +38,7 @@ export const Eyebrow = styled.span`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: clamp(46px, 5vw, 66px);
   font-weight: 800;
   line-height: 1.15;
@@ -50,7 +48,7 @@ export const Title = styled.h1`
 export const Description = styled.p`
   margin: 0;
   max-width: 900px;
-  color: rgba(238, 242, 255, 0.78);
+  color: var(--site-muted);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.65;
@@ -68,15 +66,15 @@ export const Card = styled.section`
   flex-direction: column;
   gap: 18px;
   padding: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--site-border);
   border-radius: 16px;
-  background: rgba(13, 18, 29, 0.96);
+  background: var(--site-surface);
   box-shadow: 0 24px 58px rgba(0, 0, 0, 0.26);
 `;
 
 export const CardTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 30px;
   font-weight: 800;
   line-height: 1.35;
@@ -86,7 +84,7 @@ export const CardTitle = styled.h2`
 export const CardText = styled.p`
   margin: 0;
   flex: 1;
-  color: rgba(238, 242, 255, 0.7);
+  color: var(--site-muted);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.65;
@@ -97,10 +95,10 @@ export const MoveButton = styled.button`
   min-width: 136px;
   min-height: 56px;
   padding: 0 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--site-border);
   border-radius: 10px;
-  background: #1a2131;
-  color: #eef2ff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 18px;
   font-weight: 800;
   cursor: pointer;
@@ -110,13 +108,13 @@ export const MoveButton = styled.button`
     transform 0.18s ease;
 
   &:hover {
-    border-color: rgba(174, 188, 255, 0.52);
-    background: #222a3b;
+    border-color: var(--site-accent);
+    background: var(--site-surface);
     transform: translateY(-1px);
   }
 
   &:focus-visible {
-    outline: 4px solid rgba(156, 176, 255, 0.5);
+    outline: 4px solid var(--site-accent);
     outline-offset: 3px;
   }
 `;
@@ -126,9 +124,9 @@ export const CategoryNav = styled.nav`
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--site-border);
   border-radius: 16px;
-  background: rgba(10, 14, 23, 0.82);
+  background: var(--site-surface);
 
   @media (max-width: 760px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -143,20 +141,20 @@ export const CategoryButton = styled.button<{ $active: boolean }>`
   min-height: 64px;
   padding: 0 20px;
   border: 1px solid
-    ${({ $active }) => ($active ? "rgba(174, 188, 255, 0.72)" : "transparent")};
+    ${({ $active }) => ($active ? "var(--site-accent)" : "transparent")};
   border-radius: 12px;
-  background: ${({ $active }) => ($active ? "#9aa8ff" : "rgba(255, 255, 255, 0.05)")};
-  color: ${({ $active }) => ($active ? "#10131b" : "#eef2ff")};
+  background: ${({ $active }) => ($active ? "var(--site-text)" : "var(--site-background)")};
+  color: ${({ $active }) => ($active ? "var(--site-background)" : "var(--site-text)")};
   font-size: 19px;
   font-weight: 900;
   cursor: pointer;
 
   &:hover {
-    background: ${({ $active }) => ($active ? "#aeb9ff" : "rgba(255, 255, 255, 0.1)")};
+    background: ${({ $active }) => ($active ? "var(--site-accent)" : "var(--site-highlight)")};
   }
 
   &:focus-visible {
-    outline: 4px solid rgba(156, 176, 255, 0.5);
+    outline: 4px solid var(--site-accent);
     outline-offset: 3px;
   }
 `;
@@ -177,7 +175,7 @@ export const SectionIntro = styled.section`
   align-items: baseline;
   gap: 18px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--site-border);
 
   @media (max-width: 640px) {
     display: grid;
@@ -187,14 +185,14 @@ export const SectionIntro = styled.section`
 
 export const SectionTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 30px;
   font-weight: 900;
 `;
 
 export const SectionDescription = styled.p`
   margin: 0;
-  color: rgba(238, 242, 255, 0.7);
+  color: var(--site-muted);
   font-size: 18px;
   line-height: 1.6;
 `;

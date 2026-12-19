@@ -21,7 +21,7 @@ const today = new Date();
 
 const initialCategoryForm: ScheduleCategoryPayload = {
   categoryName: "",
-  colorCode: "#7C8BFF",
+  colorCode: "#126C66",
   sortOrder: 0,
   isVisible: true,
   updatedBy: "",
@@ -393,7 +393,7 @@ export default function CalendarManagePage() {
                   <S.Input
                     value={categoryForm.colorCode ?? ""}
                     onChange={handleCategoryChange("colorCode")}
-                    placeholder="#7C8BFF"
+                    placeholder="#126C66"
                   />
                 </S.Field>
 

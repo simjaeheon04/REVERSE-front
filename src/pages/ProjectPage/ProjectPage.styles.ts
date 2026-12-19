@@ -1,13 +1,12 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonQuiet, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   position: relative;
   min-height: calc(100vh - 70px);
   padding: 58px 24px 68px;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.04), transparent 34%),
-    linear-gradient(180deg, #262a33 0%, #20242c 100%);
-  color: #f7f7fb;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -22,7 +21,7 @@ export const Hero = styled.header`
 
 export const Eyebrow = styled.p`
   margin: 0 0 10px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 26px;
   font-weight: 900;
   line-height: 1;
@@ -31,7 +30,7 @@ export const Eyebrow = styled.p`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #d9d8e7;
+  color: var(--site-text);
   font-size: clamp(48px, 7vw, 72px);
   font-weight: 900;
   line-height: 0.95;
@@ -57,10 +56,10 @@ export const SemesterSelect = styled.select`
   width: 122px;
   height: 46px;
   padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--site-border);
   border-radius: 999px;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 700;
   text-align: center;
@@ -84,7 +83,7 @@ export const SearchBox = styled.label`
   height: 48px;
   padding: 0 18px 0 22px;
   border-radius: 999px;
-  background: #f1edf7;
+  background: var(--site-surface);
   box-sizing: border-box;
 `;
 
@@ -93,13 +92,13 @@ export const SearchInput = styled.input`
   min-width: 0;
   border: none;
   background: transparent;
-  color: #4e4a59;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 600;
   outline: none;
 
   &::placeholder {
-    color: #b9b4c1;
+    color: var(--site-muted);
   }
 `;
 
@@ -114,7 +113,7 @@ export const SearchIconText = styled.span`
 export const Divider = styled.div`
   height: 1px;
   margin: 48px 0 28px;
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--site-border);
 `;
 
 export const ProjectGrid = styled.div`
@@ -140,7 +139,7 @@ export const ProjectCard = styled.button`
   padding: 0;
   border: none;
   border-radius: 11px;
-  background: #5a5f6a;
+  background: var(--site-highlight);
   text-align: left;
   cursor: pointer;
   box-shadow: 0 14px 26px rgba(0, 0, 0, 0.16);
@@ -156,14 +155,14 @@ export const ProjectImage = styled.img`
 export const ProjectInfo = styled.div`
   min-height: 66px;
   padding: 10px 14px 12px;
-  background: #575c66;
-  color: #ffffff;
+  background: var(--site-success-surface);
+  color: var(--site-text);
   box-sizing: border-box;
 `;
 
 export const ProjectTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
@@ -173,12 +172,12 @@ export const ProjectRule = styled.div`
   width: 94px;
   height: 1px;
   margin: 8px 0 7px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--site-border);
 `;
 
 export const ProjectDescription = styled.p`
   margin: 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 10px;
   font-weight: 500;
   line-height: 1.3;
@@ -193,20 +192,7 @@ export const Pagination = styled.nav`
 `;
 
 export const PageNavButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.36;
-  }
+  ${buttonQuiet}
 `;
 
 export const PageNumberButton = styled.button<{ $active: boolean }>`
@@ -215,15 +201,15 @@ export const PageNumberButton = styled.button<{ $active: boolean }>`
   padding: 0 8px;
   border: none;
   border-radius: 8px;
-  background: ${({ $active }) => ($active ? "rgba(255, 255, 255, 0.18)" : "transparent")};
-  color: ${({ $active }) => ($active ? "#ffffff" : "rgba(255, 255, 255, 0.68)")};
+  background: ${({ $active }) => ($active ? "var(--site-highlight)" : "transparent")};
+  color: ${({ $active }) => ($active ? "var(--site-text)" : "var(--site-muted)")};
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 `;
 
 export const PageDots = styled.span`
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 700;
 `;
@@ -234,14 +220,14 @@ export const EmptyState = styled.div`
   justify-content: center;
   align-items: center;
   gap: 10px;
-  color: #ffffff;
+  color: var(--site-text);
 `;
 
 export const EmptyIcon = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 12px;
   font-weight: 900;
   white-space: nowrap;
@@ -249,27 +235,17 @@ export const EmptyIcon = styled.span`
 
 export const EmptyText = styled.p`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 16px;
   font-weight: 700;
 `;
 
 export const WriteButton = styled.button`
+  ${buttonPrimary}
   position: absolute;
   right: 0;
   bottom: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 900;
-  cursor: pointer;
+  width: auto;
   backdrop-filter: blur(8px);
 
   @media (max-width: 720px) {
@@ -280,6 +256,7 @@ export const WriteButton = styled.button`
 `;
 
 export const ManageButton = styled(WriteButton)`
+  ${buttonSecondary}
   right: 64px;
   width: 72px;
 `;

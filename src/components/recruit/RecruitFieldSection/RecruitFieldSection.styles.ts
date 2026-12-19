@@ -19,7 +19,7 @@ export const Header = styled.div`
 
 export const Title = styled.h2`
   margin: 0;
-  color: #d4d8e4;
+  color: var(--site-muted);
   font-size: 54px;
   font-weight: 800;
   line-height: 1.1;
@@ -76,7 +76,7 @@ export const FieldTab = styled.button<{ $visible?: boolean }>`
   width: 100%;
   border: none;
   border-radius: 0;
-  background: #eef2fb;
+  background: var(--site-highlight);
   color: ${accent};
   font-size: 15px;
   font-weight: 500;
@@ -88,7 +88,7 @@ export const FieldTab = styled.button<{ $visible?: boolean }>`
 
   &:hover {
     background: #ffffff;
-    color: #5d73be;
+    color: var(--site-accent);
   }
 
   @media (max-width: 1180px) {
@@ -135,7 +135,7 @@ export const CardImage = styled.img`
   aspect-ratio: 1 / 1;
   display: block;
   object-fit: cover;
-  border: 2px solid rgba(130, 151, 216, 0.85);
+  border: 2px solid var(--site-accent);
   border-radius: 8px;
 `;
 
@@ -157,7 +157,7 @@ export const CardSubtitle = styled.p`
 
 export const CardDescription = styled.p`
   margin: 0;
-  color: #d8dbe5;
+  color: var(--site-muted);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;

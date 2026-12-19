@@ -1,0 +1,33 @@
+import { css } from "styled-components";
+
+export const sitePalette = css`
+  --site-background: #f8fbff;
+  --site-panel: #ffffff;
+  --site-surface: #eaf3fc;
+  --site-border: #d7e4ef;
+  --site-text: #193655;
+  --site-muted: #516980;
+  --site-accent: #12669f;
+  --site-cyan: #2685bd;
+  --site-sky: #87ceeb;
+  --site-error: #a52d3e;
+  --site-error-surface: #f9eae9;
+  --site-success-surface: #e4f1eb;
+  --site-highlight: #d9f1ff;
+  --site-input-border: #839db4;
+  --site-overlay: rgb(17 42 70 / 54%);
+  --site-header-glass: rgb(255 255 255 / 88%);
+  --site-logo-filter: brightness(0) saturate(100%) invert(18%) sepia(28%) saturate(1257%) hue-rotate(171deg);
+  --site-color-scheme: light;
+  --site-shell: 1248px;
+  --site-gutter: clamp(20px, 4vw, 48px);
+  --site-control: 40px;
+  --site-radius: 8px;
+  --site-space-1: 4px;
+  --site-space-2: 8px;
+  --site-space-3: 12px;
+  --site-space-4: 16px;
+  --site-space-6: 24px;
+  --site-space-8: 32px;
+  --site-title: clamp(28px, 4vw, 42px);
+`;

@@ -22,6 +22,7 @@ const getCurrentYearMonth = () => {
 };
 
 const { year: initialYear, month: initialMonth } = getCurrentYearMonth();
+let monthRequest = 0;
 
 export const useCalendarStore = create<CalendarState>((set, get) => ({
   year: initialYear,
@@ -34,6 +35,7 @@ export const useCalendarStore = create<CalendarState>((set, get) => ({
     set({ year, month });
   },
   fetchMonth: async (year, month) => {
+    const request = ++monthRequest;
     const nextYear = year ?? get().year;
     const nextMonth = month ?? get().month;
 
@@ -50,11 +52,13 @@ export const useCalendarStore = create<CalendarState>((set, get) => ({
         getHolidayList(nextYear, nextMonth),
       ]);
 
+      if (request !== monthRequest) return;
       set({
         schedules: Array.isArray(schedules) ? schedules : [],
         holidays: Array.isArray(holidays) ? holidays : [],
       });
     } catch (error) {
+      if (request !== monthRequest) return;
       set({
         schedules: [],
         holidays: [],
@@ -64,9 +68,7 @@ export const useCalendarStore = create<CalendarState>((set, get) => ({
             : "일정 정보를 불러오지 못했습니다.",
       });
     } finally {
-      set({
-        isLoading: false,
-      });
+      if (request === monthRequest) set({ isLoading: false });
     }
   },
 }));

@@ -1,157 +1,96 @@
 import styled from "styled-components";
 
-const textColor = "#B1B8C3";
-
 export const Footer = styled.footer`
-  width: 100%;
-  background: linear-gradient(180deg, #4a4f61 0%, #11141b 100%);
-  padding: 48px 32px 54px;
+  background: var(--site-surface);
+  color: var(--site-muted);
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    text-decoration: none;
+    white-space: nowrap;
+    @media (prefers-reduced-motion: no-preference) { transition: color 160ms ease; }
+  }
+  a:hover { color: var(--site-accent); }
 `;
 
-export const Inner = styled.div`
-  max-width: 1080px;
-  margin: 0 auto;
-`;
-
-export const TopRow = styled.div`
+export const Inner = styled.div<{ $compact: boolean }>`
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "brand copy menu external";
   align-items: center;
-  margin-bottom: 34px;
+  column-gap: clamp(18px, 2vw, 32px);
+  max-width: var(--site-shell);
+  margin-inline: auto;
+  padding: ${({ $compact }) => $compact ? "10px" : "20px"} var(--site-gutter);
+  font-size: 13px;
+  line-height: 1.4;
 
-  @media (max-width: 900px) {
+  @media (max-width: ${({ $compact }) => $compact ? "650px" : "980px"}) {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand external" "copy menu";
+    padding-block: 12px;
+  }
+  @media (max-width: 650px) {
+    grid-template-areas: "brand external" "menu menu" "copy copy";
+    column-gap: 8px;
+    font-size: 12px;
+  }
+  @media (max-width: 350px) {
+    padding-inline: 12px;
+  }
+  @media (max-width: 315px) {
     grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 18px;
-    margin-bottom: 30px;
+    grid-template-areas: "brand" "menu" "external" "copy";
   }
 `;
 
-export const TopSpacer = styled.div`
-  @media (max-width: 900px) {
-    display: none;
-  }
-`;
-
-export const Nav = styled.nav`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 26px;
-
-  @media (max-width: 900px) {
-    flex-wrap: wrap;
-    gap: 14px 22px;
-  }
-`;
-
-export const NavButton = styled.button`
-  padding: 0;
-  border: none;
-  background: none;
-  color: ${textColor};
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-`;
-
-export const IconButton = styled.button`
-  justify-self: end;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: ${textColor};
-  cursor: pointer;
-
-  @media (max-width: 900px) {
-    justify-self: center;
-  }
-`;
-
-export const InstagramIcon = styled.svg`
-  width: 16px;
-  height: 16px;
-  display: block;
-`;
-
-export const BottomBlock = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-`;
-
-export const BrandRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 36px;
-
-  @media (max-width: 900px) {
-    gap: 20px;
-  }
-`;
-
-export const LogoButton = styled.button`
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  flex-shrink: 0;
-`;
-
-export const LogoImage = styled.img`
-  display: block;
-  width: 40px;
-  height: auto;
-  object-fit: contain;
-`;
-
-export const Divider = styled.div`
-  flex: 1;
-  height: 1px;
-  background: rgba(177, 184, 195, 0.58);
-`;
-
-export const BottomRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding-left: 76px;
-
-  @media (max-width: 900px) {
-    padding-left: 0;
-    gap: 14px;
-  }
+export const Brand = styled.a`
+  grid-area: brand;
+  justify-self: start;
+  color: #10243f;
+  font-size: 18px;
+  @media (max-width: 650px) { font-size: 16px; }
+  @media (max-width: 350px) { font-size: 15px; }
 `;
 
 export const CopyText = styled.p`
-  margin: 0;
-  color: ${textColor};
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.4;
+  grid-area: copy;
+  font-size: 12px;
+  @media (max-width: 650px) { margin-block: 4px; }
 `;
 
-export const PolicyList = styled.div`
+export const Nav = styled.nav`
+  grid-area: menu;
   display: flex;
-  align-items: center;
-  gap: 18px;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: clamp(14px, 1.7vw, 24px);
+  font-weight: 500;
+  a { color: inherit; }
+  @media (max-width: 650px) { justify-content: flex-start; }
 `;
 
-export const PolicyButton = styled.button`
-  padding: 0;
-  border: none;
-  background: none;
-  color: ${textColor};
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.4;
-  text-decoration: underline;
-  cursor: pointer;
+export const ExternalLinks = styled.nav`
+  grid-area: external;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.7vw, 24px);
+  a {
+    gap: 7px;
+    color: var(--site-text);
+    font-weight: 600;
+  }
+  @media (max-width: 650px) { a { gap: 5px; } }
+  @media (max-width: 350px) { gap: 8px; }
+`;
+
+export const LinkIcon = styled.svg`
+  width: 21px;
+  height: 21px;
+  @media (max-width: 650px) { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 180ms ease;
+    a:hover & { translate: 0 -2px; }
+  }
 `;

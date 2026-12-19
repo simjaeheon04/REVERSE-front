@@ -1,11 +1,11 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonQuiet } from "../../styles/buttonStyles";
 
 export const HeroSection = styled.section`
   width: 100%;
   min-height: 260px;
   background:
-    radial-gradient(circle at 50% 36%, rgba(255, 255, 255, 0.04), transparent 34%),
-    linear-gradient(180deg, #262a33 0%, #242832 100%);
+    linear-gradient(135deg, var(--site-highlight), var(--site-success-surface));
 `;
 
 export const HeroTextWrap = styled.div`
@@ -21,7 +21,7 @@ export const HeroTextWrap = styled.div`
 
 export const HeroTitle = styled.h1`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 48px;
   font-weight: 900;
   line-height: 1;
@@ -29,7 +29,7 @@ export const HeroTitle = styled.h1`
 
 export const HeroDesc = styled.p`
   margin: 28px 0 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 500;
 `;
@@ -38,14 +38,14 @@ export const HeroRule = styled.div`
   width: min(100%, 640px);
   height: 1px;
   margin-top: 42px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--site-border);
 `;
 
 export const Section = styled.section`
   width: 100%;
   min-height: 920px;
   padding: 34px 20px 92px;
-  background: linear-gradient(180deg, #242832 0%, #2c303a 100%);
+  background: var(--site-surface);
   box-sizing: border-box;
 `;
 
@@ -70,16 +70,16 @@ export const VoteCard = styled.button`
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--site-border);
   border-radius: 4px;
-  background: rgba(122, 126, 138, 0.33);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   text-align: left;
   cursor: pointer;
   box-sizing: border-box;
 
   &:hover {
-    background: rgba(135, 140, 154, 0.42);
+    background: var(--site-highlight);
   }
 `;
 
@@ -102,7 +102,7 @@ export const VoteIcon = styled.span`
   width: 22px;
   height: 17px;
   flex: 0 0 auto;
-  border: 3px solid #ffffff;
+  border: 3px solid var(--site-border);
   border-radius: 5px;
   box-sizing: border-box;
 
@@ -113,7 +113,7 @@ export const VoteIcon = styled.span`
     right: 4px;
     top: -8px;
     height: 9px;
-    border: 3px solid #ffffff;
+    border: 3px solid var(--site-border);
     border-bottom: none;
     border-radius: 5px 5px 0 0;
     box-sizing: border-box;
@@ -122,7 +122,7 @@ export const VoteIcon = styled.span`
 
 export const VoteTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 15px;
   font-weight: 800;
   line-height: 1.3;
@@ -130,7 +130,7 @@ export const VoteTitle = styled.h2`
 
 export const VoteMeta = styled.p`
   margin: 0;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 600;
 `;
@@ -142,8 +142,8 @@ export const StatusBadge = styled.span<{ $status: "active" | "closed" }>`
   height: 22px;
   padding: 0 10px;
   background: ${({ $status }) =>
-    $status === "active" ? "rgba(218, 224, 230, 0.8)" : "rgba(0, 0, 0, 0.48)"};
-  color: ${({ $status }) => ($status === "active" ? "#5a5f69" : "#cfd3dc")};
+    $status === "active" ? "var(--site-success-surface)" : "var(--site-surface)"};
+  color: ${({ $status }) => ($status === "active" ? "var(--site-accent)" : "var(--site-muted)")};
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -153,8 +153,8 @@ export const Arrow = styled.span`
   width: 10px;
   height: 10px;
   flex: 0 0 auto;
-  border-top: 2px solid #ffffff;
-  border-right: 2px solid #ffffff;
+  border-top: 2px solid var(--site-border);
+  border-right: 2px solid var(--site-border);
   transform: rotate(45deg);
 `;
 
@@ -167,16 +167,7 @@ export const Pagination = styled.div`
 `;
 
 export const PageNavButton = styled.button`
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 10px;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
+  ${buttonQuiet}
 `;
 
 export const PageGroup = styled.span`
@@ -191,14 +182,14 @@ export const PageNumberButton = styled.button<{ $active: boolean }>`
   border: none;
   border-radius: 5px;
   background: ${({ $active }) =>
-    $active ? "rgba(255, 255, 255, 0.18)" : "transparent"};
-  color: rgba(255, 255, 255, 0.86);
+    $active ? "var(--site-highlight)" : "transparent"};
+  color: var(--site-text);
   font-size: 10px;
   cursor: pointer;
 `;
 
 export const PageDots = styled.span`
-  color: rgba(255, 255, 255, 0.56);
+  color: var(--site-muted);
   font-size: 10px;
 `;
 
@@ -207,27 +198,20 @@ export const EmptyState = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid var(--site-border);
   border-radius: 4px;
-  background: rgba(122, 126, 138, 0.16);
-  color: rgba(255, 255, 255, 0.78);
+  background: var(--site-surface);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 800;
 `;
 
 export const WriteButton = styled.button`
+  ${buttonPrimary}
   position: absolute;
   right: 8px;
   bottom: 12px;
   width: 64px;
-  height: 64px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
 
   @media (max-width: 760px) {
     position: fixed;
@@ -240,7 +224,7 @@ export const WriteIcon = styled.span`
   width: 26px;
   height: 26px;
   position: relative;
-  border: 3px solid #ffffff;
+  border: 2px solid currentColor;
   border-radius: 4px;
   box-sizing: border-box;
 
@@ -251,7 +235,7 @@ export const WriteIcon = styled.span`
     height: 3px;
     right: -10px;
     top: 2px;
-    background: #ffffff;
+    background: currentColor;
     transform: rotate(-45deg);
     transform-origin: right center;
     border-radius: 999px;
@@ -264,7 +248,7 @@ export const WriteIcon = styled.span`
     top: -4px;
     width: 7px;
     height: 7px;
-    background: #ffffff;
+    background: currentColor;
     transform: rotate(-45deg);
   }
 `;

@@ -209,7 +209,7 @@ export default function MyPagePasswordPage() {
           </S.Card>
         </S.Inner>
       </S.Page>
-      <Footer />
+      <Footer compact />
     </>
   );
 }

@@ -1,219 +1,154 @@
 import styled from "styled-components";
-
-if (typeof document !== "undefined") {
-  const existing = document.querySelector("link[href*='fonts.googleapis.com']");
-
-  if (!existing) {
-    const link = document.createElement("link");
-    link.href =
-      "https://fonts.googleapis.com/css2?family=Jersey+25&family=Inter:wght@400;500;700&display=swap";
-    link.rel = "stylesheet";
-    document.head.appendChild(link);
-  }
-}
+import { buttonSecondary } from "../../../styles/buttonStyles";
+export { Heading as Title } from "../HomeSection.styles";
 
 export const Section = styled.section`
-  position: relative;
-  width: 100%;
-  padding: 160px 20px;
-`;
-
-export const BgWrap = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: #2d303a;
-`;
-
-export const BgImage = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-`;
-
-export const Inner = styled.div`
-  position: relative;
-  z-index: 1;
-  max-width: 960px;
-  margin: 0 auto;
-  text-align: center;
-  color: #ffffff;
-`;
-
-export const Title = styled.h2`
-  margin-bottom: 35px;
-  font-family: "Jersey 25", sans-serif;
-  font-size: 90px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-
-  @media (max-width: 1200px) {
-    font-size: 44px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 36px;
-  }
-`;
-
-export const Subtitle = styled.p`
-  margin-bottom: 72px;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.85);
-
-  @media (max-width: 1200px) {
-    font-size: 18px;
-  }
-`;
-
-export const RuleList = styled.ol`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-`;
-
-export const RuleItem = styled.li`
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #ffffff;
-  text-align: center;
+  padding: var(--home-section) var(--home-gutter) 0;
+  color: var(--site-text);
   word-break: keep-all;
-
-  @media (max-width: 1200px) {
-    font-size: 18px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
+  scroll-margin-top: 60px;
+  &:last-of-type { padding-bottom: var(--home-section); }
 `;
-
-export const StateMessage = styled.p`
-  margin: 0;
+export const Inner = styled.div`
+  max-width: var(--home-width);
+  margin: 0 auto;
+`;
+export const Header = styled.div`
+  text-align: center;
+  min-width: 0;
+  margin-bottom: 36px;
+`;
+export const Subtitle = styled.p`
+  margin-inline: auto;
+  max-width: 640px;
+  margin-top: 8px;
+  color: var(--site-muted);
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.75;
 `;
-
-export const ButtonWrap = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: 72px;
+export const RuleList = styled.div`
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--site-border);
 `;
-
-export const Button = styled.button`
-  min-width: 178px;
-  padding: 14px 28px;
-  border: 1px solid rgba(173, 195, 255, 0.35);
-  border-radius: 9px;
-  background: rgba(120, 140, 184, 0.42);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  &:hover {
-    background: rgba(120, 140, 184, 0.56);
-    border-color: rgba(173, 195, 255, 0.5);
+export const ExpandIcon = styled.span`
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    background: var(--site-accent);
   }
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.72;
-  }
+  &::before { left: 3px; top: 9px; width: 14px; height: 2px; }
+  &::after { left: 9px; top: 3px; width: 2px; height: 14px; }
 `;
-
-export const ModalOverlay = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 50;
+export const RuleItem = styled.div`
+  border-bottom: 1px solid var(--site-border);
+`;
+export const RuleSummary = styled.button`
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(20, 23, 32, 0.74);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-`;
-
-export const ModalCard = styled.div`
-  width: min(920px, 100%);
-  max-height: min(80vh, 760px);
-  overflow: hidden;
-  border: 1px solid rgba(173, 195, 255, 0.18);
-  border-radius: 24px;
-  background: #2f3340;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-`;
-
-export const ModalHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px 28px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-`;
-
-export const ModalTitle = styled.h3`
-  margin: 0;
-  font-family: "Jersey 25", sans-serif;
-  font-size: 42px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-`;
-
-export const ModalCloseButton = styled.button`
-  padding: 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  font-size: 13px;
-  cursor: pointer;
-`;
-
-export const ModalList = styled.ol`
-  display: flex;
-  flex-direction: column;
   gap: 18px;
-  max-height: calc(80vh - 96px);
-  margin: 0;
-  padding: 24px 28px 28px;
-  overflow-y: auto;
-  list-style: none;
+  padding: 24px 0;
+  cursor: pointer;
+  &:hover { color: var(--site-accent); }
+  &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
+  @media (max-width: 480px) { gap: 12px; }
 `;
-
-export const ModalItem = styled.li`
+export const DocumentIcon = styled.span`
   display: grid;
-  gap: 10px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--site-surface);
+  color: var(--site-accent);
+`;
+export const DocumentInfo = styled.span`
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+`;
+export const DocumentTitle = styled.span`
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+`;
+export const DocumentVersion = styled.span`
+  font-size: 14px;
+  color: var(--site-muted);
+  line-height: 1.5;
+`;
+export const RuleContent = styled.p`
+  padding: 24px 28px 32px;
+  color: var(--site-muted);
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  @media (max-width: 480px) { padding: 20px; }
+`;
+export const Modal = styled.dialog`
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--site-border);
+  border-radius: 20px;
+  background: var(--site-surface);
+  color: var(--site-text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
 
-  &:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
+  &::backdrop {
+    background: rgba(14, 15, 19, 0.75);
+    backdrop-filter: blur(6px);
   }
 `;
+export const ModalHeader = styled.div`
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-surface);
 
-export const ModalItemTitle = styled.h4`
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: #ffffff;
+  @media (max-width: 480px) { padding: 20px; }
 `;
-
-export const ModalItemContent = styled.p`
-  margin: 0;
+export const ModalTitle = styled.h3`
+  font-size: clamp(22px, 4vw, 28px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+`;
+export const ModalVersion = styled.p`
+  margin-top: 8px;
+  color: var(--site-muted);
   font-size: 14px;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.82);
-  white-space: pre-wrap;
+  line-height: 1.5;
+`;
+export const CloseButton = styled.button`
+  ${buttonSecondary}
+  flex-shrink: 0;
+  min-width: 60px;
+`;
+export const StateMessage = styled.p`
+  padding: 24px 0;
+  border-top: 1px solid var(--site-border);
+  color: var(--site-muted);
+  font-size: 16px;
+  line-height: 1.75;
 `;

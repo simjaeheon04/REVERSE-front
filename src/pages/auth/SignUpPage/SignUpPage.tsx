@@ -1,12 +1,10 @@
-import * as S from "./SignUpPage.styles";
+import AccountEntry from "../../../components/auth/AccountEntry/AccountEntry";
 import SignUpForm from "../../../components/auth/SignUpForm/SignUpForm";
 
 export default function SignUpPage() {
   return (
-    <S.Page>
-      <S.Content>
-        <SignUpForm />
-      </S.Content>
-    </S.Page>
+    <AccountEntry signup>
+      <SignUpForm />
+    </AccountEntry>
   );
 }

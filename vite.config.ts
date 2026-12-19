@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   const proxyTarget =
     env.VITE_API_PROXY_TARGET ||
     env.VITE_API_BASE_URL ||
-    "https://api.nsu-reverse.site";
+    "https://api.nsu-reverse.website";
 
   return {
     plugins: [react()],

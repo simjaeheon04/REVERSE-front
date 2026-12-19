@@ -1,0 +1,5 @@
+Icons: Simple Icons v16.0.0
+Source: https://github.com/simple-icons/simple-icons/tree/16.0.0/icons
+Distribution: https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/
+Project license: See LICENSE.md in this directory.
+Brand names and logos belong to their respective owners.

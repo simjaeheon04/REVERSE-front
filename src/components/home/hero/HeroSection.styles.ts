@@ -1,87 +1,54 @@
 import styled from "styled-components";
 
 export const Section = styled.section`
-  position: relative;
-  width: 100%;
-  height: 640px;
+  background: linear-gradient(white 80%, var(--site-background));
+  isolation: isolate;
   overflow: hidden;
-  border-radius: 0 0 22px 22px;
-  box-shadow: 0 24px 56px rgba(61, 77, 135, 0.16);
+`;
 
-  @media (max-width: 768px) {
-    height: 460px;
-    margin-top: 10px;
+export const Inner = styled.div`
+  position: relative;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  min-height: 100svh;
+  max-width: var(--site-shell);
+  margin: auto;
+  padding: 100px var(--site-gutter);
+  @media (max-width: 740px), (max-width: 1020px) and (orientation: portrait) {
+    grid-template-columns: 100%;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(18px, 4svh, 46px);
+    padding-block: 96px 70px;
+    text-align: center;
+  }
+  @media (max-height: 610px) {
+    padding-block: 78px 66px;
   }
 `;
 
-export const EmptyState = styled.div`
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 16px;
-  background: linear-gradient(180deg, #1a2030 0%, #0f1420 100%);
-`;
-
-export const SliderTrack = styled.div`
-  display: flex;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.8s ease-in-out;
-`;
-
-export const Slide = styled.div`
-  position: relative;
-  height: 100%;
-  flex: 0 0 100%;
-`;
-
-export const BackgroundImage = styled.img`
+export const Scroll = styled.a`
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-`;
-
-export const Overlay = styled.div`
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(12, 18, 32, 0.12) 55%,
-    rgba(5, 9, 19, 0.24) 100%
-  );
-`;
-
-export const IndicatorList = styled.div`
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  z-index: 3;
-  transform: translateX(-50%);
+  bottom: clamp(10px, 4svh, 48px);
+  left: var(--site-gutter);
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: 10px;
-`;
-
-export const IndicatorButton = styled.button<{ $active: boolean }>`
-  width: ${({ $active }) => ($active ? "34px" : "12px")};
-  height: 12px;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  background: ${({ $active }) =>
-    $active ? "#8C9FBF" : "rgba(255, 255, 255, 0.52)"};
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-  transition:
-    width 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.25s ease;
-
-  &:hover {
-    transform: translateY(-1px);
+  color: var(--site-muted);
+  text-transform: uppercase;
+  font: 600 11px/1.3 Arial, sans-serif;
+  letter-spacing: .14em;
+  text-decoration: none;
+  &:hover { color: var(--site-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    svg { transition: translate 200ms ease; }
+    &:hover svg { translate: 0 4px; }
+  }
+  @media (max-width: 740px), (max-width: 1020px) and (orientation: portrait) {
+    left: 50%;
+    translate: -50% 0;
+    bottom: 12px;
   }
 `;

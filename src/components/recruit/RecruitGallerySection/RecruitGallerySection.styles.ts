@@ -13,7 +13,7 @@ export const Section = styled.section`
 
 export const Title = styled.h2`
   margin: 0 0 38px;
-  color: #d8deeb;
+  color: var(--site-muted);
   font-size: 96px;
   font-weight: 900;
   line-height: 1;
@@ -48,7 +48,7 @@ export const Slide = styled.div`
   flex: 0 0 min(72vw, 1080px);
   height: 100%;
   margin: 0 38px;
-  background: #f2f4f8;
+  background: var(--site-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,15 +84,15 @@ export const CategoryChip = styled.button<{ $active?: boolean }>`
   border: none;
   border-radius: 8px;
   padding: 0 20px;
-  background: ${({ $active }) => ($active ? "#dce4f4" : "#f5f6f8")};
-  color: ${({ $active }) => ($active ? accent : "#7d8492")};
+  background: ${({ $active }) => ($active ? "var(--site-highlight)" : "var(--site-background)")};
+  color: ${({ $active }) => ($active ? accent : "var(--site-muted)")};
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 `;
 
 export const CheckMark = styled.span`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 15px;
   font-weight: 800;
 `;
@@ -106,7 +106,7 @@ export const ChatButton = styled.button`
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #f2f4f8;
+  color: var(--site-accent);
   cursor: pointer;
 `;
 

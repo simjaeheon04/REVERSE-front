@@ -1,247 +1,137 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Footer from "../../components/common/footer/Footer";
-import {
-  getMyPageProfile,
-  updateMyPageIntroduce,
-  updateMyPagePhoto,
-  type MyPageProfile,
-} from "../../services/userApi";
+import { useMyPageProfile } from "../../hooks/useMyPageProfile";
 import { useAuthStore } from "../../stores/authStore";
+import ProfileEditModal from "./ProfileEditModal";
+import MyActivityPanel from "./MyActivityPanel";
+import type { MyActivityTab } from "../../services/myPageActivityApi";
 import * as S from "./MyPage.styles";
 
-const activityItems = [
-  { label: "투표", icon: "□", path: "/vote/manage" },
-  { label: "게시글", icon: "▤", path: "/board/manage" },
-  { label: "프로젝트", icon: "▱", path: "/project/manage" },
-  { label: "스터디", icon: "▥", path: "/mypage/studies" },
+type MyPageTab = "overview" | MyActivityTab;
+const activityItems: Array<{ label: string; id: MyPageTab }> = [
+  { label: "개요", id: "overview" },
+  { label: "투표", id: "votes" },
+  { label: "게시글", id: "posts" },
+  { label: "프로젝트", id: "projects" },
+  { label: "스터디", id: "studies" },
 ];
 
 export default function MyPage() {
-  const navigate = useNavigate();
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [activeTab, setActiveTab] = useState<MyPageTab>("overview");
+  const [isEditing, setIsEditing] = useState(false);
+  const [failedImage, setFailedImage] = useState<string | null>(null);
   const userId = useAuthStore((state) => state.userId);
   const userName = useAuthStore((state) => state.userName);
   const roleName = useAuthStore((state) => state.roleName);
-  const [profile, setProfile] = useState<MyPageProfile | null>(null);
-  const [profileImage, setProfileImage] = useState("");
-  const [introduction, setIntroduction] = useState("나의 소개를 입력해 주세요.");
-  const [draftIntroduction, setDraftIntroduction] = useState(introduction);
-  const [isEditing, setIsEditing] = useState(false);
-  const [message, setMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
-
+  const { profile, isLoading, isSaving, message, errorMessage, clearFeedback, saveIntroduction, savePhoto } = useMyPageProfile(userId);
   const displayName = profile?.userName || userName || userId || "REVERSE";
-  const displayRole =
-    (profile?.roleName || roleName) === "ADMIN" || (profile?.roleName || roleName) === "SUPER_ADMIN"
-      ? "임원"
-      : "부원";
-  const displayEmail = profile?.userEmail || "등록된 이메일 정보가 없습니다.";
-  const displayMbti = profile?.userMbti || "미등록";
-
-  useEffect(() => {
-    if (!userId) {
-      return;
-    }
-
-    const loadProfile = async () => {
-      try {
-        setIsLoading(true);
-        setErrorMessage("");
-        const result = await getMyPageProfile(userId);
-        const nextIntroduction = result.userIntroduce || "나의 소개를 입력해 주세요.";
-        setProfile(result);
-        setProfileImage(result.userPhotoUrl ?? "");
-        setIntroduction(nextIntroduction);
-        setDraftIntroduction(nextIntroduction);
-      } catch {
-        setErrorMessage("마이페이지 정보를 불러오지 못했습니다.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    void loadProfile();
-  }, [userId]);
-
-  const handleProfileImageChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    if (!["image/jpeg", "image/png", "image/jpg"].includes(file.type)) {
-      window.alert("이미지 파일만 업로드할 수 있습니다.");
-      return;
-    }
-
-    try {
-      setIsSaving(true);
-      setMessage("");
-      setErrorMessage("");
-      const result = await updateMyPagePhoto(file);
-      setProfileImage(result.attachedUrl ?? "");
-      setMessage("프로필 사진이 성공적으로 변경되었습니다.");
-    } catch {
-      setErrorMessage("사진 변경에 실패했습니다. 다시 시도해주세요.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const handleStartEdit = () => {
-    setDraftIntroduction(introduction);
-    setIsEditing(true);
-  };
-
-  const handleSaveIntroduction = async () => {
-    const nextValue = draftIntroduction.trim() || "나의 소개를 입력해 주세요.";
-
-    try {
-      setIsSaving(true);
-      setMessage("");
-      setErrorMessage("");
-      await updateMyPageIntroduce({ userIntroduce: nextValue });
-      setIntroduction(nextValue);
-      setProfile((prev) => (prev ? { ...prev, userIntroduce: nextValue } : prev));
-      setIsEditing(false);
-      setMessage("자기소개가 성공적으로 수정되었습니다.");
-    } catch {
-      setErrorMessage("저장에 실패했습니다. 다시 시도해주세요.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const handleCancelIntroduction = () => {
-    setDraftIntroduction(introduction);
-    setIsEditing(false);
-  };
+  const currentRole = profile?.roleName || roleName;
+  const displayRole = currentRole === "ADMIN" || currentRole === "SUPER_ADMIN" ? "임원" : "부원";
+  const profileImage = profile?.userPhotoUrl;
 
   return (
     <>
+      <S.AccountLayout>
       <S.Page>
         <S.Inner>
-          <S.Hero>
-            <S.Eyebrow>REVERSE</S.Eyebrow>
-            <S.Title>MY PAGE</S.Title>
-          </S.Hero>
-
-          <S.ContentGrid>
-            <S.ProfileCard>
-              <S.ProfileTop>
-                <S.AvatarButton
-                  type="button"
-                  aria-label="프로필 이미지 변경"
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  {profileImage ? (
-                    <S.AvatarImage src={profileImage} alt="" />
-                  ) : (
-                    displayName.slice(0, 1).toUpperCase()
-                  )}
-                </S.AvatarButton>
-                <S.HiddenFile
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/jpg"
-                  onChange={handleProfileImageChange}
-                />
-                <S.NameBlock>
-                  <S.RoleBadge>{displayRole}</S.RoleBadge>
-                  <S.UserName>{displayName}</S.UserName>
-                </S.NameBlock>
-              </S.ProfileTop>
-
-              <S.ProfileBody>
-                <S.InfoList>
-                  <div>
-                    <S.InfoLabel>ID</S.InfoLabel>
-                    <S.InfoValue>{profile?.userId ?? userId ?? "로그인 정보 없음"}</S.InfoValue>
-                  </div>
-                  <div>
-                    <S.InfoLabel>Mail</S.InfoLabel>
-                    <S.InfoValue>{displayEmail}</S.InfoValue>
-                  </div>
-                  <div>
-                    <S.InfoLabel>MBTI</S.InfoLabel>
-                    <S.InfoValue>{displayMbti}</S.InfoValue>
-                  </div>
-                  <S.PasswordButton
-                    type="button"
-                    onClick={() => navigate("/mypage/password")}
-                  >
-                    비밀번호 변경
-                  </S.PasswordButton>
-                </S.InfoList>
-
-                <S.IntroBox>
-                  <S.IntroHeader>
-                    <S.IntroTitle>자기소개</S.IntroTitle>
-                    {!isEditing ? (
-                      <S.IconButton type="button" onClick={handleStartEdit}>
-                        ↗
-                      </S.IconButton>
-                    ) : null}
-                  </S.IntroHeader>
-
-                  {isEditing ? (
-                    <>
-                      <S.IntroInput
-                        value={draftIntroduction}
-                        onChange={(event) => setDraftIntroduction(event.target.value)}
-                        placeholder="나의 소개를 입력해 주세요."
-                      />
-                      <S.EditActions>
-                        <S.SmallButton
-                          type="button"
-                          onClick={() => void handleSaveIntroduction()}
-                          disabled={isSaving}
-                        >
-                          확인
-                        </S.SmallButton>
-                        <S.SmallButton
-                          type="button"
-                          onClick={handleCancelIntroduction}
-                          disabled={isSaving}
-                        >
-                          취소
-                        </S.SmallButton>
-                      </S.EditActions>
-                    </>
-                  ) : (
-                    <S.IntroText>{introduction}</S.IntroText>
-                  )}
-                  {isLoading ? <S.StatusText>마이페이지 정보를 불러오는 중입니다.</S.StatusText> : null}
-                  {message ? <S.StatusText>{message}</S.StatusText> : null}
-                  {errorMessage ? <S.StatusText $error>{errorMessage}</S.StatusText> : null}
-                </S.IntroBox>
-              </S.ProfileBody>
-            </S.ProfileCard>
-
-            <S.ActivityCard>
-              <S.ActivityTitle>MY ACTIVITIES</S.ActivityTitle>
-              <S.ActivityList>
-                {activityItems.map((item) => (
-                  <S.ActivityButton
-                    key={item.path}
-                    type="button"
-                    onClick={() => navigate(item.path)}
-                  >
-                    <S.ActivityIcon aria-hidden="true">{item.icon}</S.ActivityIcon>
-                    <span>{item.label}</span>
-                    <S.Arrow aria-hidden="true">›</S.Arrow>
-                  </S.ActivityButton>
-                ))}
-              </S.ActivityList>
-            </S.ActivityCard>
-          </S.ContentGrid>
+          <S.Breadcrumb>계정 설정</S.Breadcrumb>
+          <S.ProfileHeader aria-label="내 프로필">
+            <S.AvatarButton
+              type="button"
+              aria-label="프로필 사진 변경"
+              title="프로필 사진 변경"
+              disabled={!profile || isLoading || isSaving}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {profileImage && failedImage !== profileImage ? (
+                <S.AvatarImage src={profileImage} alt="" onError={() => setFailedImage(profileImage)} />
+              ) : displayName.slice(0, 1).toUpperCase()}
+            </S.AvatarButton>
+            <S.HiddenFile
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void savePhoto(file);
+              }}
+            />
+            <S.Identity>
+              <S.NameRow><S.UserName>{displayName}</S.UserName><S.Role>{displayRole}</S.Role></S.NameRow>
+              <S.Handle>@{profile?.userId || userId}</S.Handle>
+              <S.Introduction>{profile?.userIntroduce || "아직 자기소개가 등록되지 않았습니다."}</S.Introduction>
+            </S.Identity>
+            <S.EditProfileButton
+              type="button"
+              aria-haspopup="dialog"
+              disabled={!profile || isLoading || isSaving}
+              onClick={() => { clearFeedback(); setIsEditing(true); }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="m15 5 4 4M4 20l4-1L20 7l-4-4L4 15z" />
+              </svg>
+              프로필 수정
+            </S.EditProfileButton>
+          </S.ProfileHeader>
+          <S.ActivityNav role="tablist" aria-label="마이페이지 메뉴">
+            {activityItems.map((item, index) => (
+              <S.ActivityTab
+                key={item.id}
+                ref={(element) => { tabRefs.current[index] = element; }}
+                id={`mypage-tab-${item.id}`}
+                type="button"
+                role="tab"
+                $active={activeTab === item.id}
+                aria-selected={activeTab === item.id}
+                aria-controls="mypage-panel"
+                tabIndex={activeTab === item.id ? 0 : -1}
+                onClick={() => setActiveTab(item.id)}
+                onKeyDown={(event) => {
+                  let nextIndex: number;
+                  if (event.key === "ArrowRight") nextIndex = (index + 1) % activityItems.length;
+                  else if (event.key === "ArrowLeft") nextIndex = (index - 1 + activityItems.length) % activityItems.length;
+                  else if (event.key === "Home") nextIndex = 0;
+                  else if (event.key === "End") nextIndex = activityItems.length - 1;
+                  else return;
+                  event.preventDefault();
+                  setActiveTab(activityItems[nextIndex].id);
+                  tabRefs.current[nextIndex]?.focus();
+                }}
+              >{item.label}</S.ActivityTab>
+            ))}
+          </S.ActivityNav>
+          <S.Overview id="mypage-panel" role="tabpanel" aria-labelledby={`mypage-tab-${activeTab}`} tabIndex={0} aria-busy={activeTab === "overview" && isLoading}>
+            {isLoading && activeTab === "overview" && <S.Note role="status">마이페이지 정보를 불러오는 중입니다.</S.Note>}
+            {isSaving && !isEditing && <S.Note role="status">프로필 사진을 저장하는 중입니다.</S.Note>}
+            {message && <S.SuccessText role="status">{message}</S.SuccessText>}
+            {errorMessage && !isEditing && <S.ErrorText role="alert">{errorMessage}</S.ErrorText>}
+            {activeTab === "overview" ? <>
+            <section aria-labelledby="basic-info-title">
+              <S.SectionTitle id="basic-info-title">기본 정보</S.SectionTitle>
+              <S.InfoList>
+                <S.InfoRow><S.InfoLabel>아이디</S.InfoLabel><S.InfoValue>{profile?.userId || userId || "—"}</S.InfoValue></S.InfoRow>
+                <S.InfoRow><S.InfoLabel>이메일</S.InfoLabel><S.InfoValue>{profile?.userEmail || (isLoading ? "불러오는 중" : "미등록")}</S.InfoValue></S.InfoRow>
+                <S.InfoRow><S.InfoLabel>MBTI</S.InfoLabel><S.InfoValue>{profile?.userMbti || (isLoading ? "불러오는 중" : "미등록")}</S.InfoValue></S.InfoRow>
+              </S.InfoList>
+            </section>
+            <S.SecuritySection aria-labelledby="account-title">
+              <S.SectionTitle id="account-title">계정 관리</S.SectionTitle>
+              <S.SecurityRow>
+                <div><S.SecurityTitle>비밀번호</S.SecurityTitle></div>
+                <S.OutlineLink as={Link} to="/mypage/password">비밀번호 변경</S.OutlineLink>
+              </S.SecurityRow>
+            </S.SecuritySection>
+            </> : <MyActivityPanel key={`${userId}-${activeTab}`} tab={activeTab} userId={userId} />}
+          </S.Overview>
         </S.Inner>
       </S.Page>
-      <Footer />
+      <Footer compact />
+      </S.AccountLayout>
+      {isEditing && <ProfileEditModal introduction={profile?.userIntroduce ?? ""} isSaving={isSaving} errorMessage={errorMessage} onSave={saveIntroduction} onClose={() => setIsEditing(false)} />}
     </>
   );
 }

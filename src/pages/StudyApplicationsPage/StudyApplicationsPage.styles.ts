@@ -12,9 +12,9 @@ export const EmptyState = styled.div`
   place-items: center;
   min-height: 180px;
   padding: 28px;
-  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border: 1px dashed var(--site-border);
   border-radius: 12px;
-  color: rgba(238, 242, 255, 0.62);
+  color: var(--site-muted);
   font-size: 16px;
   text-align: center;
 `;

@@ -1,369 +1,229 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { buttonPrimary, buttonQuiet, buttonSecondary } from "../../styles/buttonStyles";
 
-export const Page = styled.section`
-  min-height: calc(100vh - 70px);
-  padding: 76px 24px 56px;
-  background: linear-gradient(180deg, #2a2d36 0%, #373b46 100%);
+const focusRing = css`
+  &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px; }
 `;
-
-export const Frame = styled.div`
-  max-width: 1320px;
-  margin: 0 auto;
-  min-height: 740px;
-  padding: 30px 40px 44px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-`;
-
-export const Hero = styled.div`
-  text-align: center;
-  padding: 6px 0 54px;
-`;
-
-export const HeroTitle = styled.h1`
-  margin: 0;
-  color: #d7d9f7;
-  font-size: clamp(48px, 7vw, 76px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.02em;
-`;
-
-export const HeroText = styled.p`
-  margin: 14px 0 0;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 14px;
-  line-height: 1.5;
-`;
-
-export const FormCard = styled.form`
-  max-width: 890px;
-  margin: 18px auto 0;
-  padding: 30px 30px 32px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  border-radius: 8px;
-  background: rgba(153, 156, 168, 0.34);
-`;
-
-export const Field = styled.div`
-  & + & {
-    margin-top: 18px;
-  }
-`;
-
-export const Label = styled.label`
-  display: block;
-  margin-bottom: 10px;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-`;
-
-export const Input = styled.input`
-  width: 100%;
-  height: 46px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-size: 14px;
-  outline: none;
-
-  &::placeholder {
-    color: rgba(255, 255, 255, 0.46);
-  }
-`;
-
-export const AttachmentInput = styled(Input)`
-  max-width: 450px;
-`;
-
-export const ErrorText = styled.p`
-  margin: 18px 0 0;
-  color: #ff9d9d;
-  font-size: 14px;
-  font-weight: 600;
-`;
-
-export const TextArea = styled.textarea`
-  width: 100%;
-  min-height: 288px;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-size: 14px;
-  line-height: 1.5;
-  resize: vertical;
-  outline: none;
-
-  &::placeholder {
-    color: rgba(255, 255, 255, 0.46);
-  }
-`;
-
-export const CategoryRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-`;
-
-export const CategoryButton = styled.button<{ $active: boolean }>`
-  min-width: 76px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid
-    ${({ $active }) =>
-      $active ? "rgba(255, 255, 255, 0.82)" : "rgba(255, 255, 255, 0.24)"};
-  border-radius: 4px;
-  background: ${({ $active }) =>
-    $active ? "rgba(255, 255, 255, 0.92)" : "rgba(43, 43, 43, 0.28)"};
-  color: ${({ $active }) => ($active ? "#2f3138" : "#ffffff")};
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-`;
-
-export const AttachmentRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-`;
-
-export const AttachmentList = styled.div`
+export const Layout = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-  max-width: 520px;
+  min-height: calc(100svh - 70px);
+  background: var(--site-background);
+  color: var(--site-text);
 `;
-
-export const AttachmentItem = styled.div`
+export const Page = styled.main`
+  flex: 1;
+  width: 100%;
+  padding: 52px 32px 70px;
+  line-height: 1.65;
+  @media (max-width: 650px) { padding: 35px 22px 45px; }
+`;
+export const Frame = styled.div`
+  max-width: 816px;
+  margin: 0 auto;
+`;
+export const BackButton = styled.button`
+  ${buttonQuiet}
+  &:hover:not(:disabled) { color: var(--site-text); }
+`;
+export const HeroTitle = styled.h1`
+  margin: 23px 0 30px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  @media (max-width: 650px) { font-size: 26px; }
+`;
+export const FormCard = styled.form`
+  width: 100%;
+`;
+export const CategoryRow = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 36px;
-  padding: 8px 10px 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+`;
+export const Label = styled.label`
+  color: var(--site-muted);
+  font-size: 14px;
+`;
+export const CategorySelect = styled.select`
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 32px 8px 12px;
+  border: 1px solid var(--site-border);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--site-surface);
+  color: var(--site-text);
+  color-scheme: var(--site-color-scheme, dark);
+  font: inherit;
+  font-size: 14px;
+  &:disabled { opacity: 0.65; cursor: not-allowed; }
+  ${focusRing}
 `;
-
-export const AttachmentName = styled.span`
+export const Input = styled.input`
+  display: block;
+  width: 100%;
+  padding: 15px 0 22px;
+  border: 0;
+  border-bottom: 1px solid var(--site-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--site-text);
+  font: inherit;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  outline: none;
+  &::placeholder { color: var(--site-muted); }
+  &:focus { border-color: var(--site-accent); }
+  @media (max-width: 650px) { font-size: 23px; }
+`;
+export const TextArea = styled.textarea`
+  display: block;
+  width: 100%;
+  height: 380px;
+  padding: 23px 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--site-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.9;
+  resize: none;
+  overflow-y: auto;
+  &::placeholder { color: var(--site-muted); }
+  &:focus-visible { outline: 1px solid var(--site-border); outline-offset: 4px; }
+  @media (max-width: 650px) { height: 300px; }
+`;
+export const Attachments = styled.div`
+  padding: 12px 0 24px;
+  border-top: 1px solid var(--site-border);
+`;
+export const Tools = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+`;
+export const ToolButton = styled.button`
+  ${buttonQuiet}
+  &:hover:not(:disabled) { color: var(--site-text); }
+`;
+export const CharacterCount = styled.span`
+  margin-left: auto;
+  color: var(--site-muted);
+  font-size: 14px;
+`;
+export const AttachmentRow = styled.div`
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  &[hidden] { display: none; }
+`;
+export const AttachmentInput = styled.input`
+  flex: 1;
   min-width: 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 13px;
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 8px 10px;
+  border: 1px solid var(--site-border);
+  border-radius: 5px;
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: inherit;
+  font-size: 16px;
+  &::placeholder { color: var(--site-muted); }
+  ${focusRing}
 `;
-
-export const AttachmentButton = styled.button`
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 18px;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
+export const AttachmentList = styled.ul`
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
 `;
-
-export const AttachmentRemoveButton = styled(AttachmentButton)`
-  width: auto;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 12px;
-  font-weight: 700;
+export const AttachmentItem = styled.li`
+  display: flex;
+  align-items: center;
+  gap: 10px;
 `;
-
-export const AttachmentPickerButton = styled(AttachmentButton)``;
-
+export const AttachmentName = styled.span`
+  flex: 1;
+  min-width: 0;
+  color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+`;
 export const FileInput = styled.input`
   display: none;
 `;
-
-export const Divider = styled.div`
-  height: 1px;
-  margin: 32px 0 20px;
-  background: rgba(255, 255, 255, 0.44);
+export const AttachmentPreview = styled.img`
+  flex: none;
+  width: 48px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
 `;
-
+export const ErrorText = styled.p`
+  margin: 16px 0;
+  color: var(--site-error, #ffb1b1);
+  font-size: 14px;
+  line-height: 1.7;
+`;
+export const Note = styled.p`
+  margin-bottom: 16px;
+  color: var(--site-muted);
+  font-size: 14px;
+`;
 export const ActionRow = styled.div`
   display: flex;
-  justify-content: center;
-  gap: 132px;
-
-  @media (max-width: 640px) {
-    gap: 20px;
-    justify-content: space-between;
-  }
-`;
-
-export const SubmitButton = styled.button`
-  min-width: 248px;
-  height: 40px;
-  padding: 0 20px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: 4px;
-  background: rgba(39, 39, 39, 0.34);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
-`;
-
-export const CancelButton = styled.button`
-  min-width: 98px;
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
-`;
-
-export const ModalOverlay = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(9, 12, 18, 0.32);
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 21px;
+  border-top: 1px solid var(--site-border);
 `;
-
-export const ModalCard = styled.div`
-  position: relative;
-  width: min(100%, 582px);
-  min-height: 190px;
-  padding: 34px 30px 30px;
-  border: 1px solid #d9d9e1;
-  border-radius: 4px;
-  background: #ffffff;
-  color: #242424;
-  box-shadow: 0 16px 48px rgba(15, 18, 28, 0.18);
-
-  @media (max-width: 768px) {
-    min-height: auto;
-    padding: 34px 24px 24px;
-  }
+export const CancelButton = styled.button`
+  ${buttonSecondary}
 `;
-
-export const ModalCloseButton = styled.button`
-  position: absolute;
-  top: 18px;
-  right: 17px;
-  width: 24px;
-  height: 24px;
+export const SubmitButton = styled(CancelButton)`
+  ${buttonPrimary}
+  &:hover:not(:disabled) { background: var(--site-accent); border-color: var(--site-accent); }
+`;
+export const ConfirmDialog = styled.dialog`
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  margin: auto;
   padding: 0;
-  border: none;
-  background: transparent;
-  color: #222222;
-  font-size: 26px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
+  overflow-y: auto;
+  border: 1px solid var(--site-border);
+  border-radius: 9px;
+  background: var(--site-surface);
+  color: var(--site-text);
+  &::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); }
 `;
-
+export const DialogContent = styled.div`
+  padding: 25px;
+`;
 export const ModalTitle = styled.h2`
   margin: 0;
-  padding-right: 36px;
-  color: #222222;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.28;
-  white-space: nowrap;
-
-  @media (max-width: 640px) {
-    font-size: 19px;
-    white-space: normal;
-  }
-`;
-
-export const ModalText = styled.p`
-  margin: 16px 0 0;
-  color: #222222;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 19px;
+  font-weight: 600;
   line-height: 1.5;
-  white-space: nowrap;
-
-  @media (max-width: 640px) {
-    white-space: normal;
-  }
+  word-break: keep-all;
 `;
-
+export const ModalText = styled.p`
+  margin-top: 14px;
+  color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+`;
 export const ModalActions = styled.div`
   display: flex;
   justify-content: flex-end;
-  gap: 14px;
-  margin-top: 20px;
-`;
-
-export const ModalSecondaryButton = styled.button`
-  min-width: 54px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #d7d5df;
-  border-radius: 6px;
-  background: #e4e2ea;
-  box-shadow: inset 0 10px 10px -8px rgba(118, 116, 132, 0.55);
-  color: #5d5b64;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
-`;
-
-export const ModalPrimaryButton = styled.button`
-  min-width: 54px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #242424;
-  border-radius: 6px;
-  background: #242424;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
+  gap: 9px;
+  margin-top: 24px;
 `;

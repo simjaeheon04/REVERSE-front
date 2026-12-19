@@ -1,12 +1,11 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 58px 24px 68px;
-  background:
-    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.04), transparent 32%),
-    linear-gradient(180deg, #262a33 0%, #20242c 100%);
-  color: #ffffff;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -18,7 +17,7 @@ export const HeroSection = styled.section``;
 
 export const ProjectTitle = styled.h1`
   margin: 0 0 42px;
-  color: #cfd5f4;
+  color: var(--site-muted);
   font-size: clamp(48px, 6vw, 76px);
   font-weight: 400;
   line-height: 1;
@@ -35,8 +34,8 @@ export const HeroImage = styled.img`
 export const ProjectInfoLabel = styled.div`
   margin-top: 28px;
   padding-top: 2px;
-  border-top: 1px solid rgba(255, 255, 255, 0.64);
-  color: rgba(255, 255, 255, 0.16);
+  border-top: 1px solid var(--site-border);
+  color: var(--site-accent);
   font-size: 16px;
   font-weight: 700;
 `;
@@ -57,7 +56,7 @@ export const SectionTitle = styled.h2`
   position: relative;
   width: fit-content;
   margin: 0 0 10px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 31px;
   font-weight: 900;
   line-height: 1;
@@ -79,9 +78,9 @@ export const IntroductionSection = styled.section``;
 export const IntroductionBox = styled.div`
   min-height: 430px;
   padding: 44px 40px 42px;
-  border: 2px solid rgba(255, 255, 255, 0.72);
+  border: 2px solid var(--site-border);
   border-radius: 4px;
-  background: rgba(129, 134, 145, 0.48);
+  background: var(--site-highlight);
   box-sizing: border-box;
 `;
 
@@ -103,14 +102,14 @@ export const InfoRow = styled.div`
 `;
 
 export const InfoLabel = styled.div`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 15px;
   font-weight: 900;
   line-height: 1.35;
 `;
 
 export const InfoValue = styled.div`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
@@ -125,9 +124,9 @@ export const LeaderCard = styled.div`
   gap: 18px;
   min-height: 96px;
   padding: 20px 22px;
-  border: 2px solid rgba(255, 255, 255, 0.72);
+  border: 2px solid var(--site-border);
   border-radius: 4px;
-  background: rgba(129, 134, 145, 0.22);
+  background: var(--site-surface);
   box-sizing: border-box;
 `;
 
@@ -137,16 +136,16 @@ export const LeaderIcon = styled.span`
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 2px solid rgba(255, 255, 255, 0.78);
+  border: 2px solid var(--site-border);
   border-radius: 999px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 8px;
   font-weight: 900;
   white-space: nowrap;
 `;
 
 export const LeaderName = styled.strong`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 16px;
   font-weight: 900;
 `;
@@ -160,17 +159,12 @@ export const ApplyRow = styled.div`
 `;
 
 export const ApplyButton = styled.button`
+  ${buttonPrimary}
   width: 76px;
-  height: 40px;
-  border: none;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #3f4f73 0%, #273451 100%);
-  box-shadow: 0 6px 14px rgba(16, 23, 37, 0.26);
-  cursor: pointer;
 `;
 
 export const ApplyText = styled.span`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 12px;
   font-weight: 700;
 `;
@@ -182,18 +176,10 @@ export const NotFoundBox = styled.div`
   align-items: center;
   justify-content: center;
   gap: 16px;
-  color: #ffffff;
+  color: var(--site-text);
 `;
 
 export const BackButton = styled.button`
+  ${buttonSecondary}
   min-width: 180px;
-  height: 42px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
 `;

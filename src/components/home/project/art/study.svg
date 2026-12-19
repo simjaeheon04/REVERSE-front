@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" fill="none">
+  <defs>
+    <linearGradient id="mint" x2=".85" y2=".65">
+      <stop stop-color="#96efd6"/><stop offset=".55" stop-color="#45c6ab"/><stop offset="1" stop-color="#139a89"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d7eaff"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#aec5e2"/><stop offset=".32" stop-color="#edf7ff"/><stop offset=".8" stop-color="#d6e6fa"/><stop offset="1" stop-color="#abbfda"/>
+    </linearGradient>
+    <linearGradient id="spine" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".4"/><stop offset=".25" stop-color="white" stop-opacity=".15"/><stop offset="1" stop-color="#125c61" stop-opacity=".35"/>
+    </linearGradient>
+    <g id="book">
+      <g transform="matrix(.87 -.37 .59 .5 0 0)">
+        <rect x="-87" y="-66" width="174" height="132" rx="8"/>
+      </g>
+      <g transform="matrix(.87 -.37 0 1 39 33)">
+        <rect x="-85" y="-34" width="169" height="34" rx="2"/>
+        <path d="M-76-30H82Q77-18 82-5H-76Z" fill="url(#paper)"/>
+        <path d="M-76-19H78M-76-12H78" stroke="#bdd5ee" stroke-opacity=".55"/>
+      </g>
+      <g transform="matrix(.59 .5 0 1 -75.7 32.2)">
+        <rect x="-66" y="-34" width="132" height="34" rx="6"/>
+        <rect x="-66" y="-34" width="132" height="34" rx="6" fill="url(#spine)"/>
+        <path d="M-45-33V-1M-36-33V-1M44-33V-1" stroke="white" stroke-opacity=".6" stroke-width="4"/>
+      </g>
+      <g transform="matrix(.87 -.37 .59 .5 0 -34)">
+        <rect x="-87" y="-66" width="174" height="132" rx="8" stroke="white" stroke-opacity=".7"/>
+        <path d="M-73-66V66" stroke="#147868" stroke-opacity=".25" stroke-width="2"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(12 12) scale(.92)">
+  <use href="#book" x="150" y="169" fill="#20ad96"/>
+  <use href="#book" x="150" y="135" fill="url(#snow)" transform="rotate(7 150 130)"/>
+  <use href="#book" x="150" y="100" fill="url(#mint)"/>
+  <path d="M215 104l18-8 9 7v31l-9-4-9 12v-31Z" fill="#135e60"/>
+  <g transform="matrix(.87 -.37 .59 .5 150 66)" stroke="white" stroke-width="7" stroke-linecap="round">
+    <path d="M-7-28Q-20-28-20-16V-9Q-20 0-32 0Q-20 0-20 9V16Q-20 28-7 28M20-28Q33-28 33-16V-9Q33 0 45 0Q33 0 33 9V16Q33 28 20 28"/>
+  </g>
+  </g>
+</svg>

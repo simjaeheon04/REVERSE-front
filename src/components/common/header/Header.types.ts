@@ -17,6 +17,7 @@ export interface HeaderMenuItem {
 
 export interface HeaderProps {
   menus: HeaderMenuItem[];
+  isHome?: boolean;
   logo?: string;
   loginText?: string;
   myPageText?: string;

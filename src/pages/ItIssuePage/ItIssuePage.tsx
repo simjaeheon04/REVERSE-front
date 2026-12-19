@@ -1,28 +1,53 @@
 import { useEffect, useState } from "react";
 import Footer from "../../components/common/footer/Footer";
 import { getItIssues, type ItIssue } from "../../services/itIssueApi";
-import { FALLBACK_IT_ISSUES } from "./itIssueFallbackData";
 import * as S from "./ItIssuePage.styles";
 
-const defaultIssueImage = FALLBACK_IT_ISSUES[0]?.imageUrl ?? "";
+function getSource(value: string) {
+  try {
+    const url = new URL(value);
+    return (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function Story({ issue, featured }: { issue: ItIssue; featured: boolean }) {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const source = getSource(issue.sourceUrl);
+  const showImage = !!issue.imageUrl && failedImage !== issue.imageUrl;
+  return (
+    <S.Story $featured={featured}>
+      {showImage && <S.Image src={issue.imageUrl} alt="" loading="lazy" onError={() => setFailedImage(issue.imageUrl)} />}
+      <div>
+        {source && <S.Source>{source.hostname.replace(/^www\./, "")}</S.Source>}
+        <S.StoryTitle>{source ? <a href={source.href} target="_blank" rel="noopener noreferrer">
+          {issue.title} <span aria-label="새 탭">↗</span>
+        </a> : issue.title}</S.StoryTitle>
+      </div>
+    </S.Story>
+  );
+}
 
 export default function ItIssuePage() {
   const [issues, setIssues] = useState<ItIssue[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
     const loadIssues = async () => {
       try {
         setIsLoading(true);
         setErrorMessage("");
         const result = await getItIssues();
-        setIssues(result);
+        if (!cancelled) setIssues(result);
       } catch {
+        if (cancelled) return;
         setIssues([]);
         setErrorMessage("IT 이슈를 불러오는 데 실패했습니다. 다시 시도해 주세요.");
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
 
@@ -32,61 +57,24 @@ export default function ItIssuePage() {
       void loadIssues();
     }, 24 * 60 * 60 * 1000);
 
-    return () => window.clearInterval(refreshTimer);
+    return () => { cancelled = true; window.clearInterval(refreshTimer); };
   }, []);
-
-  const handleOpenSource = (sourceUrl: string) => {
-    if (!sourceUrl) {
-      window.alert("연결할 원문 링크가 없습니다.");
-      return;
-    }
-
-    window.open(sourceUrl, "_blank", "noopener,noreferrer");
-  };
 
   return (
     <>
       <S.Page>
-        <S.Inner>
-          <S.Hero>
-            <S.Eyebrow>REVERSE</S.Eyebrow>
-            <S.Title>IT ISSUE</S.Title>
-            <S.Subtitle>Today IT 이슈</S.Subtitle>
-          </S.Hero>
-
-          <S.Divider />
-
-          <S.IssueGrid>
-            {issues.length ? (
-              issues.map((issue) => (
-                <S.IssueCard
-                  key={issue.id}
-                  type="button"
-                  onClick={() => handleOpenSource(issue.sourceUrl)}
-                  aria-label={`${issue.title} 원문으로 이동`}
-                >
-                  <S.CardImage src={issue.imageUrl || defaultIssueImage} alt="" />
-                  <S.CardBody>
-                    <S.CardTitle>{issue.title}</S.CardTitle>
-                    <S.TitleRule />
-                    <S.CardFooter>
-                      <S.LinkButton>
-                        {issue.sourceUrl ? "Apply Now" : "No Link"}
-                        <span aria-hidden="true">{">"}</span>
-                      </S.LinkButton>
-                    </S.CardFooter>
-                  </S.CardBody>
-                </S.IssueCard>
-              ))
-            ) : (
-              <S.EmptyState>
-                {isLoading
-                  ? "현재 이슈를 불러오는 중입니다."
-                  : errorMessage || "현재 불러올 이슈가 없습니다."}
-              </S.EmptyState>
-            )}
-          </S.IssueGrid>
-        </S.Inner>
+        <S.Heading>
+          <h1>IT 이슈</h1>
+          <p>개발과 기술 소식을 모아봅니다.</p>
+        </S.Heading>
+        {issues.length ? <>
+          <Story key={issues[0].id} issue={issues[0]} featured />
+          {issues.length > 1 && <S.Feed aria-label="더 많은 기술 소식">
+            {issues.slice(1).map((issue) => <Story key={issue.id} issue={issue} featured={false} />)}
+          </S.Feed>}
+        </> : <S.State role={errorMessage ? "alert" : "status"}>
+          {isLoading ? "최신 이슈를 불러오는 중입니다." : errorMessage || "등록된 이슈가 없습니다."}
+        </S.State>}
       </S.Page>
       <Footer />
     </>

@@ -1,12 +1,11 @@
 import styled from "styled-components";
-import loginBg from "../../../assets/images/auth-bg.jpg";
 
 export const Page = styled.main`
   min-height: calc(100vh - 74px);
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
-  background: url(${loginBg}) center center / cover no-repeat;
+  background: var(--site-background);
 `;
 
 export const Content = styled.section`

@@ -1,10 +1,11 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 42px 24px 72px;
-  background: linear-gradient(180deg, #272b34 0%, #1f242d 68%, #111722 100%);
-  color: #ffffff;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -17,7 +18,7 @@ export const Hero = styled.section`
   justify-items: center;
   gap: 8px;
   padding: 20px 0 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.56);
+  border-bottom: 1px solid var(--site-border);
   text-align: center;
 `;
 
@@ -30,7 +31,7 @@ export const Eyebrow = styled.p`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #d7d9f7;
+  color: var(--site-text);
   font-family: "Jersey 25", "Pretendard", sans-serif;
   font-size: clamp(52px, 9vw, 76px);
   font-weight: 800;
@@ -39,7 +40,7 @@ export const Title = styled.h1`
 
 export const Description = styled.p`
   margin: 10px 0 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--site-muted);
   font-size: 14px;
   line-height: 1.6;
 `;
@@ -47,9 +48,9 @@ export const Description = styled.p`
 export const Card = styled.section`
   margin-top: 42px;
   padding: 38px 42px 42px;
-  border: 1px solid rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--site-border);
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(123, 121, 139, 0.78), rgba(76, 78, 91, 0.82));
+  background: var(--site-surface);
 
   @media (max-width: 600px) {
     padding: 30px 22px 32px;
@@ -58,7 +59,7 @@ export const Card = styled.section`
 
 export const CardHeader = styled.header`
   padding-bottom: 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  border-bottom: 1px solid var(--site-border);
 `;
 
 export const CardTitle = styled.h2`
@@ -69,7 +70,7 @@ export const CardTitle = styled.h2`
 
 export const Guide = styled.p`
   margin: 8px 0 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--site-muted);
   font-size: 13px;
 `;
 
@@ -97,7 +98,7 @@ export const Input = styled.input`
   width: 100%;
   height: 48px;
   padding: 0 76px 0 15px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid var(--site-border);
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.92);
   color: #252832;
@@ -105,11 +106,11 @@ export const Input = styled.input`
   outline: none;
 
   &::placeholder {
-    color: #9296a1;
+    color: var(--site-muted);
   }
 
   &:focus {
-    border-color: #d8d2ff;
+    border-color: var(--site-muted);
     box-shadow: 0 0 0 3px rgba(216, 210, 255, 0.2);
   }
 `;
@@ -123,8 +124,8 @@ export const VisibilityButton = styled.button`
   height: 28px;
   border: none;
   border-radius: 4px;
-  background: #d8d2ff;
-  color: #5f5872;
+  background: var(--site-highlight);
+  color: var(--site-text);
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
@@ -135,8 +136,8 @@ export const Message = styled.p<{ $error: boolean }>`
   padding: 12px 14px;
   border: 1px solid ${({ $error }) => ($error ? "rgba(255, 144, 144, 0.46)" : "rgba(159, 255, 201, 0.42)")};
   border-radius: 5px;
-  background: ${({ $error }) => ($error ? "rgba(115, 41, 50, 0.24)" : "rgba(34, 103, 68, 0.22)")};
-  color: ${({ $error }) => ($error ? "#ffc0c0" : "#b9ffd8")};
+  background: ${({ $error }) => ($error ? "var(--site-error-surface)" : "var(--site-success-surface)")};
+  color: ${({ $error }) => ($error ? "var(--site-error)" : "var(--site-accent)")};
   font-size: 13px;
   line-height: 1.5;
 `;
@@ -162,17 +163,12 @@ const ActionButton = styled.button`
 `;
 
 export const SecondaryButton = styled(ActionButton)`
-  border: 1px solid rgba(255, 255, 255, 0.46);
-  background: transparent;
-  color: #ffffff;
+  ${buttonSecondary}
 `;
 
 export const PrimaryButton = styled(ActionButton)`
-  border: none;
-  background: #d8d2ff;
-  color: #5f5872;
-
+  ${buttonPrimary}
   &:hover:not(:disabled) {
-    background: #e4e0ff;
+    background: var(--site-sky);
   }
 `;

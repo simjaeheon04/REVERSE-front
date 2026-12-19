@@ -13,9 +13,23 @@ export type TermsResponse = TermsPayload & {
   id: number;
 };
 
+type TermsApiRecord = TermsPayload & {
+  id?: number;
+  termsId?: number;
+};
+
+const normalizeTerm = (term: TermsApiRecord): TermsResponse | null => {
+  const id = term.termsId ?? term.id;
+  return typeof id === "number" && Number.isSafeInteger(id) && id > 0 ? { ...term, id } : null;
+};
+
 export const getTermsList = async (): Promise<TermsResponse[]> => {
-  const response = await axiosInstance.get("/api/terms");
-  return response.data;
+  const response = await axiosInstance.get<TermsApiRecord[]>("/api/terms");
+  if (!Array.isArray(response.data)) return [];
+  return response.data.flatMap((item) => {
+    const term = normalizeTerm(item);
+    return term ? [term] : [];
+  });
 };
 
 export const createTerms = async (

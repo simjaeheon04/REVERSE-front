@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1">
+      <stop stop-color="#fff0e8"/>
+      <stop offset=".5" stop-color="#eeeaff"/>
+      <stop offset="1" stop-color="#cdeaff"/>
+    </linearGradient>
+    <radialGradient id="head" cx=".32" cy=".22" r=".83">
+      <stop stop-color="#fff"/>
+      <stop offset=".45" stop-color="#f8fcff"/>
+      <stop offset=".76" stop-color="#e1e5fd"/>
+      <stop offset=".94" stop-color="#bec5ea"/>
+      <stop offset="1" stop-color="#dedffc"/>
+    </radialGradient>
+    <radialGradient id="shoulders" cx=".3" cy=".14" r=".78">
+      <stop stop-color="#cdf1ff"/>
+      <stop offset=".42" stop-color="#abd7ff"/>
+      <stop offset=".85" stop-color="#98b5f1"/>
+      <stop offset="1" stop-color="#8295d5"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-75%" width="200%" height="250%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="160" height="160" fill="url(#sky)"/>
+  <circle cx="87" cy="70" r="35" fill="#396eb8" opacity=".2" filter="url(#blur)"/>
+  <ellipse cx="80" cy="158" rx="62" ry="61" fill="url(#shoulders)"/>
+  <ellipse cx="84" cy="102" rx="23" ry="5" fill="#626eba" opacity=".32" filter="url(#blur)"/>
+  <circle cx="80" cy="59" r="35" fill="url(#head)"/>
+</svg>

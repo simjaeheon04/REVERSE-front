@@ -1,5 +1,8 @@
 ﻿import { AxiosError } from "axios";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import CommunityHeading from "../board/CommunityHeading";
+import ReadDialog from "../common/ReadDialog/ReadDialog";
+import { formatPostDate, getBoardPageNumbers } from "../board/boardListUtils";
 import * as S from "./NoticeSection.styles";
 import {
   getNoticeDetail,
@@ -7,20 +10,6 @@ import {
   type NoticeDetail,
   type NoticeListItem,
 } from "../../services/noticeApi";
-
-const getCategoryColor = (category: string) => {
-  const key = category.trim().toLowerCase();
-
-  if (key.includes("external") || key.includes("대외")) {
-    return "#4b78ff";
-  }
-
-  if (key.includes("club") || key.includes("동아리")) {
-    return "#7d5cff";
-  }
-
-  return "#5b647a";
-};
 
 const getNoticeErrorMessage = (error: unknown, notice?: NoticeListItem) => {
   if (error instanceof AxiosError) {
@@ -58,8 +47,12 @@ export default function NoticeSection() {
   const [knownCategories, setKnownCategories] = useState<string[]>([]);
   const [isLoadingList, setIsLoadingList] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [detailError, setDetailError] = useState("");
+  const [loadingDetail, setLoadingDetail] = useState<number | null>(null);
+  const request = useRef(0);
 
   useEffect(() => {
+    let cancelled = false;
     const loadNotices = async () => {
       try {
         setIsLoadingList(true);
@@ -70,12 +63,14 @@ export default function NoticeSection() {
         });
 
         const categories = Array.from(
-          new Set(result.content.map((notice) => notice.category).filter(Boolean))
+          new Set(result.content.map((notice) => notice.category).filter((category) => category && category !== "전체"))
         );
 
+        if (cancelled) return;
         setNoticePage(result);
         setKnownCategories((prev) => Array.from(new Set([...prev, ...categories])));
       } catch (error) {
+        if (cancelled) return;
         console.error("[notice/list] failed", error);
         setNoticePage({
           content: [],
@@ -86,187 +81,81 @@ export default function NoticeSection() {
         });
         setErrorMessage("공지사항 목록을 불러오지 못했습니다.");
       } finally {
-        setIsLoadingList(false);
+        if (!cancelled) setIsLoadingList(false);
       }
     };
 
     void loadNotices();
+    return () => { cancelled = true; };
   }, [currentPage, selectedCategory]);
 
-  useEffect(() => {
-    if (!selectedNotice) {
-      document.body.style.overflow = "unset";
-      return;
-    }
-
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [selectedNotice]);
-
-  const categories = useMemo(() => ["", ...knownCategories], [knownCategories]);
-
-  const handleOpenModal = async (notice: NoticeListItem) => {
-    try {
-      setErrorMessage("");
-      const detail = await getNoticeDetail(notice.id, {
-        requiresAuth: !notice.isExternal,
-      });
-      setSelectedNotice(detail);
-    } catch (error) {
-      console.error("[notice/detail] failed", {
-        notice,
-        error,
-      });
-      setErrorMessage(getNoticeErrorMessage(error, notice));
-    }
-  };
-
-  const handleCloseModal = () => {
-    setSelectedNotice(null);
-  };
-
-  const handleCategoryChange = (category: string) => {
+  const changePage = (page: number, category = selectedCategory) => {
+    request.current += 1;
+    setLoadingDetail(null);
+    setDetailError("");
     setSelectedCategory(category);
-    setCurrentPage(0);
+    setCurrentPage(page);
   };
 
-  const totalPages = Math.max(noticePage.totalPages, 1);
+  const openNotice = async (notice: NoticeListItem) => {
+    const token = ++request.current;
+    setLoadingDetail(notice.id);
+    setDetailError("");
+    try {
+      const detail = await getNoticeDetail(notice.id, { requiresAuth: !notice.isExternal });
+      if (request.current === token) setSelectedNotice(detail);
+    } catch (error) {
+      if (request.current === token) setDetailError(getNoticeErrorMessage(error, notice));
+    } finally {
+      if (request.current === token) setLoadingDetail(null);
+    }
+  };
+
+  const rows = [...noticePage.content].sort((a, b) =>
+    Number(!!b.isPinned) - Number(!!a.isPinned) || b.createdAt.localeCompare(a.createdAt));
+  const pages = getBoardPageNumbers(currentPage + 1, noticePage.totalPages);
 
   return (
-    <>
-      <S.HeroSection>
-        <S.HeroTextWrap>
-          <S.HeroTitle>NOTICE</S.HeroTitle>
-          <S.HeroDesc>Browse the latest REVERSE announcements.</S.HeroDesc>
-        </S.HeroTextWrap>
-      </S.HeroSection>
-
-      <S.Section>
-        <S.Inner>
-          <S.TopLine />
-
-          <S.TabList>
-            {categories.map((category) => {
-              const label = category || "ALL";
-              return (
-                <S.TabButton
-                  key={label}
-                  type="button"
-                  $active={selectedCategory === category}
-                  onClick={() => handleCategoryChange(category)}
-                >
-                  {label}
-                </S.TabButton>
-              );
-            })}
-          </S.TabList>
-
-          <S.CardList>
-            {isLoadingList ? <S.EmptyState>공지사항을 불러오는 중입니다.</S.EmptyState> : null}
-
-            {!isLoadingList && errorMessage ? <S.EmptyState>{errorMessage}</S.EmptyState> : null}
-
-            {!isLoadingList && !errorMessage && noticePage.content.length === 0 ? (
-              <S.EmptyState>공지사항이 없습니다.</S.EmptyState>
-            ) : null}
-
-            {!isLoadingList &&
-              !errorMessage &&
-              noticePage.content.map((notice) => (
-                <S.Card key={notice.id} type="button" onClick={() => void handleOpenModal(notice)}>
-                  <S.CardRow>
-                    <S.Left>
-                      <S.Category $bgColor={getCategoryColor(notice.category)}>
-                        {notice.category}
-                      </S.Category>
-                      <S.Title>{notice.title}</S.Title>
-                    </S.Left>
-
-                    <S.Right>
-                      <S.MetaText>{notice.createdAt}</S.MetaText>
-                      <S.More>&gt;</S.More>
-                    </S.Right>
-                  </S.CardRow>
-                </S.Card>
-              ))}
-          </S.CardList>
-
-          {!isLoadingList && !errorMessage && noticePage.totalPages > 0 ? (
-            <S.Pagination>
-              <S.PageNavButton
-                type="button"
-                disabled={currentPage === 0}
-                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
-              >
-                Prev
-              </S.PageNavButton>
-
-              {Array.from({ length: totalPages }, (_, index) => index).map((page) => (
-                <S.PageNumberButton
-                  key={page}
-                  type="button"
-                  $active={currentPage === page}
-                  onClick={() => setCurrentPage(page)}
-                >
-                  {page + 1}
-                </S.PageNumberButton>
-              ))}
-
-              <S.PageNavButton
-                type="button"
-                disabled={currentPage >= totalPages - 1}
-                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1))}
-              >
-                Next
-              </S.PageNavButton>
-            </S.Pagination>
-          ) : null}
-        </S.Inner>
-      </S.Section>
-
-      {selectedNotice ? (
-        <S.ModalOverlay onClick={handleCloseModal}>
-          <S.ModalContainer onClick={(event) => event.stopPropagation()}>
-            <S.Close type="button" onClick={handleCloseModal}>
-              X
-            </S.Close>
-
-            <S.ModalTopBar>
-              <S.ModalCategoryChip $bgColor={getCategoryColor(selectedNotice.category)}>
-                {selectedNotice.category}
-              </S.ModalCategoryChip>
-              <S.ModalTopTitle>{selectedNotice.title}</S.ModalTopTitle>
-            </S.ModalTopBar>
-
-            <S.ModalDivider />
-
-            <S.ModalHeaderRow>
-              <S.ModalHeaderLeft>
-                <S.ModalTitle>{selectedNotice.title}</S.ModalTitle>
-                <S.ModalSub>REVERSE Notice Detail</S.ModalSub>
-              </S.ModalHeaderLeft>
-
-              <S.Meta>
-                <S.AuthorText>{selectedNotice.userId}</S.AuthorText>
-                <S.DateText>{selectedNotice.createdAt}</S.DateText>
-              </S.Meta>
-            </S.ModalHeaderRow>
-
-            <S.ContentBox>{selectedNotice.content}</S.ContentBox>
-
-            {selectedNotice.imageUrls.length > 0 ? (
-              <S.ImageBox>
-                {selectedNotice.imageUrls.map((imageUrl) => (
-                  <img key={imageUrl} src={imageUrl} alt="notice" />
-                ))}
-              </S.ImageBox>
-            ) : null}
-          </S.ModalContainer>
-        </S.ModalOverlay>
-      ) : null}
-    </>
+    <main>
+      <S.Page>
+        <CommunityHeading title="공지사항" />
+        <S.Filters role="group" aria-label="공지 분류">
+          {["", ...knownCategories].map((category) => (
+            <S.Filter key={category} type="button" aria-pressed={selectedCategory === category}
+              onClick={() => changePage(0, category)}>{category || "전체"}</S.Filter>
+          ))}
+        </S.Filters>
+        {detailError && <S.State role="alert">{detailError}</S.State>}
+        {loadingDetail !== null && <S.State role="status">공지 상세를 불러오는 중입니다.</S.State>}
+        <S.List aria-busy={isLoadingList}>
+          {isLoadingList ? <li><S.State role="status">공지사항을 불러오는 중입니다.</S.State></li>
+            : errorMessage ? <li><S.State role="alert">{errorMessage}</S.State></li>
+            : !rows.length ? <li><S.State>등록된 공지사항이 없습니다.</S.State></li>
+            : rows.map((notice) => <li key={notice.id}>
+              <S.Row type="button" aria-haspopup="dialog" onClick={() => void openNotice(notice)}>
+                <time dateTime={notice.createdAt || undefined}>{formatPostDate(notice.createdAt)}</time>
+                <span>
+                  <S.Meta>{notice.isPinned && <strong>중요</strong>}{notice.category}</S.Meta>
+                  <S.Title>{notice.title}</S.Title>
+                </span>
+                <span aria-hidden="true">›</span>
+              </S.Row>
+            </li>)}
+        </S.List>
+        {!isLoadingList && !errorMessage && noticePage.totalPages > 1 && (
+          <S.Pagination aria-label="공지 페이지">
+            <S.Control type="button" disabled={currentPage === 0} onClick={() => changePage(currentPage - 1)}>이전</S.Control>
+            {pages.map((page) => <S.Control key={page} type="button" aria-current={currentPage === page - 1 ? "page" : undefined}
+              onClick={() => changePage(page - 1)}>{page}</S.Control>)}
+            <S.Control type="button" disabled={currentPage >= noticePage.totalPages - 1} onClick={() => changePage(currentPage + 1)}>다음</S.Control>
+          </S.Pagination>
+        )}
+        {selectedNotice && <ReadDialog title={selectedNotice.title} onClose={() => setSelectedNotice(null)}>
+          <S.Meta>{[selectedNotice.category, selectedNotice.userId, formatPostDate(selectedNotice.createdAt)].filter(Boolean).join(" · ")}</S.Meta>
+          <S.Content>{selectedNotice.content}</S.Content>
+          <S.Images>{selectedNotice.imageUrls.map((url) => <img key={url} src={url} alt="공지 첨부 이미지" />)}</S.Images>
+        </ReadDialog>}
+      </S.Page>
+    </main>
   );
 }

@@ -93,7 +93,7 @@ export const WeekdayButton = styled.button`
   border: none;
   border-radius: 8px;
   outline: none;
-  background: linear-gradient(180deg, #e4e5e8 0%, #b8bbc0 100%);
+  background: var(--site-highlight);
   color: #222630;
   font-size: 13px;
   font-weight: 700;
@@ -122,23 +122,23 @@ export const WeekdayMenuWrap = styled.div`
 export const WeekdayMenuLabel = styled.div`
   display: none;
   margin-bottom: 9px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 700;
 `;
 export const WeekdayMenu = styled.div`
   width: 86px;
   padding: 8px 9px 7px;
-  background: rgba(205, 205, 205, 0.88);
+  background: var(--site-surface);
 `;
 export const WeekdayOption = styled.button`
   width: 100%;
   height: 17px;
   padding: 0;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+  border-bottom: 1px solid var(--site-border);
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 8px;
   line-height: 17px;
   text-align: left;
@@ -149,7 +149,7 @@ export const WeekdayOption = styled.button`
   }
 
   &:hover {
-    color: #ffffff;
+    color: var(--site-text);
   }
 `;
 export const TimeBox = styled(Base.TimeBox)`
@@ -163,9 +163,9 @@ export const TimeHeader = styled.button`
   margin: 0 -12px 8px;
   padding: 0 14px;
   border: none;
-  border-bottom: 1px solid rgba(230, 235, 245, 0.76);
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 12px;
   font-weight: 700;
   text-align: right;
@@ -208,7 +208,7 @@ export const BackButton = Base.BackButton;
 
 export const ErrorText = styled.p`
   margin: 18px 0 0;
-  color: #ffb0b0;
+  color: var(--site-error);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.45;

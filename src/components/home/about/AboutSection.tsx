@@ -1,58 +1,47 @@
-import * as S from "./AboutSection.styles";
-import introLogo from "../../../assets/logos/Intro_logo.png";
+import { techStacks } from "./techStacks";
 import useScrollReveal from "../../../hooks/useScrollReveal";
+import type { ClubIntroResponse } from "../../../services/clubIntroApi";
+import { Heading } from "../HomeSection.styles";
+import ClubGallery from "./ClubGallery";
+import * as S from "./AboutSection.styles";
 
-export default function AboutSection() {
+export default function AboutSection({ banners }: { banners: ClubIntroResponse[] }) {
   const { ref, isVisible } = useScrollReveal();
-
   return (
-    <S.Section id="club-intro">
-      <S.BackgroundMark src={introLogo} alt="" aria-hidden="true" />
-
-      <S.Content ref={ref}>
-        <S.Title>
-          <S.Reveal $visible={isVisible} style={{ transitionDelay: "0s" }}>
-            ABOUT
-          </S.Reveal>
-          <S.Reveal $visible={isVisible} style={{ transitionDelay: "0.3s" }}>
-            REVERSE
-          </S.Reveal>
-        </S.Title>
-
-        <S.Description>
-          <S.Reveal $visible={isVisible} style={{ transitionDelay: "0.6s" }}>
-            REVERSE는
-          </S.Reveal>
-          <S.Reveal $visible={isVisible} style={{ transitionDelay: "0.7s" }}>
-            전공에 관계없이 프로그래밍에 관심 있는 학생들이 모여
-          </S.Reveal>
-          <S.Reveal $visible={isVisible} style={{ transitionDelay: "0.8s" }}>
-            함께 공부하고 프로젝트를 진행하는 컴퓨터소프트웨어학과 동아리입니다.
-          </S.Reveal>
-        </S.Description>
-
-        <S.ButtonGroup>
-          <S.LinkButton
-            type="button"
-            onClick={() =>
-              window.open("https://www.instagram.com/nsu_reverse/", "_blank")
-            }
-          >
-            <S.ButtonArrow aria-hidden="true">▶</S.ButtonArrow>
-            <span>인스타그램 바로가기</span>
-            <S.ButtonIcon aria-hidden="true">↗</S.ButtonIcon>
-          </S.LinkButton>
-
-          <S.LinkButton
-            type="button"
-            onClick={() => window.open("https://cs.nsu.ac.kr/", "_blank")}
-          >
-            <S.ButtonArrow aria-hidden="true">▶</S.ButtonArrow>
-            <span>학과 홈페이지 바로가기</span>
-            <S.ButtonIcon aria-hidden="true">↗</S.ButtonIcon>
-          </S.LinkButton>
-        </S.ButtonGroup>
-      </S.Content>
+    <S.Section id="club-intro" aria-labelledby="about-title">
+      <S.Inner>
+        <S.Introduction ref={ref} $revealed={isVisible}>
+          <Heading id="about-title">About</Heading>
+          <S.Description>
+            <strong>REVERSE</strong>는 남서울대학교 컴퓨터소프트웨어학과의 개발 동아리입니다.
+          </S.Description>
+          <S.Description>
+            전공에 관계없이 프로그래밍에 관심 있는 학생들이 모여 함께 공부하고 프로젝트를 만듭니다.
+          </S.Description>
+        </S.Introduction>
+        <ClubGallery banners={banners} />
+      </S.Inner>
+      <S.StackArea>
+        <S.Marquee>
+          <S.Track>
+            {[false, true].map((isDuplicate) => (
+              <S.StackList
+                key={String(isDuplicate)}
+                $duplicate={isDuplicate}
+                aria-hidden={isDuplicate || undefined}
+                aria-label={isDuplicate ? undefined : "함께 배우는 기술 스택"}
+              >
+                {techStacks.map((stack) => (
+                  <S.StackItem key={stack.name}>
+                    <S.StackIcon src={stack.icon} alt="" aria-hidden="true" width={36} height={36} />
+                    <span>{stack.name}</span>
+                  </S.StackItem>
+                ))}
+              </S.StackList>
+            ))}
+          </S.Track>
+        </S.Marquee>
+      </S.StackArea>
     </S.Section>
   );
 }

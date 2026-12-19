@@ -1,9 +1,10 @@
 import styled from "styled-components";
+import { buttonDanger, buttonIcon, buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.section`
   min-height: calc(100vh - 70px);
   padding: 52px 24px 0;
-  background: linear-gradient(180deg, #2a2d36 0%, #373b46 100%);
+  background: var(--site-background);
 `;
 
 export const Frame = styled.div`
@@ -11,7 +12,7 @@ export const Frame = styled.div`
   min-height: 650px;
   margin: 0 auto;
   padding: 48px 34px 40px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--site-border);
 `;
 
 export const Hero = styled.div`
@@ -20,7 +21,7 @@ export const Hero = styled.div`
 
 export const HeroTitle = styled.h1`
   margin: 0;
-  color: #d7d9f7;
+  color: var(--site-text);
   font-family: "Jersey 25", "Pretendard", sans-serif;
   font-size: clamp(56px, 7vw, 82px);
   font-weight: 800;
@@ -30,7 +31,7 @@ export const HeroTitle = styled.h1`
 
 export const HeroText = styled.p`
   margin: 18px 0 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 14px;
   line-height: 1.5;
 `;
@@ -42,7 +43,7 @@ export const SummaryBar = styled.div`
   margin-top: 46px;
   border-radius: 24px;
   overflow: hidden;
-  background: rgba(160, 160, 168, 0.66);
+  background: var(--site-surface);
 
   @media (max-width: 720px) {
     grid-template-columns: 1fr;
@@ -58,14 +59,14 @@ export const SummaryInfo = styled.div`
 `;
 
 export const SummaryIcon = styled.span`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 26px;
   line-height: 1;
 `;
 
 export const SummaryValue = styled.strong`
   display: block;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 34px;
   font-weight: 900;
   line-height: 1;
@@ -74,7 +75,7 @@ export const SummaryValue = styled.strong`
 export const SummaryLabel = styled.span`
   display: block;
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--site-text);
   font-size: 18px;
   font-weight: 600;
 `;
@@ -87,19 +88,8 @@ export const SummaryAction = styled.div`
 `;
 
 export const ActionButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  ${buttonPrimary}
   width: 100%;
-  height: 40px;
-  border: none;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #686975;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
 `;
 
 export const SectionHeader = styled.div`
@@ -107,7 +97,7 @@ export const SectionHeader = styled.div`
   align-items: center;
   gap: 8px;
   margin-top: 28px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 700;
 `;
@@ -124,9 +114,9 @@ export const ItemCard = styled.article`
   align-items: center;
   min-height: 86px;
   padding: 0 26px;
-  border: 1px solid rgba(255, 255, 255, 0.46);
+  border: 1px solid var(--site-border);
   border-radius: 4px;
-  background: rgba(91, 94, 107, 0.34);
+  background: var(--site-surface);
 `;
 
 export const ItemInfo = styled.div`
@@ -135,14 +125,14 @@ export const ItemInfo = styled.div`
 
 export const ItemTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 17px;
   font-weight: 900;
 `;
 
 export const ItemMeta = styled.p`
   margin: 10px 0 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--site-muted);
   font-size: 13px;
 `;
 
@@ -152,15 +142,8 @@ export const ItemActions = styled.div`
 `;
 
 export const SmallButton = styled.button`
+  ${buttonSecondary}
   min-width: 82px;
-  height: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
 `;
 
 export const ArrowButton = styled.button`
@@ -168,7 +151,7 @@ export const ArrowButton = styled.button`
   height: 32px;
   border: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -177,8 +160,8 @@ export const ArrowButton = styled.button`
 export const EmptyPanel = styled.div`
   margin-top: 14px;
   padding: 30px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--site-border);
+  color: var(--site-muted);
   font-size: 14px;
 `;
 
@@ -205,14 +188,10 @@ export const ModalCard = styled.div`
 `;
 
 export const ModalCloseButton = styled.button`
+  ${buttonIcon}
   position: absolute;
   top: 12px;
   right: 14px;
-  border: none;
-  background: transparent;
-  color: #222222;
-  font-size: 20px;
-  cursor: pointer;
 `;
 
 export const ModalTitle = styled.h2`
@@ -237,23 +216,11 @@ export const ModalActions = styled.div`
 `;
 
 export const ModalSecondaryButton = styled.button`
+  ${buttonSecondary}
   min-width: 48px;
-  height: 32px;
-  border: 1px solid #d7d5df;
-  border-radius: 4px;
-  background: #e4e2ea;
-  color: #5d5b64;
-  font-size: 12px;
-  cursor: pointer;
 `;
 
 export const ModalPrimaryButton = styled.button`
+  ${buttonDanger}
   min-width: 48px;
-  height: 32px;
-  border: none;
-  border-radius: 4px;
-  background: #242424;
-  color: #ffffff;
-  font-size: 12px;
-  cursor: pointer;
 `;

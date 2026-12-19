@@ -19,6 +19,7 @@ export type NoticeListItem = {
   userId: string;
   category: NoticeCategory;
   isExternal: boolean;
+  isPinned?: boolean;
 };
 
 export type NoticeListPage = {
@@ -136,6 +137,7 @@ export const getNoticeList = async (
       userId: notice.userId ?? "",
       category: notice.category ?? "",
       isExternal: normalizeBoolean(notice.isExternal),
+      isPinned: normalizeBoolean(notice.isPinned),
     })),
   };
 };

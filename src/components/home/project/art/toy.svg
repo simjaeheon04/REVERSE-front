@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260">
+  <defs>
+    <linearGradient id="coral" x2=".6" y2="1">
+      <stop stop-color="#ffdbb8"/><stop offset=".62" stop-color="#ff936b"/><stop offset="1" stop-color="#fa765a"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e0efff"/>
+    </linearGradient>
+    <linearGradient id="stud">
+      <stop stop-color="#e76646"/><stop offset=".32" stop-color="#ffbc91"/><stop offset="1" stop-color="#ed6446"/>
+    </linearGradient>
+    <linearGradient id="whiteStud">
+      <stop stop-color="#c5d7ed"/><stop offset=".32" stop-color="#f4fbff"/><stop offset="1" stop-color="#b3c9e5"/>
+    </linearGradient>
+    <linearGradient id="coralEdge">
+      <stop stop-color="#f57954"/><stop offset=".38" stop-color="#ffb78a"/><stop offset=".43" stop-color="#f86f50"/><stop offset="1" stop-color="#cf4936"/>
+    </linearGradient>
+    <linearGradient id="whiteEdge">
+      <stop stop-color="#bad2ee"/><stop offset=".34" stop-color="#f4f9ff"/><stop offset=".43" stop-color="#c6dafa"/><stop offset="1" stop-color="#97b3da"/>
+    </linearGradient>
+    <path id="body" d="M-57 -6L0 -18 57 5V48Q57 52 52 54L-6 79Q-12 81-18 76L-54 45Q-57 42-57 38Z"/>
+    <rect id="top" x="-45" y="-45" width="90" height="90" rx="9"
+      transform="matrix(.8 -.34 .54 .47 0 0)" stroke="white" stroke-opacity=".6"/>
+    <path id="peg" d="M-23 -11a23 14 0 1 1 46 0V0a23 14 0 1 1-46 0Z"/>
+    <ellipse id="lid" cy="-11" rx="23" ry="14" stroke="white" stroke-opacity=".65"/>
+    <g id="coralBrick">
+      <use href="#body" fill="url(#coralEdge)"/>
+      <use href="#top" fill="url(#coral)"/>
+      <use href="#peg" fill="url(#stud)"/>
+      <use href="#lid" fill="url(#coral)"/>
+    </g>
+    <g id="whiteBrick">
+      <use href="#body" fill="url(#whiteEdge)"/>
+      <use href="#top" fill="url(#snow)"/>
+      <use href="#peg" fill="url(#whiteStud)"/>
+      <use href="#lid" fill="url(#snow)"/>
+    </g>
+  </defs>
+  <g transform="translate(15 12) scale(.9)">
+    <use href="#whiteBrick" x="162" y="100"/>
+    <use href="#coralBrick" x="85" y="133"/>
+    <use href="#whiteBrick" x="215" y="146"/>
+    <use href="#coralBrick" x="138" y="179"/>
+    <use href="#coralBrick" x="162" y="48"/>
+  </g>
+</svg>

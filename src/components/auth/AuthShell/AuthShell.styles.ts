@@ -8,7 +8,7 @@ export const Frame = styled.section`
   border-radius: 8px;
   padding: 20px;
   border: none;
-  background: #455179;
+  background: var(--site-surface);
   overflow: hidden;
   isolation: isolate;
 
@@ -18,14 +18,7 @@ export const Frame = styled.section`
     inset: 0;
     padding: 1px;
     border-radius: 8px;
-    background: radial-gradient(
-      89% 142% at 50% 50%,
-      #d6d9ff 9%,
-      #d8c0ff 28%,
-      #efb9ff 47%,
-      #8a84dd 75%,
-      #ffffff 100%
-    );
+    background: var(--site-border);
     -webkit-mask: linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -49,10 +42,9 @@ export const Inner = styled.div`
   min-height: 520px;
   border-radius: 8px;
   padding: 20px 26px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: rgba(206, 206, 206, 0.5);
-  box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.5),
-    inset 0 -3px 8px rgba(113, 126, 170, 0.2);
+  border: 1px solid var(--site-border);
+  background: var(--site-background);
+  color: var(--site-text);
 
   @media (max-width: 768px) {
     min-height: auto;
@@ -68,7 +60,7 @@ export const TopArea = styled.div`
   margin-bottom: 40px;
 
   img {
-    filter: drop-shadow(0 10px 18px rgba(85, 95, 132, 0.34));
+    filter: var(--site-logo-filter);
   }
 `;
 
@@ -76,8 +68,7 @@ export const Title = styled.svg`
   margin-top: 8px;
 
   text {
-    fill: #ffffff;
-    filter: url(#auth-title-inner-shadow);
+    fill: var(--site-text);
     font-family: "Barlow", sans-serif;
     font-size: 24px;
     font-weight: 700;

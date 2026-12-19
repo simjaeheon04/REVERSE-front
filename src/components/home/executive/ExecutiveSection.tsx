@@ -1,88 +1,58 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
+import type { OfficerResponse } from "../../../services/officerApi";
+import { useExecutiveTeams } from "../../../hooks/useExecutiveTeams";
+import useScrollReveal from "../../../hooks/useScrollReveal";
+import { Header, Heading, Inner, Section, Status } from "../HomeSection.styles";
+import defaultAvatar from "./default-avatar.svg";
 import * as S from "./ExecutiveSection.styles";
-import { getOfficerList, type OfficerResponse } from "../../../services/officerApi";
 
-type ExecutiveTeam = {
-  id: string;
-  teamName: string;
-  members: OfficerResponse[];
-};
-
-export default function ExecutiveSection() {
-  const [officers, setOfficers] = useState<OfficerResponse[]>([]);
-
-  useEffect(() => {
-    const fetchOfficers = async () => {
-      try {
-        const data = await getOfficerList();
-        setOfficers(Array.isArray(data) ? data : []);
-      } catch (error) {
-        console.error("failed to load officers", error);
-        setOfficers([]);
-      }
-    };
-
-    fetchOfficers();
-  }, []);
-
-  const executiveTeams = useMemo<ExecutiveTeam[]>(() => {
-    const grouped = officers.reduce<Map<string, OfficerResponse[]>>((acc, officer) => {
-      if (!officer.isVisible) {
-        return acc;
-      }
-
-      const key = officer.department || "기타";
-      const current = acc.get(key) ?? [];
-      current.push(officer);
-      acc.set(key, current);
-      return acc;
-    }, new Map());
-
-    return Array.from(grouped.entries()).map(([teamName, members]) => ({
-      id: teamName,
-      teamName,
-      members: [...members].sort((a, b) => a.sortOrder - b.sortOrder),
-    }));
-  }, [officers]);
+function MemberProfile({ member, order }: { member: OfficerResponse; order: number }) {
+  const [failedPhoto, setFailedPhoto] = useState<string>();
+  const photo = member.photoUrl?.trim();
+  const hasPhoto = photo && photo !== failedPhoto;
+  const { ref, isVisible } = useScrollReveal<HTMLLIElement>();
+  const position = [member.department, member.role].filter(Boolean).join(" · ");
 
   return (
-    <S.Section id="officer-intro">
-      <S.Inner>
-        <S.Header>
-          <S.Title>임원진</S.Title>
-          <S.Subtitle>REVERSE 임원진을 소개합니다!</S.Subtitle>
-        </S.Header>
+    <S.MemberCard ref={ref} $revealed={isVisible} $order={order}>
+      <S.Portrait
+        src={hasPhoto ? photo : defaultAvatar}
+        alt=""
+        loading="lazy"
+        onError={hasPhoto ? () => setFailedPhoto(photo) : undefined}
+      />
+      <S.MemberInfo>
+        <S.Name>{member.name}</S.Name>
+        {position && <S.Role>{position}</S.Role>}
+        {member.email && <S.Email href={`mailto:${member.email}`}>{member.email}</S.Email>}
+      </S.MemberInfo>
+    </S.MemberCard>
+  );
+}
 
-        {executiveTeams.length > 0 ? (
-          <S.TeamGrid>
-            {executiveTeams.map((team) => (
-              <S.TeamColumn key={team.id}>
-                <S.TeamTitle>{team.teamName}</S.TeamTitle>
-
-                <S.MemberList>
-                  {team.members.map((member) => (
-                    <S.MemberCard key={member.officerId ?? member.id ?? member.email}>
-                      {member.photoUrl ? (
-                        <S.AvatarImage src={member.photoUrl} alt={member.name} />
-                      ) : (
-                        <S.Avatar />
-                      )}
-                      <S.MemberInfo>
-                        <S.Name>{member.name}</S.Name>
-                        <S.Role>{member.role}</S.Role>
-                        <S.Email>{member.email}</S.Email>
-                      </S.MemberInfo>
-                    </S.MemberCard>
-                  ))}
-                </S.MemberList>
-              </S.TeamColumn>
-            ))}
-          </S.TeamGrid>
+export default function ExecutiveSection() {
+  const { officers, isLoading, hasError } = useExecutiveTeams();
+  return (
+    <Section id="officer-intro" aria-labelledby="officers-title">
+      <Inner>
+        <Header>
+          <Heading id="officers-title">Our Team</Heading>
+          <p>REVERSE를 함께 만들어가는 운영진입니다.</p>
+        </Header>
+        {isLoading || hasError || officers.length === 0 ? (
+          <Status role="status">
+            {isLoading ? "운영진 정보를 불러오는 중입니다."
+              : hasError ? "운영진 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
+                : "등록된 운영진 정보가 없습니다."}
+          </Status>
         ) : (
-          <S.EmptyState>표시할 임원진 정보가 없습니다.</S.EmptyState>
+          <S.MemberList>
+            {officers.map((member, index) => (
+              <MemberProfile key={member.officerId ?? member.id ?? member.email} member={member} order={index} />
+            ))}
+          </S.MemberList>
         )}
-        <S.DecoBox />
-      </S.Inner>
-    </S.Section>
+      </Inner>
+    </Section>
   );
 }

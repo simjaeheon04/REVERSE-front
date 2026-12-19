@@ -390,7 +390,7 @@ export default function VoteWriteSection() {
         </S.DatePanel>
 
         <S.Actions>
-          <S.ActionButton type="button" onClick={handleSubmit} disabled={isSubmitting}>
+          <S.ActionButton $primary type="button" onClick={handleSubmit} disabled={isSubmitting}>
             완료
           </S.ActionButton>
           <S.ActionButton type="button" onClick={() => navigate("/vote")}>

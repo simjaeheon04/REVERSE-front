@@ -76,6 +76,8 @@ export type BoardPostListItem = {
   commentCount: number;
   likeCount: number;
   imageUrls: string[];
+  isPinned?: boolean;
+  viewCount?: number;
 };
 
 export type BoardPostListPage = {
@@ -211,6 +213,8 @@ type RawBoardPostListItem = {
   postCommentCount?: number;
   likeCount?: number;
   postLikeCount?: number;
+  isPinned?: boolean;
+  viewCount?: number;
   imageUrls?: string[];
   fileUrls?: string[];
   attachmentUrls?: string[];
@@ -272,6 +276,8 @@ const normalizeBoardPostListItem = (
     commentCount: post.postCommentCount ?? post.commentCount ?? 0,
     likeCount: post.postLikeCount ?? post.likeCount ?? 0,
     imageUrls: post.imageUrls ?? post.fileUrls ?? post.attachmentUrls ?? [],
+    isPinned: post.isPinned === true,
+    viewCount: typeof post.viewCount === "number" && Number.isFinite(post.viewCount) ? post.viewCount : undefined,
   };
 };
 

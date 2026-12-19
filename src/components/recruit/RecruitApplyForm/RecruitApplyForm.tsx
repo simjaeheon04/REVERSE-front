@@ -11,6 +11,7 @@ import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { useRecruitStore } from "../../../stores/recruitStore";
 import RecruitInterviewCalendar from "../RecruitInterviewCalendar/RecruitInterviewCalendar";
+import ReadDialog from "../../common/ReadDialog/ReadDialog";
 import * as S from "./RecruitApplyForm.styles";
 import useRecruitApplyForm, {
   CUSTOM_EMAIL_DOMAIN,
@@ -201,20 +202,11 @@ export default function RecruitApplyForm() {
     try {
       submissionLockRef.current = true;
       setSubmissionError(null);
-      console.log("[Recruit application] request payload", payload);
       await submitApplication(payload);
 
       setIsSubmitConfirmOpen(false);
       navigate("/recruit/apply/complete");
     } catch (error) {
-      if (error instanceof AxiosError) {
-        console.error("[Recruit application] failed response", {
-          status: error.response?.status,
-          data: error.response?.data,
-        });
-      } else {
-        console.error("[Recruit application] failed", error);
-      }
       setIsSubmitConfirmOpen(false);
       setSubmissionError(getRecruitApiErrorMessage(error, "지원서 제출에 실패했습니다."));
       if (error instanceof AxiosError && [404, 409].includes(error.response?.status ?? 0) &&
@@ -530,29 +522,17 @@ export default function RecruitApplyForm() {
       </S.FormPanel>
 
       {isSubmitConfirmOpen ? (
-        <S.ModalOverlay role="presentation">
-          <S.ModalCard
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="submit-confirm-title"
-          >
-            <S.ModalCloseButton
-              type="button"
-              aria-label="닫기"
-              onClick={() => setIsSubmitConfirmOpen(false)}
-            >
-              ×
-            </S.ModalCloseButton>
-            <S.ModalTitle id="submit-confirm-title">
-              제출 후 해당 내용은 수정할 수 없습니다.
-            </S.ModalTitle>
+        <ReadDialog title="지원서를 제출하시겠습니까?" onClose={() => {
+          if (!isSubmittingApplication) setIsSubmitConfirmOpen(false);
+        }}>
             <S.ModalText>
-              위의 내용을 확인했습니다. 이대로 제출하시겠습니까?
+              제출 후에는 지원서를 수정할 수 없습니다.
             </S.ModalText>
             <S.ModalActions>
               <S.ModalSecondaryButton
                 type="button"
                 onClick={() => setIsSubmitConfirmOpen(false)}
+                disabled={isSubmittingApplication}
               >
                 취소
               </S.ModalSecondaryButton>
@@ -564,8 +544,7 @@ export default function RecruitApplyForm() {
                 {isSubmittingApplication ? "제출 중..." : "확인"}
               </S.ModalPrimaryButton>
             </S.ModalActions>
-          </S.ModalCard>
-        </S.ModalOverlay>
+        </ReadDialog>
       ) : null}
     </>
   );

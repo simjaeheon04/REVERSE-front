@@ -1,457 +1,248 @@
-﻿import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { buttonDanger, buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
+import { Link } from "react-router-dom";
 
-export const Page = styled.section`
-  min-height: calc(100vh - 70px);
-  padding: 54px 24px 0;
-  background: linear-gradient(180deg, #2a2d36 0%, #373b46 100%);
-`;
-
-export const Inner = styled.div`
-  max-width: 1240px;
-  margin: 0 auto;
-`;
-
-export const ContentCard = styled.section`
-  padding: 26px 28px 20px;
-  background: rgba(151, 147, 167, 0.48);
-`;
-
-export const Title = styled.h1`
-  margin: 0;
-  color: #ffffff;
-  font-size: 56px;
-  font-weight: 800;
-  line-height: 1.05;
-`;
-
-export const MetaRow = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  margin-top: 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
-`;
-
-export const AuthorBlock = styled.div`
-  display: flex;
+const subtleControl = css`
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  border: 0;
+  padding: 3px 0;
+  background: transparent;
+  color: var(--site-muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  &:hover, &[aria-pressed="true"] { color: var(--site-text); }
+  &:disabled { opacity: .45; cursor: default; }
 `;
 
-export const AuthorAvatar = styled.div`
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffd7e6 0%, #8ad7ff 100%);
-  flex-shrink: 0;
+export const Page = styled.main`
+  min-height: calc(100vh - 70px);
+  background: var(--site-background);
+  color: var(--site-text);
+  line-height: 1.65;
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
 `;
-
-export const AuthorInfo = styled.div`
+export const Inner = styled.div`
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 32px 72px;
+  @media (max-width: 650px) { padding: 32px 22px 45px; }
+`;
+export const BackLink = styled(Link)`${subtleControl}`;
+export const Article = styled.article`min-width: 0;`;
+export const OwnerActions = styled.nav`
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  gap: var(--site-space-4);
+  margin-top: var(--site-space-3);
 `;
-
-export const AuthorName = styled.span`
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
+export const PostHeader = styled.header`
+  padding: 32px 0 24px;
+  border-bottom: 1px solid var(--site-border);
 `;
-
-export const DateText = styled.span`
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 14px;
-`;
-
-export const MetaActions = styled.div`
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 18px;
-`;
-
-export const BodyBox = styled.div`
-  margin-top: 14px;
-  min-height: 274px;
-  padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-sizing: border-box;
-`;
-
-export const BodyText = styled.div`
-  color: #ffffff;
-  font-size: 15px;
-  line-height: 1.8;
-  white-space: pre-wrap;
-`;
-
-export const ImageList = styled.div`
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-`;
-
-export const ImageItem = styled.img`
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  margin: 16px 0;
-  object-fit: contain;
-
-  &[hidden] {
-    display: none;
-  }
-`;
-
-export const BodyLink = styled.a`
-  color: inherit;
+export const Category = styled.p`color: var(--site-muted); font-size: 12px;`;
+export const Title = styled.h1`
+  margin: 10px 0 22px;
+  font-size: clamp(24px, 3.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.9px;
   overflow-wrap: anywhere;
 `;
-
-export const ImageNotice = styled.span`
-  display: block;
-  margin: 8px 0;
-  color: inherit;
-  font-size: inherit;
+export const AuthorBlock = styled.div`display: flex; align-items: center; gap: 10px;`;
+export const Avatar = styled.span`
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--site-surface);
+  color: var(--site-accent);
+  font-size: 12px;
 `;
-
-export const FileList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 28px;
-`;
-
-export const FileItem = styled.a`
-  width: fit-content;
-  color: #ffffff;
+export const AuthorInfo = styled.div`display: flex; flex-direction: column; gap: 1px; min-width: 0;`;
+export const AuthorName = styled.span`font-size: 13px; font-weight: 500; overflow-wrap: anywhere;`;
+export const DateText = styled.time`color: var(--site-muted); font-size: 12px;`;
+export const BodyBox = styled.div`padding: 30px 0 28px;`;
+export const BodyText = styled.div`
   font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 `;
-
+export const BodyLink = styled.a`color: var(--site-accent); overflow-wrap: anywhere; text-underline-offset: 3px;`;
+export const ImageNotice = styled.span`display: block; margin: 12px 0; color: var(--site-muted); font-size: 12px;`;
+export const AttachmentSection = styled.section`margin-top: 28px;`;
+export const AttachmentLabel = styled.h2`
+  margin: 0 0 12px;
+  color: var(--site-muted);
+  font-size: 12px;
+  font-weight: 500;
+  span { margin-left: 6px; }
+`;
+export const ImageFigure = styled.figure`
+  margin: 20px 0 24px;
+  max-width: 540px;
+  &[hidden] { display: none; }
+`;
+export const ImagePreview = styled.button`
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--site-border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--site-surface);
+  color: var(--site-text);
+  cursor: zoom-in;
+  &:hover { border-color: var(--site-muted); }
+`;
+export const ImageItem = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+`;
+export const ExpandIcon = styled.span`
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border-radius: 5px;
+  background: rgb(25 54 85 / 85%);
+  color: var(--site-background);
+`;
+export const ImageCaption = styled.figcaption`margin-top: 8px; color: var(--site-muted); font-size: 12px; overflow-wrap: anywhere;`;
+export const FileList = styled.div`border-top: 1px solid var(--site-border);`;
+export const FileItem = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--site-border);
+  color: var(--site-muted);
+  text-decoration: none;
+  &:hover { background: var(--site-surface); color: var(--site-text); }
+`;
+export const FileType = styled.span`
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 40px;
+  border: 1px solid var(--site-border);
+  border-radius: 5px;
+  font-size: 10px;
+`;
+export const FileName = styled.span`flex: 1; min-width: 0; color: var(--site-text); font-size: 13px; overflow-wrap: anywhere;`;
+export const Icon = styled.svg`
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+`;
 export const ActionBar = styled.div`
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 10px;
-  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--site-border);
 `;
-
-export const LikeButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 76px;
-  height: 46px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #7a5ab8;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.85;
-  }
-`;
-
-export const DownloadButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 142px;
-  height: 46px;
-  padding: 0 18px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #7a5ab8;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 3px 8px rgba(41, 29, 84, 0.22);
-`;
-
-export const ActionIcon = styled.img`
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  flex-shrink: 0;
-`;
-
-export const CommentSection = styled.section`
-  margin-top: 22px;
-  padding-bottom: 42px;
-`;
-
-export const CommentHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-`;
-
-export const CommentComposer = styled.div`
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  column-gap: 14px;
-  row-gap: 8px;
-  padding: 15px 12px 7px;
-  border-radius: 10px;
-  background: #d9d9d9;
-  align-items: start;
-  width: 100%;
-  box-sizing: border-box;
-`;
-
-export const ReplyComposer = styled(CommentComposer)`
-  margin-top: 12px;
-  padding: 0;
-  background: transparent;
-`;
-
-export const ComposerTop = styled.div`
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: #686868;
-  font-size: 13px;
+export const LikeButton = styled.button`${subtleControl}`;
+export const CommentLink = styled.a`${subtleControl}`;
+export const DownloadButton = styled.button`${subtleControl} margin-left: auto; font-size: 12px;`;
+export const CommentSection = styled.section`padding-top: 27px; scroll-margin-top: 90px;`;
+export const CommentHeader = styled.h2`
+  margin: 0 0 20px;
+  font-size: 17px;
   font-weight: 600;
+  span { margin-left: 6px; color: var(--site-muted); font-size: 14px; font-weight: 400; }
 `;
-
-export const ComposerAvatar = styled.div`
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #8dd0ff 0%, #4b8dff 100%);
+export const CommentList = styled.div`min-width: 0;`;
+export const CommentItem = styled.div<{ $depth: number }>`
+  padding: 20px 0;
+  margin-left: ${({ $depth }) => Math.min($depth, 3) * 44}px;
+  border-bottom: 1px solid var(--site-border);
+  &:first-child { padding-top: 0; }
+  @media (max-width: 650px) { margin-left: ${({ $depth }) => Math.min($depth, 3) * 20}px; }
 `;
-
-export const ComposerName = styled.span`
-  position: absolute;
-  left: 42px;
-  top: 4px;
-  min-width: 120px;
-  color: #6a6a6a;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-`;
-
+export const CommentRow = styled.div`display: flex; align-items: flex-start; gap: 12px;`;
+export const CommentAvatar = styled(Avatar)``;
+export const CommentContent = styled.div`flex: 1; min-width: 0;`;
+export const CommentMeta = styled.div`display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;`;
+export const CommentAuthor = styled.span`font-size: 13px; font-weight: 500; overflow-wrap: anywhere;`;
+export const CommentDate = styled(DateText)``;
+export const CommentText = styled.p`margin: 9px 0 10px; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere;`;
+export const CommentActions = styled.div`display: flex; gap: 15px;`;
+export const CommentActionButton = styled.button`${subtleControl} font-size: 12px;`;
+export const CommentComposer = styled.div`display: flex; align-items: flex-start; gap: 12px; margin-top: 24px;`;
+export const ComposeMain = styled.div`flex: 1; min-width: 0;`;
+export const ReplyComposer = styled.div`margin-top: 12px;`;
 export const ComposerInput = styled.textarea<{ $isMainComposer?: boolean }>`
   display: block;
   width: 100%;
-  height: ${({ $isMainComposer }) => ($isMainComposer ? "165px" : "132px")};
-  min-height: ${({ $isMainComposer }) => ($isMainComposer ? "165px" : "132px")};
-  max-height: ${({ $isMainComposer }) => ($isMainComposer ? "165px" : "132px")};
-  margin-top: ${({ $isMainComposer }) => ($isMainComposer ? "24px" : "0")};
-  padding: ${({ $isMainComposer }) => ($isMainComposer ? "12px 18px" : "12px 14px")};
-  border: none;
+  height: ${({ $isMainComposer }) => $isMainComposer ? "96px" : "76px"};
+  padding: 12px 14px;
+  border: 1px solid var(--site-border);
   border-radius: 6px;
-  background: ${({ $isMainComposer }) =>
-    $isMainComposer ? "#bcbcbc" : "rgba(188, 188, 188, 0.82)"};
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: inherit;
   font-size: 14px;
+  line-height: 1.7;
   resize: none;
-  outline: none;
   overflow-y: auto;
-  box-sizing: border-box;
-
-  &::placeholder {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.8;
-  }
+  outline: none;
+  &::placeholder { color: var(--site-muted); }
+  &:focus { border-color: var(--site-accent); }
+  &:disabled { opacity: .6; }
 `;
-
-export const ComposerActions = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 10px;
-  margin-top: 0;
-  grid-column: 2 / 3;
-  justify-self: stretch;
-  align-self: end;
-  min-height: 36px;
-`;
-
-export const ComposerSubmitButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 86px;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid rgba(79, 55, 138, 0.28);
-  border-radius: 14px;
-  background: #fbf8ff;
-  color: #4f378a;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 3px 8px rgba(41, 29, 84, 0.22);
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.7;
-  }
-`;
-
+export const ComposerActions = styled.div`display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;`;
 export const ComposerCancelButton = styled.button`
-  min-width: 66px;
-  height: 32px;
-  padding: 0 14px;
-  border: 1px solid rgba(79, 55, 138, 0.18);
-  border-radius: 12px;
-  background: #ffffff;
-  color: #4f378a;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(41, 29, 84, 0.12);
+  ${buttonSecondary}
 `;
-
-export const ButtonIcon = styled.img`
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-  flex-shrink: 0;
+export const ComposerSubmitButton = styled(ComposerCancelButton)`
+  ${buttonPrimary}
 `;
-
-export const Divider = styled.div`
-  height: 1px;
-  margin: 20px 0 22px;
-  background: rgba(255, 255, 255, 0.48);
+export const DeleteConfirmButton = styled.button`
+  ${buttonDanger}
 `;
-
-export const CommentList = styled.div`
+export const CommentEmptyText = styled.p`color: var(--site-muted); font-size: 13px; line-height: 1.7;`;
+export const CommentMessage = styled(CommentEmptyText)`margin-bottom: 16px;`;
+export const EmptyState = styled.div`padding: 60px 0; font-size: 14px; color: var(--site-muted);`;
+export const Lightbox = styled.dialog`
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  max-width: 94vw;
+  max-height: 94dvh;
+  border: 0;
+  background: transparent;
+  color: var(--site-background);
+  button { color: inherit; border-color: var(--site-sky); }
+  button:hover { background: var(--site-text); }
+  &::backdrop { background: #000d; }
+  img { display: block; max-width: 90vw; max-height: 80dvh; object-fit: contain; }
+`;
+export const LightboxBar = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-`;
-
-export const CommentItem = styled.div<{ $depth: number }>`
-  padding: 16px 18px 16px ${({ $depth }) => 18 + $depth * 42}px;
-  background: ${({ $depth }) => ($depth > 0 ? "#b7b7b7" : "#a9a9ac")};
-`;
-
-export const CommentRow = styled.div`
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-`;
-
-export const CommentAvatar = styled.div<{ $depth: number }>`
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: ${({ $depth }) =>
-    $depth > 0
-      ? "linear-gradient(180deg, #9df563 0%, #70bf26 100%)"
-      : "linear-gradient(180deg, #ffd1df 0%, #73d4ff 100%)"};
-  flex-shrink: 0;
-`;
-
-export const CommentContent = styled.div`
-  min-width: 0;
-  width: 100%;
-`;
-
-export const CommentAuthor = styled.div`
-  color: #6a6a6a;
-  font-size: 12px;
-  font-weight: 700;
-`;
-
-export const CommentDate = styled.div`
-  margin-top: 2px;
-  color: #9a9a9a;
-  font-size: 11px;
-`;
-
-export const CommentText = styled.p`
-  margin: 8px 0 0;
-  color: #4a4a4a;
-  font-size: 13px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-`;
-
-export const CommentActions = styled.div`
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-`;
-
-export const CommentActionButton = styled.button`
-  min-width: 66px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.6;
-  }
-`;
-
-export const ReplyMark = styled.span`
-  display: inline-flex;
+  justify-content: space-between;
   align-items: center;
-  margin-right: 10px;
-  color: #585b63;
-  font-size: 28px;
-  line-height: 1;
-  transform: translateY(-2px);
-`;
-
-export const CommentEmptyText = styled.p`
-  margin: 0;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 14px;
-  line-height: 1.6;
-`;
-
-export const BackButton = styled.button`
-  min-width: 120px;
-  height: 38px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  gap: 20px;
+  padding: 10px 0;
   font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-`;
-
-export const EmptyState = styled.div`
-  padding: 40px 24px 80px;
-  color: #ffffff;
+  span { min-width: 0; overflow-wrap: anywhere; }
 `;

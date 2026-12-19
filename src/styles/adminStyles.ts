@@ -1,46 +1,18 @@
 import styled, { css } from "styled-components";
+import { buttonDanger, buttonPrimary, buttonSecondary } from "./buttonStyles";
 
 const focusRing = css`
   &:focus-visible {
-    outline: 4px solid rgba(156, 176, 255, 0.5);
+    outline: 4px solid var(--site-accent);
     outline-offset: 3px;
   }
-`;
-
-const buttonBase = css`
-  min-height: 56px;
-  padding: 0 24px;
-  border-radius: 10px;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    transform 0.18s ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.52;
-    cursor: not-allowed;
-  }
-
-  ${focusRing}
 `;
 
 export const Page = styled.main`
   min-height: calc(100vh - 120px);
   padding: 48px 32px 88px;
-  background:
-    radial-gradient(circle at top left, rgba(99, 117, 204, 0.18), transparent 34%),
-    linear-gradient(180deg, #10131b 0%, #141a24 100%);
-  color: #eef2ff;
+  background: var(--site-background);
+  color: var(--site-text);
   font-size: 18px;
 
   *,
@@ -68,7 +40,7 @@ export const Header = styled.header`
 `;
 
 export const Eyebrow = styled.span`
-  color: #aebcff;
+  color: var(--site-accent);
   font-size: 17px;
   font-weight: 800;
   letter-spacing: 0;
@@ -76,7 +48,7 @@ export const Eyebrow = styled.span`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: clamp(44px, 5vw, 64px);
   font-weight: 800;
   line-height: 1.15;
@@ -86,7 +58,7 @@ export const Title = styled.h1`
 export const Description = styled.p`
   margin: 0;
   max-width: 1080px;
-  color: rgba(238, 242, 255, 0.78);
+  color: var(--site-muted);
   font-size: 20px;
   line-height: 1.65;
 `;
@@ -103,9 +75,9 @@ export const Card = styled.section`
   gap: 24px;
   min-width: 0;
   padding: 38px 42px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--site-border);
   border-radius: 16px;
-  background: rgba(13, 18, 29, 0.96);
+  background: var(--site-surface);
   box-shadow: 0 24px 58px rgba(0, 0, 0, 0.26);
 
   @media (max-width: 640px) {
@@ -127,7 +99,7 @@ export const Toolbar = styled.div`
 
 export const CardTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 30px;
   font-weight: 800;
   line-height: 1.3;
@@ -140,12 +112,12 @@ export const CardTitle = styled.h2`
 
 export const CardText = styled.p`
   margin: 0;
-  color: rgba(238, 242, 255, 0.74);
+  color: var(--site-muted);
   font-size: 18px;
   line-height: 1.7;
 
   code {
-    color: #dfe5ff;
+    color: var(--site-muted);
   }
 `;
 
@@ -161,7 +133,7 @@ export const Field = styled.label`
 `;
 
 export const FieldLabel = styled.span`
-  color: rgba(238, 242, 255, 0.9);
+  color: var(--site-text);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
@@ -171,20 +143,20 @@ const controlBase = css`
   width: 100%;
   min-height: 60px;
   padding: 16px 19px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--site-border);
   border-radius: 10px;
-  background: #0e1320;
-  color: #eef2ff;
+  background: var(--site-background);
+  color: var(--site-text);
   font-size: 18px;
   line-height: 1.5;
 
   &::placeholder {
-    color: rgba(238, 242, 255, 0.4);
+    color: var(--site-muted);
   }
 
   &:read-only {
-    color: rgba(238, 242, 255, 0.68);
-    background: rgba(14, 19, 32, 0.62);
+    color: var(--site-muted);
+    background: var(--site-surface);
   }
 
   ${focusRing}
@@ -221,38 +193,26 @@ export const ButtonRow = styled.div`
 `;
 
 export const PrimaryButton = styled.button`
-  ${buttonBase}
-  border: 1px solid #9aa8ff;
-  background: #9aa8ff;
-  color: #10131b;
-
+  ${buttonPrimary}
   &:hover:not(:disabled) {
-    background: #b2beff;
-    border-color: #b2beff;
+    background: var(--site-text);
+    border-color: var(--site-text);
   }
 `;
 
 export const SecondaryButton = styled.button`
-  ${buttonBase}
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #1a2131;
-  color: #eef2ff;
-
+  ${buttonSecondary}
   &:hover:not(:disabled) {
-    border-color: rgba(174, 188, 255, 0.52);
-    background: #222a3b;
+    border-color: var(--site-accent);
+    background: var(--site-surface);
   }
 `;
 
 export const DangerButton = styled.button`
-  ${buttonBase}
-  border: 1px solid rgba(255, 145, 145, 0.36);
-  background: #5f1f29;
-  color: #fff3f3;
-
+  ${buttonDanger}
   &:hover:not(:disabled) {
     border-color: rgba(255, 176, 176, 0.62);
-    background: #742936;
+    background: var(--site-error-surface);
   }
 `;
 
@@ -261,8 +221,8 @@ export const StatusText = styled.p<{ $error?: boolean }>`
   padding: 14px 16px;
   border: 1px solid ${({ $error }) => ($error ? "rgba(255, 145, 145, 0.24)" : "rgba(140, 230, 186, 0.22)")};
   border-radius: 10px;
-  background: ${({ $error }) => ($error ? "rgba(95, 31, 41, 0.22)" : "rgba(51, 157, 108, 0.12)")};
-  color: ${({ $error }) => ($error ? "#ffb3b3" : "#9ff0c7")};
+  background: ${({ $error }) => ($error ? "var(--site-error-surface)" : "var(--site-success-surface)")};
+  color: ${({ $error }) => ($error ? "var(--site-error)" : "var(--site-accent)")};
   font-size: 17px;
   font-weight: 700;
   line-height: 1.6;
@@ -279,9 +239,9 @@ export const PreviewImage = styled.img`
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--site-border);
   border-radius: 12px;
-  background: #0d1220;
+  background: var(--site-surface);
 `;
 
 export const EmptyPreview = styled.div`
@@ -290,10 +250,10 @@ export const EmptyPreview = styled.div`
   width: 100%;
   aspect-ratio: 16 / 9;
   padding: 28px;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border: 1px dashed var(--site-border);
   border-radius: 12px;
-  background: rgba(11, 15, 24, 0.9);
-  color: rgba(238, 242, 255, 0.54);
+  background: var(--site-surface);
+  color: var(--site-muted);
   font-size: 18px;
   line-height: 1.6;
   text-align: center;
@@ -307,13 +267,13 @@ export const MetaList = styled.dl`
 `;
 
 export const MetaLabel = styled.dt`
-  color: rgba(238, 242, 255, 0.58);
+  color: var(--site-muted);
   font-size: 17px;
 `;
 
 export const MetaValue = styled.dd`
   margin: 0;
-  color: #eef2ff;
+  color: var(--site-text);
   font-size: 17px;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -325,10 +285,10 @@ export const CodeBlock = styled.pre`
   margin: 0;
   padding: 22px;
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--site-border);
   border-radius: 12px;
-  background: #0d1220;
-  color: #dbe3ff;
+  background: var(--site-surface);
+  color: var(--site-muted);
   font-size: 16px;
   line-height: 1.75;
   white-space: pre-wrap;
@@ -344,7 +304,7 @@ export const DataTable = styled.table`
   th,
   td {
     padding: 20px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--site-border);
     text-align: left;
     vertical-align: middle;
     font-size: 17px;
@@ -355,15 +315,15 @@ export const DataTable = styled.table`
     position: sticky;
     top: 0;
     z-index: 2;
-    color: rgba(238, 242, 255, 0.74);
-    background: #202738;
+    color: var(--site-muted);
+    background: var(--site-surface);
     font-weight: 800;
     white-space: nowrap;
   }
 
   td {
-    color: rgba(238, 242, 255, 0.9);
-    background: rgba(13, 18, 32, 0.45);
+    color: var(--site-text);
+    background: var(--site-surface);
   }
 
   @media (max-width: 900px) {
@@ -376,7 +336,7 @@ export const DataTable = styled.table`
 export const StrongText = styled.strong`
   display: block;
   max-width: 440px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 18px;
   font-weight: 800;
   overflow: hidden;
@@ -386,7 +346,7 @@ export const StrongText = styled.strong`
 
 export const EntityName = styled.strong`
   display: block;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 19px;
   font-weight: 800;
   line-height: 1.35;
@@ -396,7 +356,7 @@ export const EntityDescription = styled.span`
   display: block;
   max-width: 440px;
   margin-top: 8px;
-  color: rgba(238, 242, 255, 0.58);
+  color: var(--site-muted);
   font-size: 16px;
   line-height: 1.55;
   overflow: hidden;
@@ -411,10 +371,10 @@ export const StatusBadge = styled.span`
   min-width: 86px;
   min-height: 38px;
   padding: 0 14px;
-  border: 1px solid rgba(156, 176, 255, 0.22);
+  border: 1px solid var(--site-border);
   border-radius: 999px;
-  background: rgba(140, 156, 255, 0.14);
-  color: #c5ceff;
+  background: var(--site-highlight);
+  color: var(--site-muted);
   font-size: 16px;
   font-weight: 800;
 `;
@@ -443,7 +403,7 @@ export const Pagination = styled.div`
 
 export const PageText = styled.span`
   min-width: 88px;
-  color: rgba(238, 242, 255, 0.8);
+  color: var(--site-muted);
   font-size: 18px;
   font-weight: 800;
   text-align: center;
@@ -456,16 +416,16 @@ export const PageGroup = styled.span`
 `;
 
 export const PageDots = styled.span`
-  color: rgba(238, 242, 255, 0.54);
+  color: var(--site-muted);
   font-size: 17px;
 `;
 
 export const PageButton = styled.button<{ $active: boolean }>`
-  ${buttonBase}
+  ${buttonSecondary}
   min-width: 46px;
   min-height: 46px;
   padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: ${({ $active }) => ($active ? "#9aa8ff" : "#1a2131")};
-  color: ${({ $active }) => ($active ? "#10131b" : "#eef2ff")};
+  border: 1px solid var(--site-border);
+  background: ${({ $active }) => ($active ? "var(--site-accent)" : "var(--site-surface)")};
+  color: ${({ $active }) => ($active ? "var(--site-background)" : "var(--site-text)")};
 `;

@@ -1,16 +1,17 @@
 import styled from "styled-components";
+import { buttonDanger, buttonIcon, buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.section`
   min-height: calc(100vh - 70px);
   padding: 52px 24px 40px;
-  background: linear-gradient(180deg, #2a2d36 0%, #373b46 100%);
+  background: var(--site-background);
 `;
 
 export const Frame = styled.div`
   max-width: 1360px;
   margin: 0 auto;
   padding: 26px 34px 40px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--site-border);
 `;
 
 export const Hero = styled.div`
@@ -20,7 +21,7 @@ export const Hero = styled.div`
 
 export const HeroTitle = styled.h1`
   margin: 0;
-  color: #d7d9f7;
+  color: var(--site-text);
   font-size: clamp(54px, 7vw, 78px);
   font-weight: 800;
   line-height: 1;
@@ -28,7 +29,7 @@ export const HeroTitle = styled.h1`
 
 export const HeroText = styled.p`
   margin: 18px 0 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 14px;
   line-height: 1.5;
 `;
@@ -41,7 +42,7 @@ export const SummaryBar = styled.div<{ $compact?: boolean }>`
   margin-top: 16px;
   border-radius: 24px;
   overflow: hidden;
-  background: rgba(160, 160, 168, 0.66);
+  background: var(--site-surface);
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -54,11 +55,11 @@ export const SummaryItem = styled.div`
   gap: 18px;
   min-height: 70px;
   padding: 0 26px;
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid var(--site-border);
 
   @media (max-width: 900px) {
     border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid var(--site-border);
   }
 `;
 
@@ -76,7 +77,7 @@ export const SummaryTextGroup = styled.div`
 `;
 
 export const SummaryValue = styled.strong`
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 36px;
   font-weight: 800;
   line-height: 1;
@@ -84,7 +85,7 @@ export const SummaryValue = styled.strong`
 
 export const SummaryLabel = styled.span`
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--site-text);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
@@ -98,19 +99,8 @@ export const SummaryAction = styled.div`
 `;
 
 export const WriteActionButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
+  ${buttonPrimary}
   width: 100%;
-  height: 40px;
-  border: none;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  color: #6b6b72;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
 `;
 
 export const WriteActionIcon = styled.img`
@@ -124,7 +114,7 @@ export const SectionHeader = styled.div`
   align-items: center;
   gap: 8px;
   margin-top: 28px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 14px;
   font-weight: 700;
 `;
@@ -143,9 +133,9 @@ export const List = styled.div`
 
 export const Card = styled.article`
   padding: 34px 28px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--site-border);
   border-radius: 6px;
-  background: rgba(120, 122, 134, 0.34);
+  background: var(--site-surface);
 `;
 
 export const CardTop = styled.div`
@@ -173,7 +163,7 @@ export const CardTitleRow = styled.div`
 
 export const CardTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.3;
@@ -186,8 +176,8 @@ export const CategoryChip = styled.span`
   min-width: 70px;
   height: 22px;
   padding: 0 8px;
-  background: rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.86);
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 12px;
   font-weight: 600;
 `;
@@ -203,7 +193,7 @@ export const AuthorAvatar = styled.div`
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffd6e4 0%, #79d8ff 100%);
+  background: var(--site-sky);
   flex-shrink: 0;
 `;
 
@@ -214,13 +204,13 @@ export const AuthorTextGroup = styled.div`
 `;
 
 export const AuthorName = styled.span`
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 600;
 `;
 
 export const DateText = styled.span`
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--site-muted);
   font-size: 12px;
 `;
 
@@ -230,29 +220,16 @@ export const CardActions = styled.div`
 `;
 
 export const SecondaryButton = styled.button`
+  ${buttonSecondary}
   min-width: 116px;
-  height: 32px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.02);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
 `;
 
 export const EmptyPanel = styled.div`
   margin-top: 14px;
   padding: 28px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-muted);
   font-size: 14px;
 `;
 
@@ -285,19 +262,10 @@ export const ModalCard = styled.div`
 `;
 
 export const ModalCloseButton = styled.button`
+  ${buttonIcon}
   position: absolute;
   top: 18px;
   right: 17px;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #222222;
-  font-size: 26px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
 `;
 
 export const ModalTitle = styled.h2`
@@ -336,38 +304,11 @@ export const ModalActions = styled.div`
 `;
 
 export const ModalSecondaryButton = styled.button`
+  ${buttonSecondary}
   min-width: 54px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #d7d5df;
-  border-radius: 6px;
-  background: #e4e2ea;
-  box-shadow: inset 0 10px 10px -8px rgba(118, 116, 132, 0.55);
-  color: #5d5b64;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
 `;
 
 export const ModalPrimaryButton = styled.button`
+  ${buttonDanger}
   min-width: 54px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #242424;
-  border-radius: 6px;
-  background: #242424;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
 `;

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonQuiet, buttonSecondary } from "../../styles/buttonStyles";
 import applyBg from "../../assets/images/apply-bg.png";
 import iMacImage from "../../assets/images/iMac.png";
 
@@ -6,7 +7,7 @@ export const Page = styled.main`
   min-height: calc(100vh - 70px);
   display: flex;
   flex-direction: column;
-  background: #20242d;
+  background: var(--site-background);
 `;
 
 export const ApplySection = styled.section`
@@ -26,10 +27,9 @@ export const BackgroundOverlay = styled.div`
   z-index: -1;
   background: linear-gradient(
       90deg,
-      rgba(29, 32, 42, 0.5),
-      rgba(29, 32, 42, 0.18)
-    ),
-    rgba(17, 20, 28, 0.08);
+      rgb(249 247 243 / 94%),
+      rgb(226 242 248 / 91%)
+    );
 `;
 
 export const Content = styled.div`
@@ -60,12 +60,12 @@ export const InfoPanel = styled.div`
   min-height: 280px;
   display: flex;
   flex-direction: column;
-  color: #f5f7fb;
+  color: var(--site-muted);
 `;
 
 export const Year = styled.p`
   margin: 0 0 22px;
-  color: rgba(255, 255, 255, 0.94);
+  color: var(--site-text);
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
@@ -73,7 +73,7 @@ export const Year = styled.p`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 44px;
   font-weight: 800;
   line-height: 1.18;
@@ -86,7 +86,7 @@ export const Title = styled.h1`
 
 export const Description = styled.p`
   margin: 34px 0 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
@@ -105,7 +105,7 @@ export const ContactItem = styled.li`
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--site-muted);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
@@ -115,7 +115,7 @@ export const ContactIcon = styled.svg`
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--site-text);
 `;
 
 export const FormColumn = styled.div`
@@ -134,7 +134,7 @@ export const FormColumn = styled.div`
 export const VerticalDivider = styled.div`
   width: 1px;
   min-height: 620px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--site-border);
 
   @media (max-width: 1100px) {
     display: none;
@@ -144,7 +144,7 @@ export const VerticalDivider = styled.div`
 export const FormPanel = styled.form`
   width: 230px;
   padding-top: 8px;
-  color: #f2f5fb;
+  color: var(--site-text);
 
   @media (max-width: 1100px) {
     width: min(100%, 360px);
@@ -153,11 +153,11 @@ export const FormPanel = styled.form`
 
 export const FormTitle = styled.h2`
   margin: 0 0 54px;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 30px;
   font-weight: 400;
   line-height: 1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+  border-bottom: 1px solid var(--site-border);
   padding-bottom: 4px;
 `;
 
@@ -168,7 +168,7 @@ export const FieldGroup = styled.div`
 export const Label = styled.label`
   display: block;
   margin-bottom: 16px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 700;
   line-height: 1;
@@ -181,8 +181,8 @@ export const Select = styled.select`
   border: none;
   border-radius: 8px;
   outline: none;
-  background: linear-gradient(180deg, #e4e5e8 0%, #b8bbc0 100%);
-  color: #222630;
+  background: var(--site-highlight);
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 700;
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
@@ -192,25 +192,25 @@ export const Input = styled.input`
   width: 220px;
   height: 34px;
   padding: 0 12px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
+  border: 1px solid var(--site-border);
   outline: none;
-  background: rgba(48, 53, 66, 0.58);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 600;
   box-sizing: border-box;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.42);
+    color: var(--site-muted);
   }
 
   &:focus {
-    border-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+    border-color: var(--site-text);
+    box-shadow: 0 0 0 2px var(--site-sky);
   }
 
   &[type="date"] {
-    color-scheme: dark;
+    color-scheme: light;
   }
 `;
 
@@ -218,8 +218,8 @@ export const TimeBox = styled.div`
   width: 220px;
   min-height: 146px;
   padding: 12px 12px 14px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
-  background: rgba(48, 53, 66, 0.48);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
   box-sizing: border-box;
 `;
 
@@ -227,13 +227,13 @@ export const TimeControl = styled.div`
   position: relative;
   width: 220px;
   height: 40px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
-  background: rgba(48, 53, 66, 0.58);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
   box-sizing: border-box;
 
   &:focus-within {
-    border-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+    border-color: var(--site-text);
+    box-shadow: 0 0 0 2px var(--site-sky);
   }
 `;
 
@@ -243,7 +243,7 @@ export const TimeSelectButton = styled.button`
   padding: 0 42px 0 14px;
   border: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 700;
   text-align: left;
@@ -258,7 +258,7 @@ export const TimeArrowButton = styled.button`
   height: 100%;
   padding: 0;
   border: none;
-  border-left: 1px solid rgba(230, 235, 245, 0.22);
+  border-left: 1px solid var(--site-border);
   background: transparent;
   cursor: pointer;
 `;
@@ -270,7 +270,7 @@ export const TimeArrow = styled.span`
   margin: 0 auto;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 5px solid rgba(255, 255, 255, 0.86);
+  border-top: 5px solid var(--site-muted);
 `;
 
 export const TimeMenu = styled.div`
@@ -282,8 +282,8 @@ export const TimeMenu = styled.div`
   display: flex;
   flex-direction: column;
   padding: 8px 12px 10px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
-  background: rgba(45, 50, 64, 0.98);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
 `;
 
@@ -291,16 +291,16 @@ export const TimeOption = styled.button<{ $active: boolean }>`
   min-height: 30px;
   padding: 0;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+  border-bottom: 1px solid var(--site-border);
   background: transparent;
-  color: ${({ $active }) => ($active ? "#ffffff" : "rgba(255, 255, 255, 0.74)")};
+  color: ${({ $active }) => ($active ? "var(--site-text)" : "var(--site-muted)")};
   font-size: 12px;
   font-weight: ${({ $active }) => ($active ? 800 : 500)};
   text-align: left;
   cursor: pointer;
 
   &:hover {
-    color: #ffffff;
+    color: var(--site-text);
   }
 `;
 
@@ -309,7 +309,7 @@ export const AgreementRow = styled.div`
   align-items: center;
   gap: 16px;
   margin-top: 18px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -327,7 +327,7 @@ export const AgreementCheck = styled.label`
     flex: 0 0 auto;
     width: 13px;
     height: 13px;
-    accent-color: #ffffff;
+    accent-color: var(--site-text);
   }
 
   span {
@@ -336,36 +336,22 @@ export const AgreementCheck = styled.label`
 `;
 
 export const DetailButton = styled.button`
+  ${buttonQuiet}
   flex: 0 0 auto;
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
 `;
 
 export const FormMessage = styled.p`
   margin: 16px 0 0;
-  color: #ffb5b5;
+  color: var(--site-error);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
 `;
 
 export const SubmitButton = styled.button`
-  display: block;
+  ${buttonPrimary}
   width: 220px;
-  height: 40px;
   margin: 58px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: linear-gradient(180deg, #50617f 0%, #3e4d6d 100%);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
   transition:
     transform 0.2s ease,
     filter 0.2s ease,
@@ -374,11 +360,6 @@ export const SubmitButton = styled.button`
   &:hover:not(:disabled) {
     transform: translateY(-1px);
     filter: brightness(1.08);
-  }
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.55;
   }
 `;
 
@@ -417,18 +398,10 @@ export const NotFoundBox = styled.div`
   align-items: center;
   justify-content: center;
   gap: 16px;
-  color: #ffffff;
+  color: var(--site-text);
 `;
 
 export const BackButton = styled.button`
+  ${buttonSecondary}
   min-width: 180px;
-  height: 42px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
 `;

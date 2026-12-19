@@ -1,9 +1,10 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonSecondary } from "../../../styles/buttonStyles";
 
 export const FormPanel = styled.form`
   width: 100%;
   padding-top: 6px;
-  color: #f2f5fb;
+  color: var(--site-text);
 `;
 
 export const FormGrid = styled.div`
@@ -23,7 +24,7 @@ export const Field = styled.div`
 export const Label = styled.label`
   display: block;
   margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -33,16 +34,16 @@ export const Input = styled.input`
   width: 100%;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
+  border: 1px solid var(--site-border);
   border-radius: 0;
   outline: none;
-  background: rgba(48, 53, 66, 0.54);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 14px;
 
   &:focus {
-    border-color: #ffffff;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+    border-color: var(--site-text);
+    box-shadow: 0 0 0 2px var(--site-sky);
   }
 `;
 
@@ -54,7 +55,7 @@ export const Fieldset = styled.fieldset`
 
 export const Legend = styled.legend`
   margin-bottom: 14px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -72,7 +73,7 @@ export const RadioLabel = styled.label`
   align-items: center;
   gap: 10px;
   min-width: 92px;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--site-text);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -82,7 +83,7 @@ export const RadioLabel = styled.label`
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    accent-color: #ffffff;
+    accent-color: var(--site-text);
   }
 `;
 
@@ -103,7 +104,7 @@ export const EmailRow = styled.div`
 `;
 
 export const AtSign = styled.span`
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 700;
 
@@ -116,11 +117,11 @@ export const Select = styled.select`
   width: 100%;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
+  border: 1px solid var(--site-border);
   border-radius: 0;
   outline: none;
-  background: rgba(48, 53, 66, 0.72);
-  color: #ffffff;
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 13px;
 
   option {
@@ -132,12 +133,12 @@ export const DomainControl = styled.div`
   position: relative;
   width: 100%;
   height: 34px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
-  background: rgba(48, 53, 66, 0.72);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
 
   &:focus-within {
-    border-color: #ffffff;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+    border-color: var(--site-text);
+    box-shadow: 0 0 0 2px var(--site-sky);
   }
 `;
 
@@ -148,7 +149,7 @@ export const DomainInput = styled.input`
   border: none;
   outline: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 13px;
 `;
 
@@ -159,7 +160,7 @@ export const DomainSelectButton = styled.button`
   border: none;
   outline: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 13px;
   text-align: left;
   cursor: pointer;
@@ -173,7 +174,7 @@ export const DomainArrowButton = styled.button`
   height: 100%;
   padding: 0;
   border: none;
-  border-left: 1px solid rgba(230, 235, 245, 0.22);
+  border-left: 1px solid var(--site-border);
   background: transparent;
   cursor: pointer;
 `;
@@ -185,7 +186,7 @@ export const DomainArrow = styled.span`
   margin: 0 auto;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 5px solid rgba(255, 255, 255, 0.86);
+  border-top: 5px solid var(--site-muted);
 `;
 
 export const DomainMenu = styled.div`
@@ -196,8 +197,8 @@ export const DomainMenu = styled.div`
   z-index: 20;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(230, 235, 245, 0.5);
-  background: rgba(45, 50, 64, 0.98);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
 `;
 
@@ -207,20 +208,20 @@ export const DomainOption = styled.button`
   padding: 0 10px;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--site-text);
   font-size: 12px;
   text-align: left;
   cursor: pointer;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background: var(--site-surface);
+    color: var(--site-text);
   }
 `;
 
 export const DateInput = styled(Input)`
   max-width: 220px;
-  color-scheme: dark;
+  color-scheme: light;
 
   @media (max-width: 640px) {
     max-width: none;
@@ -250,7 +251,7 @@ export const InterviewTimeField = styled.div`
 
 export const InterviewTimeLabel = styled.p`
   margin: 0 0 8px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -260,12 +261,12 @@ export const InterviewTimeControl = styled.div`
   position: relative;
   width: 100%;
   height: 34px;
-  border: 1px solid rgba(230, 235, 245, 0.66);
-  background: rgba(48, 53, 66, 0.72);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
 
   &:focus-within {
-    border-color: #ffffff;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+    border-color: var(--site-text);
+    box-shadow: 0 0 0 2px var(--site-sky);
   }
 `;
 
@@ -276,7 +277,7 @@ export const InterviewTimeSelectButton = styled.button`
   border: none;
   outline: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 13px;
   text-align: left;
   cursor: pointer;
@@ -290,7 +291,7 @@ export const InterviewTimeArrowButton = styled.button`
   height: 100%;
   padding: 0;
   border: none;
-  border-left: 1px solid rgba(230, 235, 245, 0.22);
+  border-left: 1px solid var(--site-border);
   background: transparent;
   cursor: pointer;
 `;
@@ -302,7 +303,7 @@ export const InterviewTimeArrow = styled.span`
   margin: 0 auto;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 5px solid rgba(255, 255, 255, 0.86);
+  border-top: 5px solid var(--site-muted);
 `;
 
 export const InterviewTimeMenu = styled.div`
@@ -313,8 +314,8 @@ export const InterviewTimeMenu = styled.div`
   z-index: 20;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(230, 235, 245, 0.5);
-  background: rgba(45, 50, 64, 0.98);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
 `;
 
@@ -324,14 +325,14 @@ export const InterviewTimeOption = styled.button`
   padding: 0 10px;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--site-text);
   font-size: 12px;
   text-align: left;
   cursor: pointer;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background: var(--site-surface);
+    color: var(--site-text);
   }
 `;
 
@@ -340,7 +341,7 @@ export const AgreeLabel = styled.label`
   align-items: center;
   gap: 9px;
   margin-top: 24px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
@@ -349,106 +350,30 @@ export const AgreeLabel = styled.label`
   input {
     width: 12px;
     height: 12px;
-    accent-color: #ffffff;
+    accent-color: var(--site-text);
   }
 `;
 
 export const ErrorMessage = styled.p`
   margin: 8px 0 0;
-  color: #ffb5b5;
+  color: var(--site-error);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
 `;
 
 export const SubmitButton = styled.button`
-  display: block;
+  ${buttonPrimary}
   width: min(190px, 100%);
-  height: 38px;
   margin: 24px auto 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: linear-gradient(180deg, #50617f 0%, #3e4d6d 100%);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
   transition:
     transform 0.2s ease,
     filter 0.2s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.08);
-  }
-`;
-
-export const ModalOverlay = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(9, 12, 18, 0.32);
-`;
-
-export const ModalCard = styled.div`
-  position: relative;
-  width: min(100%, 582px);
-  min-height: 190px;
-  padding: 34px 30px 30px;
-  border: 1px solid #d9d9e1;
-  border-radius: 4px;
-  background: #ffffff;
-  color: #242424;
-  box-shadow: 0 16px 48px rgba(15, 18, 28, 0.18);
-`;
-
-export const ModalCloseButton = styled.button`
-  position: absolute;
-  top: 18px;
-  right: 17px;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #222222;
-  font-size: 26px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
-`;
-
-export const ModalTitle = styled.h2`
-  margin: 0;
-  padding-right: 36px;
-  color: #222222;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.28;
-  white-space: nowrap;
-
-  @media (max-width: 640px) {
-    font-size: 19px;
-    white-space: normal;
-  }
 `;
 
 export const ModalText = styled.p`
-  margin: 16px 0 0;
-  color: #222222;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
-
-  @media (max-width: 640px) {
-    white-space: normal;
-  }
+  color: var(--site-muted);
+  font-size: 14px;
 `;
 
 export const ModalActions = styled.div`
@@ -459,28 +384,11 @@ export const ModalActions = styled.div`
 `;
 
 export const ModalSecondaryButton = styled.button`
-  min-width: 54px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #d7d5df;
-  border-radius: 6px;
-  background: #e4e2ea;
-  box-shadow: inset 0 10px 10px -8px rgba(118, 116, 132, 0.55);
-  color: #5d5b64;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
+  ${buttonSecondary}
+  &:hover:not(:disabled) { background: var(--site-surface); }
 `;
 
-export const ModalPrimaryButton = styled.button`
-  min-width: 54px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #242424;
-  border-radius: 6px;
-  background: #242424;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
+export const ModalPrimaryButton = styled(ModalSecondaryButton)`
+  ${buttonPrimary}
+  &:hover:not(:disabled) { background: var(--site-accent); }
 `;

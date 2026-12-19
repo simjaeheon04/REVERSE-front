@@ -1,11 +1,27 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { matchPath, Outlet, useLocation, useNavigate } from "react-router-dom";
+import styled from "styled-components";
 import Header from "../components/common/header/Header";
 import { headerMenus } from "../components/common/header/headerData";
 import { useAuthStore } from "../stores/authStore";
 import { isAdminRole } from "../utils/admin";
 
+const Layout = styled.div`
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--site-background);
+  color: var(--site-text);
+
+  &:has(> footer) {
+    display: flex;
+    flex-direction: column;
+    > footer { margin-top: auto; }
+  }
+`;
+
 export default function MainLayout() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isAccountEntry = ["/login", "/signup"].some((path) => matchPath(path, pathname));
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isLoading = useAuthStore((state) => state.isLoading);
   const isProfileLoading = useAuthStore((state) => state.isProfileLoading);
@@ -33,18 +49,21 @@ export default function MainLayout() {
   };
 
   return (
-    <>
-      <Header
-        menus={headerMenus}
-        loginText={isAuthenticated ? "LOGOUT" : "LOGIN"}
-        myPageText={isAuthenticated ? "MY PAGE" : undefined}
-        loginDisabled={isLoading || isProfileLoading}
-        canAccessAdmin={isAdminRole(roleName)}
-        onLogoClick={handleLogoClick}
-        onMyPageClick={() => navigate("/mypage")}
-        onLoginClick={() => void handleAuthClick()}
-      />
+    <Layout>
+      {!isAccountEntry && (
+        <Header
+          menus={headerMenus}
+          isHome={pathname === "/"}
+          loginText={isAuthenticated ? "LOGOUT" : "LOGIN"}
+          myPageText={isAuthenticated ? "MY PAGE" : undefined}
+          loginDisabled={isLoading || isProfileLoading}
+          canAccessAdmin={isAdminRole(roleName)}
+          onLogoClick={handleLogoClick}
+          onMyPageClick={() => navigate("/mypage")}
+          onLoginClick={() => void handleAuthClick()}
+        />
+      )}
       <Outlet />
-    </>
+    </Layout>
   );
 }

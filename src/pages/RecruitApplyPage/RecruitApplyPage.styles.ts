@@ -6,7 +6,7 @@ export const Page = styled.main`
   min-height: calc(100vh - 70px);
   display: flex;
   flex-direction: column;
-  background: #20242d;
+  background: var(--site-background);
 `;
 
 export const ApplySection = styled.section`
@@ -32,10 +32,9 @@ export const BackgroundOverlay = styled.div`
   z-index: -1;
   background: linear-gradient(
       90deg,
-      rgba(29, 32, 42, 0.5),
-      rgba(29, 32, 42, 0.18)
-    ),
-    rgba(17, 20, 28, 0.08);
+      rgb(249 247 243 / 94%),
+      rgb(226 242 248 / 91%)
+    );
 `;
 
 export const Content = styled.div`

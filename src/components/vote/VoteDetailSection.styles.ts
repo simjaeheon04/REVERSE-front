@@ -1,12 +1,11 @@
 import styled from "styled-components";
+import { buttonIcon, buttonPrimary, buttonQuiet, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
   min-height: calc(100vh - 70px);
   padding: 62px 20px 108px;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.04), transparent 32%),
-    linear-gradient(180deg, #252933 0%, #20242d 100%);
-  color: #ffffff;
+  background: var(--site-background);
+  color: var(--site-text);
 `;
 
 export const Inner = styled.div`
@@ -20,7 +19,7 @@ export const Header = styled.header`
 
 export const Title = styled.h1`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 40px;
   font-weight: 800;
   line-height: 1;
@@ -30,33 +29,28 @@ export const Rule = styled.div`
   width: min(100%, 612px);
   height: 1px;
   margin: 38px auto 42px;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--site-border);
 `;
 
 export const Panel = styled.section`
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: rgba(144, 141, 158, 0.7);
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
 `;
 
 export const PanelInner = styled.div`
   position: relative;
   min-height: 540px;
   padding: 24px 38px 44px;
-  border: 1px solid rgba(255, 255, 255, 0.46);
+  border: 1px solid var(--site-border);
   box-sizing: border-box;
 `;
 
 export const CloseButton = styled.button`
+  ${buttonIcon}
   position: absolute;
   top: 2px;
   right: 8px;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
 `;
 
 export const AlertBar = styled.div`
@@ -65,10 +59,10 @@ export const AlertBar = styled.div`
   align-items: center;
   gap: 18px;
   padding: 0 26px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--site-border);
   border-radius: 22px;
-  background: rgba(236, 236, 241, 0.76);
-  color: rgba(84, 87, 98, 0.78);
+  background: var(--site-highlight);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 700;
   box-sizing: border-box;
@@ -79,7 +73,7 @@ export const BellIcon = styled.span`
   height: 16px;
   position: relative;
   flex: 0 0 auto;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--site-border);
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   border-bottom: none;
@@ -93,7 +87,7 @@ export const BellIcon = styled.span`
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--site-accent);
   }
 
   &::after {
@@ -103,7 +97,7 @@ export const BellIcon = styled.span`
     right: -3px;
     bottom: -2px;
     height: 2px;
-    background: #ffffff;
+    background: var(--site-accent);
     border-radius: 999px;
   }
 `;
@@ -118,20 +112,20 @@ export const MetaRow = styled.div`
 
 export const VoteTitle = styled.h2`
   margin: 0;
-  color: #ffffff;
+  color: var(--site-text);
   font-size: 22px;
   font-weight: 900;
 `;
 
 export const Author = styled.span`
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 700;
 `;
 
 export const Content = styled.p`
   margin: 0 8px 18px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--site-muted);
   font-size: 14px;
   line-height: 1.6;
 `;
@@ -139,7 +133,7 @@ export const Content = styled.p`
 export const Underline = styled.div`
   height: 3px;
   margin: 0 0 20px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--site-border);
 `;
 
 export const OptionList = styled.div`
@@ -155,11 +149,11 @@ export const OptionButton = styled.button<{ $selected: boolean }>`
   align-items: center;
   gap: 12px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--site-border);
   border-radius: 6px;
   background: ${({ $selected }) =>
-    $selected ? "rgba(255, 255, 255, 0.2)" : "rgba(255, 255, 255, 0.1)"};
-  color: rgba(255, 255, 255, 0.92);
+    $selected ? "var(--site-highlight)" : "var(--site-surface)"};
+  color: var(--site-text);
   font-size: 15px;
   font-weight: 700;
   text-align: left;
@@ -176,7 +170,7 @@ export const OptionText = styled.span`
 `;
 
 export const OptionCount = styled.span`
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--site-muted);
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
@@ -187,9 +181,9 @@ export const CheckCircle = styled.span<{ $selected: boolean }>`
   height: 16px;
   position: relative;
   flex: 0 0 auto;
-  border: 1px solid #ffffff;
+  border: 1px solid var(--site-border);
   border-radius: 50%;
-  background: ${({ $selected }) => ($selected ? "#ffffff" : "transparent")};
+  background: ${({ $selected }) => ($selected ? "var(--site-accent)" : "transparent")};
   box-sizing: border-box;
 
   &::after {
@@ -199,27 +193,15 @@ export const CheckCircle = styled.span<{ $selected: boolean }>`
     top: 3px;
     width: 6px;
     height: 4px;
-    border-left: 2px solid ${({ $selected }) => ($selected ? "#7f778c" : "#ffffff")};
-    border-bottom: 2px solid ${({ $selected }) => ($selected ? "#7f778c" : "#ffffff")};
+    border-left: 2px solid ${({ $selected }) => ($selected ? "#7f778c" : "var(--site-border)")};
+    border-bottom: 2px solid ${({ $selected }) => ($selected ? "#7f778c" : "var(--site-border)")};
     transform: rotate(-45deg);
   }
 `;
 
 export const SubmitButton = styled.button`
+  ${buttonPrimary}
   width: min(100%, 330px);
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(120, 111, 139, 0.96), rgba(105, 96, 125, 0.92));
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.48;
-    cursor: not-allowed;
-  }
 `;
 
 export const FooterActions = styled.div`
@@ -242,20 +224,8 @@ export const AuthorActions = styled.div`
 `;
 
 export const ActionButton = styled.button`
+  ${buttonSecondary}
   width: 146px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(120, 111, 139, 0.96), rgba(105, 96, 125, 0.92));
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.48;
-    cursor: not-allowed;
-  }
 `;
 
 export const CompletedMessage = styled.div`
@@ -264,29 +234,20 @@ export const CompletedMessage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.64);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-text);
   font-size: 13px;
   font-weight: 800;
 `;
 
 export const ParticipantButton = styled.button`
+  ${buttonQuiet}
   position: absolute;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
   min-width: 92px;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 900;
-  cursor: pointer;
 
   @media (max-width: 720px) {
     position: static;
@@ -298,8 +259,8 @@ export const ParticipantButton = styled.button`
 export const ParticipantArrow = styled.span`
   width: 9px;
   height: 9px;
-  border-top: 2px solid #ffffff;
-  border-right: 2px solid #ffffff;
+  border-top: 2px solid var(--site-border);
+  border-right: 2px solid var(--site-border);
   transform: rotate(45deg);
 `;
 
@@ -308,7 +269,7 @@ export const StateMessage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--site-muted);
   font-size: 14px;
   font-weight: 800;
 `;

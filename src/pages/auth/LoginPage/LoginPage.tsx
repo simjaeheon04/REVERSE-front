@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import LoginForm from "../../../components/auth/LoginForm/LoginForm";
 import { useAuthStore } from "../../../stores/authStore";
-import * as S from "./LoginPage.styles";
+import AccountEntry from "../../../components/auth/AccountEntry/AccountEntry";
 
 type LoginLocationState = {
   from?: {
@@ -28,17 +28,12 @@ export default function LoginPage() {
   };
 
   return (
-    <S.Page>
-      <S.Content>
-        <LoginForm
-          onSubmit={handleSubmit}
-          onClickSignUp={() => navigate("/signup")}
-          onClickFindId={() => navigate("/find-id")}
-          onClickFindPassword={() => navigate("/find-password")}
-          isSubmitting={isLoading}
-          submitError={error}
-        />
-      </S.Content>
-    </S.Page>
+    <AccountEntry>
+      <LoginForm
+        onSubmit={handleSubmit}
+        isSubmitting={isLoading}
+        submitError={error}
+      />
+    </AccountEntry>
   );
 }

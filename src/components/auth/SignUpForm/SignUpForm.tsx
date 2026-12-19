@@ -6,7 +6,8 @@ import {
   verifyEmailCode,
   type RegisterPayload,
 } from "../../../services/authApi";
-import AuthShell from "../AuthShell/AuthShell";
+import PasswordInput from "../AccountEntry/PasswordInput";
+import { Status, Switch, TextArea, TextLink } from "../AccountEntry/AccountEntry.styles";
 import FormField from "../FormField/FormField";
 import * as C from "../FormField/AuthControls.styles";
 import * as S from "./SignUpForm.styles";
@@ -78,7 +79,7 @@ export default function SignUpForm() {
 
   const handleValueChange =
     (key: keyof SignUpValues) =>
-    (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
       setValues((prev) => ({
         ...prev,
         [key]: event.target.value,
@@ -230,58 +231,70 @@ export default function SignUpForm() {
   };
 
   return (
-    <AuthShell title="회원가입">
-      <C.Form>
-        <FormField label="아이디" htmlFor="signup-id">
-          <C.Input
-            id="signup-id"
-            type="text"
-            placeholder="아이디를 입력하세요."
-            value={values.userId}
-            onChange={handleValueChange("userId")}
-          />
-        </FormField>
+    <>
+      <C.Form onSubmit={(event) => {
+        event.preventDefault();
+        if (!isSubmitting) void handleSubmit();
+      }}>
+        <S.FieldGrid>
+          <FormField label="아이디" htmlFor="signup-id">
+            <C.Input
+              id="signup-id"
+              autoComplete="username"
+              type="text"
+              placeholder="아이디를 입력하세요."
+              value={values.userId}
+              onChange={handleValueChange("userId")}
+            />
+          </FormField>
 
-        <FormField label="이름" htmlFor="signup-name">
-          <C.Input
-            id="signup-name"
-            type="text"
-            placeholder="이름을 입력하세요."
-            value={values.userName}
-            onChange={handleValueChange("userName")}
-          />
-        </FormField>
+          <FormField label="이름" htmlFor="signup-name">
+            <C.Input
+              id="signup-name"
+              autoComplete="name"
+              type="text"
+              placeholder="이름을 입력하세요."
+              value={values.userName}
+              onChange={handleValueChange("userName")}
+            />
+          </FormField>
+        </S.FieldGrid>
+        <S.FieldGrid>
+          <FormField label="비밀번호" htmlFor="signup-password">
+            <PasswordInput
+              id="signup-password"
+              autoComplete="new-password"
+              placeholder="비밀번호를 입력하세요."
+              value={values.userPassword}
+              onChange={handleValueChange("userPassword")}
+            />
+          </FormField>
 
-        <FormField label="비밀번호" htmlFor="signup-password">
-          <C.Input
-            id="signup-password"
-            type="password"
-            placeholder="비밀번호를 입력하세요."
-            value={values.userPassword}
-            onChange={handleValueChange("userPassword")}
-          />
-        </FormField>
+          <FormField label="비밀번호 확인" htmlFor="signup-password-confirm">
+            <PasswordInput
+              id="signup-password-confirm"
+              autoComplete="new-password"
+              placeholder="비밀번호를 다시 입력하세요."
+              value={values.passwordConfirm}
+              onChange={handleValueChange("passwordConfirm")}
+            />
+          </FormField>
+        </S.FieldGrid>
 
-        <FormField label="비밀번호 확인" htmlFor="signup-password-confirm">
-          <C.Input
-            id="signup-password-confirm"
-            type="password"
-            placeholder="비밀번호를 다시 입력하세요."
-            value={values.passwordConfirm}
-            onChange={handleValueChange("passwordConfirm")}
-          />
-        </FormField>
-
-        <FormField label="이메일">
+        <FormField label="이메일" htmlFor="signup-email-id">
           <C.EmailRow>
             <C.Input
               type="text"
-              placeholder="이메일을 입력하세요."
+              id="signup-email-id"
+              placeholder="이메일 아이디"
+              disabled={isSendingCode || isVerifyingCode}
               value={values.emailId}
               onChange={handleValueChange("emailId")}
             />
             <C.At>@</C.At>
             <C.Select
+              aria-label="이메일 도메인"
+              disabled={isSendingCode || isVerifyingCode}
               value={values.emailDomain}
               onChange={handleValueChange("emailDomain")}
             >
@@ -295,15 +308,15 @@ export default function SignUpForm() {
             <C.GhostButton
               type="button"
               onClick={handleSendCode}
-              disabled={isSendingCode || isEmailVerified}
+              disabled={isSendingCode || isVerifyingCode || isEmailVerified}
             >
-              {isSendingCode ? "전송 중..." : "전송"}
+              {isSendingCode ? "전송 중..." : "인증번호 전송"}
             </C.GhostButton>
           </C.EmailRow>
           {emailMessage.text ? (
-            <C.FieldMessage $type={emailMessage.type}>
+            <Status $type={emailMessage.type} role="status">
               {emailMessage.text}
-            </C.FieldMessage>
+            </Status>
           ) : null}
         </FormField>
 
@@ -311,6 +324,8 @@ export default function SignUpForm() {
           <C.Row>
             <C.Input
               id="signup-code"
+              autoComplete="one-time-code"
+              disabled={isVerifyingCode || isEmailVerified}
               type="text"
               placeholder="인증번호를 입력하세요."
               value={values.authCode}
@@ -319,40 +334,43 @@ export default function SignUpForm() {
             <C.GhostButton
               type="button"
               onClick={handleVerifyCode}
-              disabled={isVerifyingCode || isEmailVerified}
+              disabled={isSendingCode || isVerifyingCode || isEmailVerified}
             >
               {isVerifyingCode ? "확인 중..." : "인증번호 확인"}
             </C.GhostButton>
           </C.Row>
           {codeMessage.text ? (
-            <C.FieldMessage $type={codeMessage.type}>
+            <Status $type={codeMessage.type} role="status">
               {codeMessage.text}
-            </C.FieldMessage>
+            </Status>
           ) : null}
         </FormField>
 
-        <FormField label="자기소개" htmlFor="signup-introduce">
-          <C.Input
-            id="signup-introduce"
-            type="text"
-            placeholder="자기소개를 입력하세요."
-            value={values.userIntroduce}
-            onChange={handleValueChange("userIntroduce")}
-          />
-        </FormField>
+        <S.FormSection aria-labelledby="signup-profile-title">
+          <S.SectionTitle id="signup-profile-title">프로필 정보</S.SectionTitle>
+          <FormField label="자기소개" htmlFor="signup-introduce">
+            <TextArea
+              id="signup-introduce"
+              rows={3}
+              placeholder="자기소개를 입력하세요."
+              value={values.userIntroduce}
+              onChange={handleValueChange("userIntroduce")}
+            />
+          </FormField>
 
-        <FormField label="MBTI" htmlFor="signup-mbti">
-          <C.Input
-            id="signup-mbti"
-            type="text"
-            placeholder="MBTI를 입력하세요."
-            value={values.userMbti}
-            onChange={handleValueChange("userMbti")}
-          />
-        </FormField>
+          <FormField label="MBTI" htmlFor="signup-mbti">
+            <C.Input
+              id="signup-mbti"
+              type="text"
+              placeholder="예: INFJ"
+              value={values.userMbti}
+              onChange={handleValueChange("userMbti")}
+            />
+          </FormField>
+        </S.FormSection>
 
-        <S.TermsSection>
-          <S.TermsTitle>약관 동의</S.TermsTitle>
+        <S.FormSection aria-labelledby="signup-terms-title">
+          <S.SectionTitle id="signup-terms-title">약관 동의</S.SectionTitle>
 
           <S.TermsList>
             <S.CheckItem>
@@ -402,16 +420,17 @@ export default function SignUpForm() {
               </S.CheckItem>
             </S.TermsGroup>
           </S.TermsList>
-        </S.TermsSection>
+        </S.FormSection>
 
         {message.text ? (
-          <C.Message $type={message.type}>{message.text}</C.Message>
+          <Status $type={message.type} role="alert">{message.text}</Status>
         ) : null}
 
-        <C.PrimaryButton type="button" onClick={handleSubmit}>
+        <C.PrimaryButton type="submit" disabled={isSubmitting}>
           {isSubmitting ? "가입 중..." : "회원가입"}
         </C.PrimaryButton>
       </C.Form>
+      <Switch>이미 계정이 있으신가요? <TextLink to="/login">로그인 →</TextLink></Switch>
       {isSuccessModalOpen ? (
         <S.ModalOverlay role="presentation">
           <S.ModalCard
@@ -429,6 +448,6 @@ export default function SignUpForm() {
           </S.ModalCard>
         </S.ModalOverlay>
       ) : null}
-    </AuthShell>
+    </>
   );
 }

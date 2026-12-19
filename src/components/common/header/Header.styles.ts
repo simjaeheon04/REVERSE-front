@@ -1,276 +1,194 @@
-import styled from "styled-components";
+import styled, { css, keyframes } from "styled-components";
+import { Link } from "react-router-dom";
+import { buttonPrimary, buttonQuiet } from "../../../styles/buttonStyles";
+import { enterMotion } from "../../../styles/motionStyles";
 
-export const Wrapper = styled.header`
-  width: 100%;
-  display: flex;
-  justify-content: center;
+const frost = keyframes`
+  from { background: transparent; backdrop-filter: blur(0); box-shadow: none; }
+  to { background: var(--site-header-glass); backdrop-filter: blur(16px); box-shadow: 0 4px 24px #10243f0a; }
+`;
+
+export const Wrapper = styled.header<{ $home: boolean }>`
   position: sticky;
   top: 0;
   z-index: 100;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--site-header-glass);
+  box-shadow: 0 4px 24px #10243f0a;
+  backdrop-filter: blur(16px);
+  ${({ $home }) => $home && css`
+    margin-bottom: -66px;
+    background: rgb(255 255 255 / 72%);
+    box-shadow: none;
+    @supports (animation-timeline: scroll()) {
+      animation: ${frost} linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 24vh;
+    }
+  `}
 `;
-
-export const Container = styled.div`
-  width: 100%;
-  min-height: 70px;
-  padding: 0 28px 0 18px;
+export const Bar = styled.div`
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  background: rgba(193, 191, 222, 0.2);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  min-height: 66px;
+  max-width: var(--site-shell);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+  gap: 20px;
 `;
-
-export const Logo = styled.button`
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: #fff;
-  font-size: 28px;
-  font-weight: 900;
-  padding: 0;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-`;
-
-export const RightArea = styled.div`
+export const Brand = styled.button`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 34px;
-  margin-left: auto;
+  flex: none;
+  min-height: 44px;
+  color: #10243f;
+  font-size: 23px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  @media (max-width: 900px) { font-size: 21px; }
+`;
+export const Navigation = styled.nav<{ $mobileOpen: boolean }>`
+  display: flex;
+  align-items: center;
   flex: 1;
+  gap: clamp(14px, 2.3vw, 36px);
+  @media (min-width: 901px) { > :first-child { margin-left: auto; } }
+  @media (max-width: 900px) {
+    display: ${({ $mobileOpen }) => $mobileOpen ? "grid" : "none"};
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    max-height: calc(100dvh - 74px);
+    overflow: auto;
+    gap: 6px;
+    padding: 12px var(--site-gutter) 22px;
+    background: var(--site-panel);
+    box-shadow: 0 18px 28px -16px #10243f26;
+    &[data-open="true"] { ${enterMotion} }
+  }
 `;
-
-export const NavArea = styled.div`
+export const Group = styled.div`
+  position: relative;
   display: flex;
   align-items: center;
+  @media (max-width: 900px) { flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid var(--site-border); }
 `;
-
-export const Nav = styled.nav`
+export const NavLink = styled(Link)<{ $active: boolean }>`
   display: flex;
   align-items: center;
-  gap: 28px;
-  min-height: 70px;
-  transform: translateY(2px);
+  min-height: 42px;
+  white-space: nowrap;
+  color: ${({ $active }) => $active ? "#246db9" : "var(--site-text)"};
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  &:hover { color: #246db9; }
+  @media (prefers-reduced-motion: no-preference) { transition: color 160ms ease; }
 `;
-
-export const AuthButtonGroup = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-`;
-
-export const MenuItem = styled.div`
-  height: 100%;
-  display: flex;
-  align-items: center;
-`;
-
-export const MenuButton = styled.button<{ $active?: boolean }>`
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: ${({ $active }) =>
-    $active ? "#f2f4fa" : "rgba(255, 255, 255, 0.52)"};
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1;
-  padding: 0;
-  padding-bottom: 6px;
-  border-bottom: 1px solid
-    ${({ $active }) =>
-      $active ? "rgba(255, 255, 255, 0.82)" : "rgba(255, 255, 255, 0.34)"};
-  transition: color 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    color: #f2f4fa;
-    border-bottom-color: rgba(255, 255, 255, 0.82);
-  }
-`;
-
-export const LoginButton = styled.button`
-  min-width: 102px;
-  height: 30px;
-  padding: 0 26px;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  color: #4f5367;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  background: #eef4ff;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
-  transition: background-color 0.2s ease, color 0.2s ease,
-    transform 0.2s ease;
-
-  &:hover {
-    background: #ffffff;
-    color: #373b4c;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    transform: none;
-  }
-`;
-
-export const MegaMenuWrap = styled.div`
-  position: fixed;
-  top: 70px;
-  right: 0;
-  width: min(100vw, 1180px);
-  padding: 28px 22px 24px;
-  box-sizing: border-box;
-  background: linear-gradient(180deg, #1f1f1f 0%, #525660 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-  z-index: 20;
-
-  @media (max-width: 1280px) {
-    right: 0;
-    width: min(100vw, 1040px);
-    padding: 24px 16px 22px;
-  }
-
-  @media (max-width: 960px) {
-    right: 0;
-    width: min(100vw, 760px);
-    padding: 22px 14px 20px;
-  }
-`;
-
-export const MegaMenuInner = styled.div`
+export const GroupToggle = styled.button`
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-
-  @media (max-width: 960px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-`;
-
-export const Column = styled.div`
-  min-width: 0;
-  padding: 0 24px 0 28px;
-  min-height: 336px;
-
-  & + & {
-    border-left: 1px solid rgba(255, 255, 255, 0.62);
-  }
-
-  @media (max-width: 1280px) {
-    padding: 0 18px 0 22px;
-  }
-
-  @media (max-width: 960px) {
-    min-height: auto;
-    padding: 0 16px 20px 18px;
-
-    & + & {
-      border-left: none;
-    }
-
-    &:nth-child(2n) {
-      border-left: 1px solid rgba(255, 255, 255, 0.62);
-    }
-  }
-
-  @media (max-width: 640px) {
-    padding: 0 14px 18px 16px;
-  }
-`;
-
-export const ColumnTitle = styled.h3`
-  margin: 0 0 28px;
-  color: rgba(255, 255, 255, 0.96);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-
-  @media (max-width: 1280px) {
-    margin-bottom: 22px;
-  }
-`;
-
-export const Section = styled.div`
-  & + & {
-    margin-top: 24px;
-  }
-`;
-
-export const SectionHeading = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-`;
-
-export const SectionIcon = styled.img`
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  flex-shrink: 0;
-`;
-
-export const SectionTitle = styled.h4`
-  margin: 0;
-  color: rgba(255, 255, 255, 0.96);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-
-  @media (max-width: 1280px) {
-    font-size: 15px;
-  }
-`;
-
-export const SubItemList = styled.ul`
-  list-style: none;
-  padding: 0 0 0 28px;
-  margin: 0;
-
-  @media (max-width: 1280px) {
-    padding-left: 24px;
-  }
-`;
-
-export const SubItem = styled.li`
-`;
-
-export const SubItemButton = styled.button`
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.9;
-  text-align: left;
+  place-items: center;
+  width: 24px;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--site-muted);
   cursor: pointer;
-
-  &:disabled {
-    cursor: default;
+  border-radius: 8px;
+  span {
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-1px) rotate(45deg);
   }
-
-  &:not(:disabled):hover {
-    color: #ffffff;
-    text-decoration: underline;
+  &:hover, &[aria-expanded=true] { color: #246db9; }
+  &[aria-expanded=true] span { transform: translateY(1px) rotate(225deg); }
+  @media (prefers-reduced-motion: no-preference) { span { transition: transform 160ms ease; } }
+  @media (max-width: 900px) { width: 42px; }
+`;
+export const Dropdown = styled.div`
+  position: absolute;
+  top: 100%;
+  left: -18px;
+  min-width: 204px;
+  padding: 10px;
+  border: 1px solid #19365512;
+  border-radius: 14px;
+  background: var(--site-panel);
+  box-shadow: 0 16px 36px -10px rgb(25 54 85 / 16%);
+  &:not([hidden]) { ${enterMotion} }
+  & > div + div { margin-top: 10px; }
+  @media (max-width: 900px) {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    margin-bottom: 10px;
+    background: var(--site-background);
+    border: none;
   }
-
-  @media (max-width: 1280px) {
-    font-size: 13px;
-    line-height: 1.8;
+`;
+export const GroupLabel = styled.p`
+  padding: 6px 10px;
+  color: var(--site-muted);
+  font-size: 12px;
+  font-weight: 600;
+`;
+export const DropLink = styled(Link)`
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  line-height: 1.4;
+  color: var(--site-text);
+  text-decoration: none;
+  font-size: 13px;
+  &:hover, &[aria-current=page] { background: var(--site-surface); color: var(--site-accent); }
+`;
+export const Account = styled.div`
+  display: flex;
+  gap: 8px;
+  @media (min-width: 901px) {
+    min-width: 116px;
+    margin-left: auto;
+    justify-content: flex-end;
   }
+  @media (max-width: 900px) { padding-top: 10px; button { flex: 1; } }
+`;
+export const Action = styled.button<{ $primary?: boolean }>`
+  ${({ $primary }) => $primary ? buttonPrimary : buttonQuiet}
+  padding: 0 18px;
+  border-radius: 9px;
+  min-height: 36px;
+  letter-spacing: .025em;
+  ${({ $primary }) => $primary && css`background: #10243f;`}
+  font-size: 12px;
+  white-space: nowrap;
+`;
+export const MobileToggle = styled.button`
+  display: none;
+  @media (max-width: 900px) { display: grid; }
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  background: transparent;
+  color: #10243f;
+  border: none;
+  cursor: pointer;
+  span::before, span::after {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    @media (prefers-reduced-motion: no-preference) { transition: transform 160ms ease; }
+  }
+  span::before { transform: translateY(-3px); }
+  span::after { transform: translateY(3px); }
+  &[aria-expanded=true] span::before { transform: translateY(1px) rotate(45deg); }
+  &[aria-expanded=true] span::after { transform: translateY(-1px) rotate(-45deg); }
 `;

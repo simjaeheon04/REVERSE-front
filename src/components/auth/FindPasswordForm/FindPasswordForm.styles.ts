@@ -8,8 +8,8 @@ export const Message = styled.p<{ $type?: "error" | "success" }>`
 
   color: ${({ $type }) =>
     $type === "error"
-      ? "#ff7b7b"
+      ? "var(--site-error)"
       : $type === "success"
-      ? "#7ea6ff"
-      : "rgba(255,255,255,0.7)"};
+      ? "var(--site-accent)"
+      : "var(--site-muted)"};
 `;

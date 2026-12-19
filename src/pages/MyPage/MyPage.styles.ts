@@ -1,303 +1,336 @@
 import styled from "styled-components";
+import { buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
 
-export const Page = styled.main`
-  min-height: calc(100vh - 70px);
-  padding: 42px 24px 0;
-  background: linear-gradient(180deg, #272b34 0%, #1f242d 68%, #111722 100%);
-  color: #ffffff;
+export const AccountLayout = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 70px);
 `;
-
+export const Page = styled.main`
+  flex: 1;
+  min-height: 0;
+  padding: 62px 32px 64px;
+  background: var(--site-background);
+  color: var(--site-text);
+  line-height: 1.6;
+  @media (max-width: 650px) { padding: 36px 20px 64px; }
+`;
 export const Inner = styled.div`
-  width: min(1320px, 100%);
+  max-width: 880px;
   margin: 0 auto;
 `;
-
-export const Hero = styled.section`
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 20px 0 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.56);
+export const Breadcrumb = styled.p`
+  margin-bottom: 36px;
+  color: var(--site-muted);
+  font-size: 14px;
+  @media (max-width: 650px) { margin-bottom: 26px; }
 `;
-
-export const Eyebrow = styled.p`
-  margin: 0;
-  color: #ffffff;
-  font-family: "Jersey 25", "Pretendard", sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-`;
-
-export const Title = styled.h1`
-  margin: 0;
-  color: #d7d9f7;
-  font-family: "Jersey 25", "Pretendard", sans-serif;
-  font-size: clamp(54px, 7vw, 82px);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0;
-`;
-
-export const ContentGrid = styled.section`
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(320px, 0.9fr);
-  gap: 54px;
-  padding: 46px 48px 70px;
-
-  @media (max-width: 980px) {
-    grid-template-columns: 1fr;
-    padding: 34px 0 56px;
-  }
-`;
-
-export const ProfileCard = styled.section`
-  min-height: 360px;
-  padding: 42px 46px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: 6px;
-  background: linear-gradient(135deg, rgba(123, 121, 139, 0.82), rgba(93, 94, 109, 0.72));
-`;
-
-export const ProfileTop = styled.div`
+export const ProfileHeader = styled.section`
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding-bottom: 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.52);
+  gap: 24px;
+  margin-bottom: 46px;
+  @media (max-width: 650px) { flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
 `;
-
 export const AvatarButton = styled.button`
-  width: 72px;
-  height: 72px;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
   padding: 0;
-  border: 3px solid #f0e9ff;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.64);
-  color: #6f657f;
-  font-size: 38px;
-  font-weight: 800;
   overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: 50%;
+  background: var(--site-surface);
+  color: var(--site-accent);
+  font: inherit;
+  font-size: 29px;
+  font-weight: 500;
   cursor: pointer;
+  &:hover:not(:disabled) { border-color: var(--site-accent); }
+  &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
+  &:disabled { cursor: not-allowed; }
+  @media (max-width: 650px) { width: 60px; height: 60px; font-size: 23px; }
 `;
-
 export const AvatarImage = styled.img`
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 `;
-
 export const HiddenFile = styled.input`
   display: none;
 `;
-
-export const NameBlock = styled.div`
-  display: grid;
-  gap: 8px;
+export const Identity = styled.div`
+  flex: 1;
+  min-width: 0;
 `;
-
-export const RoleBadge = styled.span`
+export const NameRow = styled.div`
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+`;
+export const UserName = styled.h1`
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  @media (max-width: 650px) { font-size: 23px; }
+`;
+export const Role = styled.span`
+  color: var(--site-muted);
+  font-size: 14px;
+`;
+export const Handle = styled.p`
+  margin-top: 4px;
+  color: var(--site-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+`;
+export const Introduction = styled.p`
+  margin-top: 10px;
+  color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+`;
+export const OutlineButton = styled.button`
+  ${buttonSecondary}
+`;
+export const EditProfileButton = styled(OutlineButton)`
+  flex-shrink: 0;
+  @media (max-width: 650px) { margin-left: 74px; }
+`;
+export const OutlineLink = styled.a`
+  ${buttonSecondary}
+`;
+export const ActivityNav = styled.div`
+  display: flex;
+  gap: 35px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--site-border);
+  @media (max-width: 650px) { gap: 23px; }
+`;
+export const ActivityTab = styled.button<{ $active?: boolean }>`
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 22px;
-  background: #d8d2ff;
-  color: #68617e;
-  font-size: 12px;
-  font-weight: 800;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  padding: 0 1px 15px;
+  border-bottom: 2px solid ${({ $active }) => $active ? "var(--site-accent)" : "transparent"};
+  color: ${({ $active }) => $active ? "var(--site-text)" : "var(--site-muted)"};
+  font-size: 14px;
+  font-weight: ${({ $active }) => $active ? 500 : 400};
+  white-space: nowrap;
+  text-decoration: none;
+  &:hover { color: var(--site-text); }
+  &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: -2px; }
 `;
-
-export const UserName = styled.strong`
-  color: #ffffff;
-  font-size: 22px;
-  font-weight: 800;
+export const Overview = styled.div`
+  padding-top: 32px;
+  > p { margin-bottom: 18px; }
+  &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 8px; }
+  @media (max-width: 650px) { padding-top: 28px; }
 `;
-
-export const ProfileBody = styled.div`
-  display: grid;
-  grid-template-columns: minmax(180px, 0.72fr) minmax(260px, 1fr);
-  gap: 36px;
-  padding-top: 30px;
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-  }
+export const SectionTitle = styled.h2`
+  margin: 0 0 17px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
 `;
-
 export const InfoList = styled.dl`
-  display: grid;
-  gap: 20px;
   margin: 0;
 `;
-
+export const InfoRow = styled.div`
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 13px 0;
+  font-size: 14px;
+  @media (max-width: 650px) { grid-template-columns: 96px minmax(0, 1fr); }
+`;
 export const InfoLabel = styled.dt`
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 16px;
-  font-weight: 800;
+  color: var(--site-muted);
 `;
-
 export const InfoValue = styled.dd`
-  margin: 6px 0 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 15px;
-  line-height: 1.45;
-  word-break: break-all;
+  margin: 0;
+  overflow-wrap: anywhere;
 `;
-
-export const PasswordButton = styled.button`
-  width: fit-content;
-  min-height: 34px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
-  }
+export const SecuritySection = styled.section`
+  margin-top: 36px;
+  padding-top: 29px;
+  border-top: 1px solid var(--site-border);
+  @media (max-width: 650px) { margin-top: 26px; padding-top: 24px; }
 `;
-
-export const IntroBox = styled.div`
-  align-self: start;
-  min-height: 170px;
-  padding: 18px 24px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.44);
-  background: rgba(84, 86, 99, 0.62);
-`;
-
-export const IntroHeader = styled.div`
+export const SecurityRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  padding: 8px 0;
 `;
-
-export const IntroTitle = styled.h2`
-  margin: 0;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 800;
-`;
-
-export const IconButton = styled.button`
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+export const SecurityTitle = styled.p`
   font-size: 14px;
-  cursor: pointer;
 `;
-
-export const IntroText = styled.p`
-  min-height: 110px;
-  margin: 16px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.46);
-  color: rgba(255, 255, 255, 0.78);
+export const Note = styled.p`
+  margin-top: 3px;
+  color: var(--site-muted);
   font-size: 14px;
-  line-height: 1.85;
-  white-space: pre-wrap;
+  line-height: 1.7;
 `;
-
-export const IntroInput = styled.textarea`
-  width: 100%;
-  min-height: 118px;
+export const ErrorText = styled.p`
   margin-top: 14px;
-  padding: 12px 0;
-  border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.46);
-  background: transparent;
-  color: #ffffff;
+  color: var(--site-error, #ffb1b1);
   font-size: 14px;
-  line-height: 1.8;
-  resize: vertical;
-
-  &:focus {
-    outline: none;
-  }
+  line-height: 1.7;
 `;
-
+export const SuccessText = styled.p`
+  color: var(--site-accent);
+  font-size: 14px;
+  line-height: 1.7;
+`;
+export const EditDialog = styled.dialog`
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--site-border);
+  border-radius: 12px;
+  background: var(--site-surface);
+  color: var(--site-text);
+  &::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+`;
+export const EditForm = styled.form`
+  padding: 26px;
+`;
+export const DialogTitle = styled.h2`
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+`;
+export const FieldLabel = styled.label`
+  display: block;
+  color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.5;
+`;
+export const IntroInput = styled.textarea`
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+  background: var(--site-background);
+  color: var(--site-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+  &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }
+  &::placeholder { color: var(--site-muted); }
+`;
 export const EditActions = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 24px;
+`;
+export const SaveButton = styled(OutlineButton)`
+  ${buttonPrimary}
+  &:hover:not(:disabled) { background: var(--site-accent); border-color: var(--site-accent); filter: brightness(1.08); }
 `;
 
-export const SmallButton = styled.button`
-  min-width: 48px;
-  height: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 12px;
-  cursor: pointer;
+export const ListHeader = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  > h2 { margin-bottom: 12px; }
 `;
-
-export const StatusText = styled.p<{ $error?: boolean }>`
-  margin: 14px 0 0;
-  color: ${({ $error }) => ($error ? "#ffb1b1" : "#b9ffd8")};
+export const ListCount = styled.span`
+  color: var(--site-muted);
+  font-size: 14px;
+`;
+export const EmptyState = styled.div`
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 56px 16px;
+  color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+`;
+export const ActivityList = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+export const ActivityRow = styled.li`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--site-border);
+  @media (max-width: 650px) { align-items: flex-start; gap: 12px; }
+`;
+export const ActivityInfo = styled.div`
+  min-width: 0;
+`;
+export const ActivityTitle = styled.h3`
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+`;
+export const ActivityDescription = styled.p`
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 6px;
+  color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+`;
+export const ActivityMeta = styled.div`
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  flex-shrink: 0;
+`;
+export const ActivityStatus = styled.span`
+  padding: 2px 8px;
+  border: 1px solid var(--site-border);
+  border-radius: 5px;
+  color: var(--site-muted);
   font-size: 13px;
   line-height: 1.5;
 `;
-
-export const ActivityCard = styled.aside`
-  padding: 36px 26px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: 6px;
-  background: rgba(96, 94, 111, 0.8);
+export const ActivityDate = styled.span`
+  color: var(--site-muted);
+  font-size: 13px;
+  line-height: 1.5;
 `;
-
-export const ActivityTitle = styled.h2`
-  margin: 0 0 26px;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 900;
-  text-transform: uppercase;
-`;
-
-export const ActivityList = styled.div`
-  display: grid;
-  gap: 18px;
-`;
-
-export const ActivityButton = styled.button`
-  display: grid;
-  grid-template-columns: 34px 1fr 20px;
+export const Pagination = styled.nav`
+  display: flex;
+  justify-content: center;
   align-items: center;
-  width: 100%;
-  min-height: 58px;
-  border: none;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  text-align: left;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.26);
-    transform: translateY(-1px);
-  }
-`;
-
-export const ActivityIcon = styled.span`
-  display: grid;
-  place-items: center;
-  color: #ffffff;
-  font-size: 16px;
-`;
-
-export const Arrow = styled.span`
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 20px;
+  gap: 20px;
+  margin-top: 24px;
 `;

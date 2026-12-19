@@ -1,187 +1,118 @@
 import styled from "styled-components";
- 
-if (typeof document !== "undefined") {
-  const existing = document.querySelector(
-    "link[href*='fonts.googleapis.com']"
-  );
+import { Link } from "react-router-dom";
+import { reveal, type HomeAccent, type RevealProps } from "../HomeSection.styles";
 
-  if (!existing) {
-    const link = document.createElement("link");
-    link.href =
-      "https://fonts.googleapis.com/css2?family=Jersey+25&family=Inter:wght@400;500;700&display=swap";
-    link.rel = "stylesheet";
-    document.head.appendChild(link);
-  }
-}
-
-export const Section = styled.section`
-  position: relative;
-  width: 100%;
-  padding: 140px 20px 150px;
-  background-color : #2D303A;
-
-  font-family: 'Inter', sans-serif;
-`;
-
-export const Inner = styled.div`
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-`;
-
-export const Header = styled.div`
-  text-align: center;
-  color: #ffffff;
-  margin-bottom: 72px;
-`;
-
-export const Title = styled.h2`
-  font-size: 75px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  margin-bottom: 40px;
-
-  font-family: 'Jersey 25', sans-serif;
-
-  @media (max-width: 1200px) {
-    font-size: 52px;
-  }
-`;
-
-export const Subtitle = styled.p`
-  font-size: 15px;
-  font-weight: 100;
-  color: #ffffff;
-
-  @media (max-width: 1200px) {
-    font-size: 20px;
-  }
-`;
-
-export const CardGrid = styled.div`
+export const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-  align-items: start;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  &:has(> :only-child) { grid-template-columns: min(100%, 450px); justify-content: center; }
+  &:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
+  @media (max-width: 720px) {
+    &, &:has(> :nth-child(2):last-child) {
+      grid-template-columns: min(100%, 450px);
+      gap: 36px;
+      justify-content: center;
+    }
   }
 `;
 
-export const CardItem = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+export const CardItem = styled.article<RevealProps>`
+  ${reveal}
 `;
 
-export const CardFrame = styled.div`
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
+export const Frame = styled.div`
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1.55;
   overflow: hidden;
-  border-radius : 25px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px -18px rgb(25 54 85 / 32%);
+  background:
+    radial-gradient(ellipse at 50% 65%, #c7e5ff88, transparent 70%),
+    linear-gradient(135deg, #eff7ff, #e5f1ff);
 `;
 
-export const ImageCard = styled.button`
-  position: relative;
-  width: 100%;
-  height: 100%;
+export const Image = styled.img<{ $photo: boolean }>`
+  --hover-transform: ${({ $photo }) => $photo ? "scale(1.035)" : "translateY(-5px) scale(1.06)"};
   display: block;
-  padding: 0;
-  border: none;
-  background: #1a1a1a;
-  cursor: pointer;
-  overflow: hidden;
-`;
-
-export const Image = styled.img`
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-`;
-
-export const HoverOverlay = styled.div<{ $visible: boolean }>`
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.34);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
-  transition: opacity 0.2s ease;
-`;
-
-export const MoreText = styled.span`
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 500;
-
-  @media (max-width: 1200px) {
-    font-size: 24px;
+  height: ${({ $photo }) => $photo ? "100%" : "76%"};
+  min-height: 0;
+  object-fit: ${({ $photo }) => $photo ? "cover" : "contain"};
+  filter: ${({ $photo }) => $photo ? "none" : "drop-shadow(0 12px 8px #204f922a)"};
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 360ms cubic-bezier(.2,.75,.25,1);
   }
-`;
-
-export const DetailCard = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius : 25px;
-`;
-
-export const DetailGlowWrap = styled.div`
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-`;
-
-export const DetailInner = styled.div`
-  position: relative;
-  z-index: 1;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 400;
-  text-align: center;
-  padding: 0 24px;
-
-  @media (max-width: 1200px) {
-    font-size: 24px;
-  }
-`;
-
-export const CloseButton = styled.button`
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  z-index: 2;
-  color: #ffffff;
-  font-size: 36px;
-  line-height: 1;
-  padding: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
 `;
 
 export const CardTitle = styled.h3`
-  margin-top: 22px;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 300;
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 2px 0;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  svg {
+    flex: none;
+    width: 34px;
+    padding: 7px;
+    border-radius: 50%;
+    color: var(--activity-accent);
+    background: color-mix(in srgb, var(--activity-accent) 10%, white);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate .24s ease, color .2s ease, background-color .2s ease;
+    }
+  }
+`;
 
-  @media (max-width: 1200px) {
-    font-size: 26px;
+export const Description = styled.p`
+  margin: 8px 2px 0;
+  color: var(--site-muted);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: -.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+`;
+
+export const CardLink = styled(Link)<{ $accent: HomeAccent }>`
+  --activity-accent: var(--home-${({ $accent }) => $accent});
+  display: block;
+  color: #10243f;
+  text-decoration: none;
+  border-radius: 20px;
+  &:is(:hover, :focus-visible) {
+    color: var(--activity-accent);
+    svg { color: white; background: var(--activity-accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      ${Image} { transform: var(--hover-transform); }
+      svg { translate: 2px -2px; }
+    }
+  }
+`;
+
+export const MoreLinks = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 28px;
+  gap: 0 24px;
+  a {
+    padding-block: 14px;
+    text-decoration: none;
+    color: var(--site-accent);
+    font-size: 14px;
+    font-weight: 600;
+    &:hover { text-decoration: underline; }
   }
 `;
