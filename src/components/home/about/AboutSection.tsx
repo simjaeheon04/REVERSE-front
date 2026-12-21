@@ -9,18 +9,6 @@ export default function AboutSection({ banners }: { banners: ClubIntroResponse[]
   const { ref, isVisible } = useScrollReveal();
   return (
     <S.Section id="club-intro" aria-labelledby="about-title">
-      <S.Inner>
-        <S.Introduction ref={ref} $revealed={isVisible}>
-          <Heading id="about-title">About</Heading>
-          <S.Description>
-            <strong>REVERSE</strong>는 남서울대학교 컴퓨터소프트웨어학과의 개발 동아리입니다.
-          </S.Description>
-          <S.Description>
-            전공에 관계없이 프로그래밍에 관심 있는 학생들이 모여 함께 공부하고 프로젝트를 만듭니다.
-          </S.Description>
-        </S.Introduction>
-        <ClubGallery banners={banners} />
-      </S.Inner>
       <S.StackArea>
         <S.Marquee>
           <S.Track>
@@ -42,6 +30,18 @@ export default function AboutSection({ banners }: { banners: ClubIntroResponse[]
           </S.Track>
         </S.Marquee>
       </S.StackArea>
+      <S.Inner>
+        <S.Introduction ref={ref} $revealed={isVisible}>
+          <Heading id="about-title">About</Heading>
+          <S.Description>
+            <strong>REVERSE</strong>는 남서울대학교 컴퓨터소프트웨어학과의 개발 동아리입니다.
+          </S.Description>
+          <S.Description>
+            전공에 관계없이 프로그래밍에 관심 있는 학생들이 모여 함께 공부하고 프로젝트를 만듭니다.
+          </S.Description>
+        </S.Introduction>
+        <ClubGallery banners={banners} />
+      </S.Inner>
     </S.Section>
   );
 }

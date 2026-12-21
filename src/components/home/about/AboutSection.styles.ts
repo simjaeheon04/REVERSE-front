@@ -1,5 +1,6 @@
 import styled, { keyframes } from "styled-components";
 import { enterMotion } from "../../../styles/motionStyles";
+import { Inner as HomeInner } from "../HomeSection.styles";
 
 const drift = keyframes`
   from { transform: translateX(0); }
@@ -7,32 +8,31 @@ const drift = keyframes`
 `;
 
 export const Section = styled.section`
-  padding-top: clamp(54px, 6.5vw, 90px);
+  --stack-lift: clamp(24px, 17svh - 100px, 56px);
   background: linear-gradient(var(--site-background), var(--site-panel) 82%);
-  scroll-margin-top: 66px;
+  scroll-margin-top: calc(66px + var(--stack-lift));
+  @media (max-width: 740px), (max-width: 1020px) and (orientation: portrait) {
+    --stack-lift: 10px;
+  }
 `;
-export const Inner = styled.div`
-  max-width: var(--site-shell);
-  margin-inline: auto;
-  padding-inline: var(--home-gutter);
+export const Inner = styled(HomeInner)`
   display: grid;
   align-items: center;
   grid-template-columns: 41fr 54fr;
   gap: 5%;
   @media (max-width: 760px) {
     grid-template-columns: 100%;
-    gap: 28px;
+    gap: var(--home-item-gap);
   }
 `;
 export const Introduction = styled.div<{ $revealed: boolean }>`
   --enter-offset: 14px;
   ${({ $revealed }) => $revealed && enterMotion}
   @media (prefers-reduced-motion: no-preference) { animation-duration: 500ms; }
-  @media (max-width: 760px) { text-align: center; }
 `;
 export const Description = styled.p`
   max-width: 460px;
-  margin-top: 20px;
+  margin-top: var(--home-heading-gap);
   color: var(--site-muted);
   font-size: clamp(15px, 1.45vw, 18px);
   line-height: 1.85;
@@ -41,15 +41,13 @@ export const Description = styled.p`
   letter-spacing: -.025em;
   & + & { margin-top: 8px; }
   strong { color: var(--site-text); font-weight: 700; }
-  @media (max-width: 760px) {
-    margin-inline: auto;
-  }
+  @media (max-width: 760px) { max-width: none; }
 `;
-export const StackArea = styled.div`
+export const StackArea = styled(HomeInner)`
   position: relative;
-  max-width: var(--site-shell);
-  margin: clamp(28px, 5vw, 60px) auto 0;
-  padding-block: 17px;
+  bottom: var(--stack-lift);
+  margin-bottom: calc(var(--home-section) - var(--stack-lift));
+  padding-block: 8px;
 
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   @media (prefers-reduced-motion: reduce) { mask-image: none; }

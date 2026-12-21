@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
 import { getClubIntroList, type ClubIntroResponse } from "../services/clubIntroApi";
-import { getProjectList, getProjects, type ClubProject, type ProjectListItem } from "../services/projectAPI";
+import { getProjects, type ProjectListItem } from "../services/projectAPI";
+
+const PROJECT_LIMIT = 6;
+
+export type ShowcaseProject = Pick<ProjectListItem, "projectName" | "photoUrl" | "description" | "goal"> & {
+  projectId: number | null;
+  platform?: "APP" | "WEB";
+};
 
 export function useHomeContent() {
   const [clubIntros, setClubIntros] = useState<ClubIntroResponse[]>([]);
-  const [projects, setProjects] = useState<ClubProject[]>([]);
-  const [showcase, setShowcase] = useState<ProjectListItem[]>([]);
+  const [showcase, setShowcase] = useState<ShowcaseProject[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(true);
   const [projectsError, setProjectsError] = useState(false);
 
@@ -18,14 +24,18 @@ export function useHomeContent() {
       })
       .catch((error: unknown) => console.error("[home/banner] load failed", error));
 
-    void Promise.allSettled([getProjects({ size: 3 }), getProjectList()])
-      .then(([published, activities]) => {
+    void getProjects({ status: "CLOSED", size: PROJECT_LIMIT, sort: "projectId,desc" })
+      .then(async ({ content }) => {
         if (cancelled) return;
-        if (published.status === "fulfilled") setShowcase(published.value.content);
-        if (activities.status === "fulfilled" && Array.isArray(activities.value)) {
-          setProjects(activities.value);
+        if (import.meta.env.DEV && content.length === 0) {
+          const { previewProjects } = await import("../components/home/project/ProjectData");
+          if (!cancelled) setShowcase(previewProjects.slice(0, PROJECT_LIMIT));
+          return;
         }
-        setProjectsError(activities.status === "rejected" || published.status === "rejected");
+        setShowcase(content.slice(0, PROJECT_LIMIT));
+      })
+      .catch(() => {
+        if (!cancelled) setProjectsError(true);
       })
       .finally(() => {
         if (!cancelled) setProjectsLoading(false);
@@ -36,5 +46,5 @@ export function useHomeContent() {
     };
   }, []);
 
-  return { clubIntros, showcase, projects, projectsLoading, projectsError };
+  return { clubIntros, showcase, projectsLoading, projectsError };
 }

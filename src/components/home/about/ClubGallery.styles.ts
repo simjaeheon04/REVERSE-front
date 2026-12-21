@@ -9,7 +9,7 @@ export const Gallery = styled.figure`
 export const PhotoFrame = styled.div`
   aspect-ratio: 1.78;
   overflow: hidden;
-  border-radius: clamp(16px, 2vw, 24px);
+  border-radius: var(--home-image-radius);
   box-shadow: 0 16px 36px -16px #21488242;
   background: var(--site-surface);
 `;

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 640 480" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="blue" x2=".8" y2="1">
+      <stop stop-color="#448dff"/><stop offset="1" stop-color="#174ce0"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#4288ff" stop-opacity=".34"/><stop offset="1" stop-color="#4288ff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="trend" d="M90 247 110 232 130 242 150 210 170 220 190 202 210 216 230 240 250 238 270 213 290 223 310 207 330 192 350 202 370 182 390 188 410 156"/>
+  </defs>
+  <rect width="640" height="480" fill="url(#blue)"/>
+  <rect x="48" y="58" width="544" height="392" rx="16" fill="#102b98" opacity=".24"/>
+  <rect x="48" y="46" width="544" height="392" rx="16" fill="#f5f8ff"/>
+  <g fill="white" stroke="#e1e9f7">
+    <rect x="66" y="108" width="366" height="176" rx="10"/>
+    <rect x="444" y="108" width="130" height="176" rx="10"/>
+    <rect x="66" y="298" width="508" height="122" rx="10"/>
+  </g>
+  <g fill="#142e57" font-weight="bold">
+    <text x="99" y="84" font-size="19">CodeFlow</text>
+    <text x="86" y="137" font-size="14">API changes</text>
+    <text x="460" y="137" font-size="14">Overview</text>
+    <text x="86" y="326" font-size="14">Recent updates</text>
+  </g>
+  <path d="m78 68-9 9 9 9m7-18 9 9-9 9" fill="none" stroke="#2674ff" stroke-width="4"/>
+  <rect x="490" y="63" width="84" height="27" rx="6" fill="#3479ff"/>
+  <text x="532" y="81" text-anchor="middle" font-size="11" fill="white">+ New API</text>
+  <path d="M90 166H410M90 198H410M90 230H410M90 262H410M86 338H554M86 375H554" stroke="#e3ebfa"/>
+  <use href="#trend" fill="url(#area)" transform="translate(0 3)"/>
+  <use href="#trend" stroke="#347bff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <circle cx="410" cy="156" r="5" fill="#347bff"/>
+  <circle cx="509" cy="208" r="43" fill="none" stroke="#dceaff" stroke-width="13"/>
+  <circle cx="509" cy="208" r="43" fill="none" stroke="#347bff" stroke-width="13" stroke-dasharray="194 280" transform="rotate(-90 509 208)"/>
+  <text x="509" y="215" text-anchor="middle" font-size="22" font-weight="bold" fill="#142e57">72%</text>
+  <g font-size="12" font-family="monospace" fill="#43618a">
+    <text x="88" y="361" fill="#098666">GET</text><text x="140" y="361">/v2/projects</text>
+    <text x="88" y="399" fill="#286ae1">POST</text><text x="140" y="399">/v2/versions</text>
+    <text x="476" y="361">Updated</text><text x="476" y="399">Added</text>
+  </g>
+</svg>

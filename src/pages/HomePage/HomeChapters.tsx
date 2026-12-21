@@ -6,8 +6,9 @@ const chapters = [
   ["home-start", "홈"],
   ["club-intro", "About"],
   ["project-intro", "Projects"],
-  ["officer-intro", "Our Team"],
-  ["regulations", "Club Guidelines"],
+  ["activities", "Activities"],
+  ["instagram", "Instagram"],
+  ["recruitment", "모집 신청"],
 ] as const;
 
 export default function HomeChapters() {
@@ -24,9 +25,11 @@ export default function HomeChapters() {
         return element && element.getBoundingClientRect().top <= window.innerHeight * .4;
       });
       const end = document.getElementById("home-content-end")?.getBoundingClientRect().top ?? Infinity;
-      setActive(end < window.innerHeight * .4 ? "" : chapter?.[0] ?? chapters[0][0]);
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const atBottom = total > 0 && window.scrollY >= total - 1;
+      const current = atBottom ? chapters[chapters.length - 1] : chapter;
+      setActive(end < window.innerHeight * .4 ? "" : current?.[0] ?? chapters[0][0]);
       if (progress.current) {
-        const total = document.documentElement.scrollHeight - window.innerHeight;
         progress.current.value = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
       }
     };

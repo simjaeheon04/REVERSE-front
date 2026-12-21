@@ -1,118 +1,129 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { Link } from "react-router-dom";
-import { reveal, type HomeAccent, type RevealProps } from "../HomeSection.styles";
+import { Header as HomeHeader } from "../HomeSection.styles";
 
-export const Grid = styled.div`
+export const Header = styled(HomeHeader)`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+export const AllLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-block: -4px;
+  color: var(--site-text);
+  font-size: clamp(14px, 1.35vw, 16px);
+  font-weight: 500;
+  text-decoration: none;
+  &:hover { color: var(--site-accent); }
+  @media (max-width: 360px) {
+    font-size: 13px;
+    gap: 3px;
+  }
+`;
+
+export const Gallery = styled.ul`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 32px);
-  &:has(> :only-child) { grid-template-columns: min(100%, 450px); justify-content: center; }
-  &:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
-  @media (max-width: 720px) {
-    &, &:has(> :nth-child(2):last-child) {
-      grid-template-columns: min(100%, 450px);
-      gap: 36px;
-      justify-content: center;
+  gap: var(--home-item-gap);
+  list-style: none;
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { grid-template-columns: minmax(0, 1fr); }
+`;
+
+export const Frame = styled.span`
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--home-image-radius);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: transform 320ms ease; }
+    @media (hover: hover) {
+      &:hover img { transform: scale(1.04); }
     }
+    :focus-visible > & img { transform: scale(1.04); }
   }
 `;
 
-export const CardItem = styled.article<RevealProps>`
-  ${reveal}
-`;
-
-export const Frame = styled.div`
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  aspect-ratio: 1.55;
-  overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 12px 30px -18px rgb(25 54 85 / 32%);
-  background:
-    radial-gradient(ellipse at 50% 65%, #c7e5ff88, transparent 70%),
-    linear-gradient(135deg, #eff7ff, #e5f1ff);
-`;
-
-export const Image = styled.img<{ $photo: boolean }>`
-  --hover-transform: ${({ $photo }) => $photo ? "scale(1.035)" : "translateY(-5px) scale(1.06)"};
+const projectItem = css`
   display: block;
   width: 100%;
-  height: ${({ $photo }) => $photo ? "100%" : "76%"};
-  min-height: 0;
-  object-fit: ${({ $photo }) => $photo ? "cover" : "contain"};
-  filter: ${({ $photo }) => $photo ? "none" : "drop-shadow(0 12px 8px #204f922a)"};
-  @media (prefers-reduced-motion: no-preference) {
-    transition: transform 360ms cubic-bezier(.2,.75,.25,1);
-  }
-`;
-
-export const CardTitle = styled.h3`
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  margin: 20px 2px 0;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 700;
-  letter-spacing: -.035em;
-  line-height: 1.35;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #10243f;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
   overflow-wrap: anywhere;
-  svg {
-    flex: none;
-    width: 34px;
-    padding: 7px;
-    border-radius: 50%;
-    color: var(--activity-accent);
-    background: color-mix(in srgb, var(--activity-accent) 10%, white);
-    @media (prefers-reduced-motion: no-preference) {
-      transition: translate .24s ease, color .2s ease, background-color .2s ease;
-    }
+`;
+
+export const ProjectLink = styled(Link)`${projectItem}`;
+export const PreviewButton = styled.button`${projectItem}`;
+
+export const Title = styled.span`
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: clamp(14px, 1.4vw, 18px);
+  font-size: clamp(19px, 1.8vw, 22px);
+  line-height: 1.3;
+  letter-spacing: -.03em;
+  strong { font-weight: 750; }
+  small {
+    color: var(--site-muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .025em;
   }
 `;
 
-export const Description = styled.p`
-  margin: 8px 2px 0;
-  color: var(--site-muted);
-  font-size: 15px;
-  line-height: 1.7;
-  letter-spacing: -.02em;
+export const Description = styled.span`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  margin-top: 5px;
+  color: var(--site-muted);
+  font-size: clamp(15px, 1.3vw, 16px);
+  line-height: 1.55;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  text-wrap: pretty;
 `;
 
-export const CardLink = styled(Link)<{ $accent: HomeAccent }>`
-  --activity-accent: var(--home-${({ $accent }) => $accent});
-  display: block;
-  color: #10243f;
-  text-decoration: none;
+export const Preview = styled.dialog`
+  margin: auto;
+  width: min(720px, 92vw, max(360px, 90svh));
+  max-height: 90svh;
+  color: var(--site-text);
+  border: 0;
   border-radius: 20px;
-  &:is(:hover, :focus-visible) {
-    color: var(--activity-accent);
-    svg { color: white; background: var(--activity-accent); }
-    @media (prefers-reduced-motion: no-preference) {
-      ${Image} { transform: var(--hover-transform); }
-      svg { translate: 2px -2px; }
-    }
-  }
-`;
-
-export const MoreLinks = styled.nav`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 28px;
-  gap: 0 24px;
-  a {
-    padding-block: 14px;
-    text-decoration: none;
-    color: var(--site-accent);
-    font-size: 14px;
-    font-weight: 600;
-    &:hover { text-decoration: underline; }
+  overscroll-behavior: contain;
+  &::backdrop { background: #10243f99; }
+  img { display: block; width: 100%; }
+  div { padding: 24px; }
+  h3 { font-size: 24px; }
+  p { margin: 12px 0 20px; line-height: 1.65; color: var(--site-muted); }
+  form { text-align: right; }
+  button {
+    background: var(--site-text);
+    color: white;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
   }
 `;

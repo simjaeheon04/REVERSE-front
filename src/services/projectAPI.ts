@@ -156,13 +156,14 @@ const normalizeProject = (project: ApiProjectPost): ProjectListItem => ({
 });
 
 export const getProjects = async (
-  params: ProjectListParams = {}
+  params: ProjectListParams & { sort?: "projectId,asc" | "projectId,desc" } = {}
 ): Promise<ProjectListPage> => {
   const requestParams = {
     keyword: params.keyword?.trim() || undefined,
     status: params.status,
     page: params.page ?? 0,
     size: params.size ?? 6,
+    sort: params.sort,
   };
 
   const response = await axiosInstance.get<ApiProjectPageResponse>("/api/projects", {

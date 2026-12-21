@@ -3,94 +3,106 @@ import styled from "styled-components";
 export const Footer = styled.footer`
   background: var(--site-surface);
   color: var(--site-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: keep-all;
   a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
+    color: inherit;
     text-decoration: none;
-    white-space: nowrap;
     @media (prefers-reduced-motion: no-preference) { transition: color 160ms ease; }
   }
   a:hover { color: var(--site-accent); }
+  @media (max-width: 600px) { font-size: 13px; }
 `;
 
-export const Inner = styled.div<{ $compact: boolean }>`
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  grid-template-areas: "brand copy menu external";
-  align-items: center;
-  column-gap: clamp(18px, 2vw, 32px);
+export const Inner = styled.div`
   max-width: var(--site-shell);
   margin-inline: auto;
-  padding: ${({ $compact }) => $compact ? "10px" : "20px"} var(--site-gutter);
-  font-size: 13px;
-  line-height: 1.4;
-
-  @media (max-width: ${({ $compact }) => $compact ? "650px" : "980px"}) {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "brand external" "copy menu";
-    padding-block: 12px;
-  }
-  @media (max-width: 650px) {
-    grid-template-areas: "brand external" "menu menu" "copy copy";
-    column-gap: 8px;
-    font-size: 12px;
-  }
-  @media (max-width: 350px) {
-    padding-inline: 12px;
-  }
-  @media (max-width: 315px) {
-    grid-template-columns: 1fr;
-    grid-template-areas: "brand" "menu" "external" "copy";
-  }
+  padding-inline: var(--site-gutter);
 `;
 
-export const Brand = styled.a`
-  grid-area: brand;
-  justify-self: start;
-  color: #10243f;
-  font-size: 18px;
-  @media (max-width: 650px) { font-size: 16px; }
-  @media (max-width: 350px) { font-size: 15px; }
-`;
-
-export const CopyText = styled.p`
-  grid-area: copy;
-  font-size: 12px;
-  @media (max-width: 650px) { margin-block: 4px; }
-`;
-
-export const Nav = styled.nav`
-  grid-area: menu;
+export const Top = styled.div<{ $compact: boolean }>`
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  column-gap: clamp(14px, 1.7vw, 24px);
-  font-weight: 500;
-  a { color: inherit; }
-  @media (max-width: 650px) { justify-content: flex-start; }
+  align-items: center;
+  gap: 2px 18px;
+  padding-block: ${({ $compact }) => $compact ? "10px" : "20px 10px"};
+  font-size: 13px;
+  > a { font-size: 18px; color: var(--site-text); }
+  @media (max-width: 600px) {
+    font-size: 12px;
+    column-gap: 8px;
+    padding-block: 10px;
+    ${({ $compact }) => $compact && `
+      flex-wrap: wrap;
+      p { order: 1; width: 100%; }
+    `}
+  }
 `;
 
 export const ExternalLinks = styled.nav`
-  grid-area: external;
   display: flex;
-  justify-content: flex-end;
-  gap: clamp(12px, 1.7vw, 24px);
+  margin-left: auto;
+  margin-right: -8px;
+  color: var(--site-text);
   a {
-    gap: 7px;
-    color: var(--site-text);
-    font-weight: 600;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
   }
-  @media (max-width: 650px) { a { gap: 5px; } }
-  @media (max-width: 350px) { gap: 8px; }
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
 `;
 
-export const LinkIcon = styled.svg`
-  width: 21px;
-  height: 21px;
-  @media (max-width: 650px) { width: 18px; height: 18px; }
-  @media (prefers-reduced-motion: no-preference) {
-    transition: translate 180ms ease;
-    a:hover & { translate: 0 -2px; }
+export const Body = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  border-top: 1px solid var(--site-input-border);
+  padding-block: 24px 32px;
+  @media (max-width: 600px) {
+    flex-direction: column;
+    padding-block: 20px 26px;
+    gap: 16px;
+  }
+`;
+
+export const Credit = styled.p`
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--site-text);
+  margin-bottom: 6px;
+  > span { color: var(--site-cyan); }
+`;
+
+export const Nav = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2vw, 28px);
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--site-text);
+  a { padding-block: 8px; }
+  @media (max-width: 600px) { margin-top: 8px; }
+`;
+
+export const Contacts = styled.address`
+  display: grid;
+  gap: 14px;
+  font-style: normal;
+  strong { display: block; color: var(--site-text); font-size: 16px; }
+  a { display: inline-flex; flex-wrap: wrap; gap: 0 8px; padding-block: 2px; }
+  span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 12px;
+    strong { font-size: 14px; }
   }
 `;

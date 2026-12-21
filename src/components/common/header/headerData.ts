@@ -11,7 +11,7 @@ export const headerMenus: HeaderMenuItem[] = [
         items: [
           { label: "동아리 소개", path: "/#club-intro" },
           { label: "프로젝트 소개", path: "/#project-intro" },
-          { label: "임원진 소개", path: "/#officer-intro" },
+          { label: "주요 정기 활동", path: "/#activities" },
         ],
       },
       {

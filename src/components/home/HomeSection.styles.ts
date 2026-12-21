@@ -4,17 +4,18 @@ import { enterMotion } from "../../styles/motionStyles";
 export type HomeAccent = "blue" | "coral" | "mint";
 
 export const Section = styled.section`
-  padding: var(--home-section) var(--home-gutter) 0;
+  padding-top: var(--home-section);
   scroll-margin-top: 66px;
   word-break: keep-all;
 `;
 
 export const Inner = styled.div`
-  max-width: var(--home-width);
+  width: min(var(--home-width), 100% - 2 * var(--home-gutter));
   margin-inline: auto;
 `;
 
 export const Heading = styled.h2`
+  text-align: left;
   color: #10243f;
   font: 800 var(--home-title)/1.15 Arial, sans-serif;
   letter-spacing: -.045em;
@@ -30,8 +31,7 @@ export const Heading = styled.h2`
 `;
 
 export const Header = styled.header`
-  text-align: center;
-  margin-bottom: clamp(28px, 3.5vw, 44px);
+  margin-bottom: var(--home-heading-gap);
   p {
     margin-top: 12px;
     font-size: clamp(14px, 1.4vw, 16px);

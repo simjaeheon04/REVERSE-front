@@ -1,4 +1,5 @@
-import { matchPath, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { matchPath, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import styled from "styled-components";
 import Header from "../components/common/header/Header";
 import { headerMenus } from "../components/common/header/headerData";
@@ -20,13 +21,22 @@ const Layout = styled.div`
 
 export default function MainLayout() {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
   const isAccountEntry = ["/login", "/signup"].some((path) => matchPath(path, pathname));
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isLoading = useAuthStore((state) => state.isLoading);
   const isProfileLoading = useAuthStore((state) => state.isProfileLoading);
   const roleName = useAuthStore((state) => state.roleName);
   const logout = useAuthStore((state) => state.logout);
+
+  useLayoutEffect(() => {
+    if (navigationType === "POP" || hash) return;
+    if (pathname === "/recruit" || pathname === "/recruit/apply" ||
+        pathname === "/project" || matchPath("/project/:projectId", pathname)) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname, hash, navigationType]);
 
   const handleLogoClick = () => {
     navigate("/");
