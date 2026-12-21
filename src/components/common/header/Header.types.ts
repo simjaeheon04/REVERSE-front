@@ -1,29 +1,14 @@
-export interface MegaMenuItem {
-  label: string;
-  path?: string;
-}
-
-export interface MegaMenuSection {
-  title: string;
-  items: MegaMenuItem[];
-}
-
-export interface HeaderMenuItem {
-  label: string;
-  key: string;
-  sections?: MegaMenuSection[];
-  path?: string;
-}
+export type HeaderLink = { label: string; path: string };
+export type HeaderMenuItem =
+  | HeaderLink
+  | { label: string; items: HeaderLink[] };
 
 export interface HeaderProps {
-  menus: HeaderMenuItem[];
-  isHome?: boolean;
-  logo?: string;
-  loginText?: string;
-  myPageText?: string;
-  loginDisabled?: boolean;
-  canAccessAdmin?: boolean;
-  onLogoClick?: () => void;
-  onMyPageClick?: () => void;
-  onLoginClick?: () => void;
+  isHome: boolean;
+  isAuthenticated: boolean;
+  userName: string | null;
+  loginDisabled: boolean;
+  canAccessAdmin: boolean;
+  onLogoClick: () => void;
+  onLogout: () => void;
 }

@@ -1,262 +1,217 @@
 import styled from "styled-components";
-import { buttonPrimary, buttonQuiet, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
-  position: relative;
-  min-height: calc(100vh - 70px);
-  padding: 58px 24px 68px;
-  background: var(--site-background);
+  flex: 1;
+  width: 100%;
+  background: var(--site-panel);
   color: var(--site-text);
+  padding-block: clamp(36px, 5vw, 68px) clamp(60px, 7vw, 100px);
 `;
 
-export const Inner = styled.div`
-  position: relative;
-  width: min(100%, 1128px);
+export const Intro = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--site-shell);
   margin: 0 auto;
-`;
-
-export const Hero = styled.header`
-  text-align: center;
-`;
-
-export const Eyebrow = styled.p`
-  margin: 0 0 10px;
-  color: var(--site-text);
-  font-size: 26px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.05em;
+  padding-inline: var(--site-gutter);
+  @media (max-width: 620px) {
+    align-items: stretch;
+    flex-direction: column;
+  }
 `;
 
 export const Title = styled.h1`
-  margin: 0;
-  color: var(--site-text);
-  font-size: clamp(48px, 7vw, 72px);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.08);
+  font: 800 var(--site-title)/1.15 Arial, sans-serif;
+  color: #10243f;
+  letter-spacing: -.045em;
+  &::after {
+    content: "";
+    display: inline-block;
+    width: .14em;
+    height: .14em;
+    margin-left: .065em;
+    background: #429efa;
+    border-radius: 25%;
+  }
 `;
 
-export const ControlRow = styled.div`
+export const Filters = styled.form`
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 38px;
-  margin-top: 34px;
-
-  @media (max-width: 720px) {
-    flex-direction: column;
-    gap: 16px;
-    align-items: stretch;
-  }
-`;
-
-export const SemesterSelect = styled.select`
-  width: 122px;
-  height: 46px;
-  padding: 0 18px;
-  border: 1px solid var(--site-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--site-text);
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
-  outline: none;
-  appearance: none;
-  cursor: pointer;
-
-  option {
-    color: #20242c;
-  }
-
-  @media (max-width: 720px) {
-    width: 100%;
-  }
-`;
-
-export const SearchBox = styled.label`
-  display: flex;
-  align-items: center;
-  width: min(100%, 420px);
-  height: 48px;
-  padding: 0 18px 0 22px;
-  border-radius: 999px;
-  background: var(--site-surface);
-  box-sizing: border-box;
-`;
-
-export const SearchInput = styled.input`
-  flex: 1;
+  gap: 12px;
   min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--site-text);
   font-size: 14px;
-  font-weight: 600;
-  outline: none;
+`;
 
-  &::placeholder {
-    color: var(--site-muted);
+export const Search = styled.label`
+  display: flex;
+  align-items: center;
+  padding-inline: 13px;
+  gap: 9px;
+  background: var(--site-background);
+  border: 1px solid var(--site-border);
+  color: var(--site-muted);
+  border-radius: 10px;
+  height: 42px;
+  width: 226px;
+  min-width: 0;
+  &:focus-within { outline: 2px solid var(--site-accent); outline-offset: 2px; }
+  svg { flex: none; }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    color: var(--site-text);
+    background: transparent;
+    border: 0;
+    font-size: inherit;
+    &:focus-visible { outline: none; }
+    &::placeholder { color: var(--site-muted); }
   }
+  @media (max-width: 620px) { flex: 1; input { font-size: 16px; } }
 `;
 
-export const SearchIconText = styled.span`
-  margin-left: 12px;
-  color: #242733;
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-`;
-
-export const Divider = styled.div`
-  height: 1px;
-  margin: 48px 0 28px;
-  background: var(--site-border);
-`;
-
-export const ProjectGrid = styled.div`
-  width: min(100%, 860px);
-  margin: 0 auto;
+export const Message = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 42px;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 48vh;
+  color: var(--site-muted);
+  button { border: 0; color: var(--site-accent); background: none; cursor: pointer; font-size: 15px; }
+`;
 
-  @media (max-width: 820px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 620px);
-  }
+export const Gallery = styled.section`
+  --width: clamp(284px, 25vw, 440px);
+  --height: calc(var(--width) * .84);
+  overflow: clip;
+  margin-top: 8px;
+  &:focus-visible { outline-offset: -3px; }
+  @media (max-width: 740px) { --width: min(66vw, 340px); }
+`;
 
-  @media (max-width: 520px) {
-    grid-template-columns: 1fr;
-    width: min(100%, 320px);
+export const Stage = styled.div`
+  position: relative;
+  padding-top: clamp(40px, 5vw, 72px);
+  height: calc(var(--height) + clamp(40px, 5vw, 72px) + 150px);
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  background: radial-gradient(ellipse 65% 48% at 50% 47%, #dff2ff 0%, #f1f8ff 52%, transparent 100%);
+  @media (max-width: 740px) {
+    height: calc(var(--height) + 180px);
   }
 `;
 
-export const ProjectCard = styled.button`
-  overflow: hidden;
-  padding: 0;
-  border: none;
-  border-radius: 11px;
-  background: var(--site-highlight);
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.16);
-`;
-
-export const ProjectImage = styled.img`
+export const Frame = styled.span`
   display: block;
   width: 100%;
-  height: 192px;
-  object-fit: cover;
+  height: var(--height, auto);
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(14px, 1.4vw, 20px);
+  background: var(--site-surface);
+  overflow: hidden;
+  box-shadow: 0 12px 30px -14px #163c632b;
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
 `;
 
-export const ProjectInfo = styled.div`
-  min-height: 66px;
-  padding: 10px 14px 12px;
-  background: var(--site-success-surface);
-  color: var(--site-text);
-  box-sizing: border-box;
-`;
-
-export const ProjectTitle = styled.h2`
-  margin: 0;
-  color: var(--site-text);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-`;
-
-export const ProjectRule = styled.div`
-  width: 94px;
-  height: 1px;
-  margin: 8px 0 7px;
-  background: var(--site-border);
-`;
-
-export const ProjectDescription = styled.p`
-  margin: 0;
-  color: var(--site-muted);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.3;
-`;
-
-export const Pagination = styled.nav`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  margin-top: 38px;
-`;
-
-export const PageNavButton = styled.button`
-  ${buttonQuiet}
-`;
-
-export const PageNumberButton = styled.button<{ $active: boolean }>`
-  min-width: 28px;
-  height: 28px;
-  padding: 0 8px;
-  border: none;
-  border-radius: 8px;
-  background: ${({ $active }) => ($active ? "var(--site-highlight)" : "transparent")};
-  color: ${({ $active }) => ($active ? "var(--site-text)" : "var(--site-muted)")};
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-`;
-
-export const PageDots = styled.span`
-  color: var(--site-muted);
-  font-size: 13px;
-  font-weight: 700;
-`;
-
-export const EmptyState = styled.div`
-  min-height: 356px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  color: var(--site-text);
-`;
-
-export const EmptyIcon = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--site-text);
-  font-size: 12px;
-  font-weight: 900;
+export const Name = styled.strong`
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  margin: 24px auto 8px;
+  font-size: clamp(23px, 2vw, 32px);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -.035em;
 `;
 
-export const EmptyText = styled.p`
-  margin: 0;
-  color: var(--site-text);
-  font-size: 16px;
-  font-weight: 700;
+export const Description = styled.span`
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.65;
+  color: var(--site-muted);
+  letter-spacing: -.015em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 `;
 
-export const WriteButton = styled.button`
-  ${buttonPrimary}
+export const Card = styled.button<{ $offset: number; $hidden: boolean }>`
   position: absolute;
-  right: 0;
-  bottom: 6px;
-  width: auto;
-  backdrop-filter: blur(8px);
-
-  @media (max-width: 720px) {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
+  left: 50%;
+  width: var(--width);
+  border: 0;
+  padding: 0;
+  color: #10243f;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transform-origin: 50% calc(var(--height) / 2);
+  ${({ $offset, $hidden }) => {
+    const depth = Math.abs($offset);
+    const side = Math.sign($offset);
+    const x = [0, 92, 170, 220][depth] * side;
+    const angle = [0, 35, 74, 86][depth] * -side;
+    return `
+      z-index: ${5 - depth};
+      transform: translateX(calc(-50% + ${x}% + var(--drag, 0px)))
+        perspective(calc(var(--width) * 3)) rotateY(${angle}deg) scale(${1 - depth * .085});
+      opacity: ${$hidden ? 0 : [1, .88, .65][depth]};
+      pointer-events: ${$hidden ? "none" : "auto"};
+    `;
+  }}
+  ${Frame} {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #10243f38, transparent 95%);
+      opacity: ${({ $offset }) => $offset === 0 ? 0 : 1};
+      transform: scaleX(${({ $offset }) => $offset < 0 ? -1 : 1});
+      @media (prefers-reduced-motion: no-preference) { transition: opacity 500ms ease; }
+    }
+  }
+  &[aria-current] ${Frame} { box-shadow: 0 18px 40px -16px #14345642; }
+  &:focus-visible { outline: none; }
+  &:focus-visible ${Frame} { outline: 3px solid var(--site-accent); outline-offset: 5px; }
+  @media (hover: hover) {
+    &:not([aria-hidden=true]):hover { opacity: 1; }
+    &[aria-current]:hover ${Name} { color: var(--site-accent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 500ms cubic-bezier(.25,.1,.25,1), opacity 440ms ease;
+    [style*="--drag"] > & { transition: none; }
+  }
+  @media (max-width: 740px) {
+    &:not([aria-current]) :is(${Name}, ${Description}) { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      ${Name}, ${Description} { transition: opacity 280ms ease; }
+    }
+    ${Name} { margin-top: 20px; }
   }
 `;
 
-export const ManageButton = styled(WriteButton)`
-  ${buttonSecondary}
-  right: 64px;
-  width: 72px;
+export const SrOnly = styled.span`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+`;
+
+export const Retry = styled.button`
+  display: block;
+  cursor: pointer;
+  margin: 18px auto 0;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  color: var(--site-muted);
+  font-size: 13px;
 `;

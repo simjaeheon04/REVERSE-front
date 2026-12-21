@@ -70,9 +70,9 @@ const adminMenus = [
   },
   {
     category: "activity",
-    title: "프로젝트 운영 관리",
+    title: "프로젝트 갤러리 관리",
     description:
-      "전체 프로젝트 모집글을 조회하고 관리자 권한으로 강제 종료 또는 삭제를 처리합니다.",
+      "프로젝트 이미지와 소개, 만든 사람을 등록하고 수정하거나 삭제합니다.",
     path: "/admin/project-monitoring",
   },
   {

@@ -2,7 +2,6 @@ import { useLayoutEffect } from "react";
 import { matchPath, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import styled from "styled-components";
 import Header from "../components/common/header/Header";
-import { headerMenus } from "../components/common/header/headerData";
 import { useAuthStore } from "../stores/authStore";
 import { isAdminRole } from "../utils/admin";
 
@@ -27,12 +26,13 @@ export default function MainLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isLoading = useAuthStore((state) => state.isLoading);
   const isProfileLoading = useAuthStore((state) => state.isProfileLoading);
+  const userName = useAuthStore((state) => state.userName);
   const roleName = useAuthStore((state) => state.roleName);
   const logout = useAuthStore((state) => state.logout);
 
   useLayoutEffect(() => {
     if (navigationType === "POP" || hash) return;
-    if (pathname === "/recruit" || pathname === "/recruit/apply" ||
+    if (pathname.startsWith("/about/") || pathname === "/recruit" || pathname === "/recruit/apply" ||
         pathname === "/project" || matchPath("/project/:projectId", pathname)) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -48,29 +48,22 @@ export default function MainLayout() {
     }, 0);
   };
 
-  const handleAuthClick = async () => {
-    if (isAuthenticated) {
-      await logout();
-      navigate("/");
-      return;
-    }
-
-    navigate("/login");
+  const handleLogout = async () => {
+    await logout();
+    navigate("/");
   };
 
   return (
     <Layout>
       {!isAccountEntry && (
         <Header
-          menus={headerMenus}
           isHome={pathname === "/"}
-          loginText={isAuthenticated ? "LOGOUT" : "LOGIN"}
-          myPageText={isAuthenticated ? "MY PAGE" : undefined}
+          isAuthenticated={isAuthenticated}
+          userName={userName}
           loginDisabled={isLoading || isProfileLoading}
           canAccessAdmin={isAdminRole(roleName)}
           onLogoClick={handleLogoClick}
-          onMyPageClick={() => navigate("/mypage")}
-          onLoginClick={() => void handleAuthClick()}
+          onLogout={() => void handleLogout()}
         />
       )}
       <Outlet />

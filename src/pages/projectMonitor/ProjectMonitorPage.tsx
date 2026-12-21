@@ -1,10 +1,10 @@
 ﻿import { AxiosError } from "axios";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import * as S from "./ProjectMonitorPage.styles";
 import {
-  closeAdminProject,
-  deleteAdminProject,
-  getAdminProjects,
+  deleteProjectPost,
+  getProjects,
   type ProjectListItem,
   type ProjectListPage,
 } from "../../services/projectAPI";
@@ -38,16 +38,6 @@ const getApiErrorMessage = (error: unknown, fallback: string) => {
 const getSafeText = (value: unknown, fallback: string) =>
   typeof value === "string" && value.trim() ? value : fallback;
 
-const formatSchedules = (project: ProjectListItem) => {
-  if (!project.schedules.length) {
-    return "일정 없음";
-  }
-
-  return project.schedules
-    .map((schedule) => `${schedule.dayOfWeek} ${schedule.meetTime}`)
-    .join(", ");
-};
-
 export default function ProjectMonitorPage() {
   const [projectPage, setProjectPage] = useState<ProjectListPage>(initialPage);
   const [page, setPage] = useState(0);
@@ -69,11 +59,11 @@ export default function ProjectMonitorPage() {
       .sort((a, b) => a - b);
   }, [page, projectPage.totalPages]);
 
-  const loadProjects = async () => {
+  const loadProjects = useCallback(async () => {
     try {
       setIsLoading(true);
       setMessage(null);
-      const result = await getAdminProjects({ page, size: PAGE_SIZE });
+      const result = await getProjects({ page, size: PAGE_SIZE, sort: "projectId,desc" });
       setProjectPage(result);
     } catch (error) {
       console.error("[admin/project] list failed", error);
@@ -85,51 +75,30 @@ export default function ProjectMonitorPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [page]);
 
   useEffect(() => {
     void loadProjects();
-  }, [page]);
-
-  const handleCloseProject = async (project: ProjectListItem) => {
-    if (!window.confirm(`'${project.projectName}' 프로젝트를 강제 종료할까요?`)) {
-      return;
-    }
-
-    try {
-      setProcessingId(project.projectId);
-      setMessage(null);
-      const result = await closeAdminProject(project.projectId);
-      setMessage({
-        text: result.message || "프로젝트가 종료 처리되었습니다.",
-        type: "success",
-      });
-      await loadProjects();
-    } catch (error) {
-      console.error("[admin/project] close failed", error);
-      setMessage({
-        text: getApiErrorMessage(error, "프로젝트 종료 처리에 실패했습니다."),
-        type: "error",
-      });
-    } finally {
-      setProcessingId(null);
-    }
-  };
+  }, [loadProjects]);
 
   const handleDeleteProject = async (project: ProjectListItem) => {
-    if (!window.confirm(`'${project.projectName}' 프로젝트를 강제 삭제할까요?`)) {
+    if (!window.confirm(`'${project.projectName}' 프로젝트를 삭제할까요?`)) {
       return;
     }
 
     try {
       setProcessingId(project.projectId);
       setMessage(null);
-      const result = await deleteAdminProject(project.projectId);
-      setMessage({
-        text: result.message || "프로젝트가 삭제 처리되었습니다.",
-        type: "success",
-      });
-      await loadProjects();
+      const result = await deleteProjectPost(project.projectId);
+      if (!result.success) {
+        setMessage({ text: result.message || "프로젝트를 삭제하지 못했습니다.", type: "error" });
+        return;
+      }
+      if (projectPage.content.length === 1 && page > 0) {
+        setPage(page - 1);
+      } else {
+        await loadProjects();
+      }
     } catch (error) {
       console.error("[admin/project] delete failed", error);
       setMessage({
@@ -146,9 +115,9 @@ export default function ProjectMonitorPage() {
       <S.Shell>
         <S.Header>
           <S.Eyebrow>PROJECT ADMIN</S.Eyebrow>
-          <S.Title>프로젝트 운영 관리</S.Title>
+          <S.Title>프로젝트 갤러리 관리</S.Title>
           <S.Description>
-            전체 프로젝트 모집글을 모니터링하고, 필요 시 관리자가 강제 종료 또는 삭제할 수 있습니다.
+            프로젝트 갤러리에 공개할 이미지와 소개, 만든 사람을 관리합니다.
           </S.Description>
         </S.Header>
 
@@ -160,9 +129,12 @@ export default function ProjectMonitorPage() {
                 총 {projectPage.totalElements}개 · {projectPage.pageNumber + 1} / {Math.max(projectPage.totalPages, 1)} 페이지
               </S.CardText>
             </div>
-            <S.SecondaryButton type="button" onClick={() => void loadProjects()} disabled={isLoading}>
-              {isLoading ? "불러오는 중..." : "새로고침"}
-            </S.SecondaryButton>
+            <S.ButtonRow>
+              <S.SecondaryButton type="button" onClick={() => void loadProjects()} disabled={isLoading}>
+                {isLoading ? "불러오는 중..." : "새로고침"}
+              </S.SecondaryButton>
+              <S.PrimaryButton as={Link} to="/admin/project/write">프로젝트 작성</S.PrimaryButton>
+            </S.ButtonRow>
           </S.Toolbar>
 
           {message ? <S.StatusText $error={message.type === "error"}>{message.text}</S.StatusText> : null}
@@ -172,26 +144,22 @@ export default function ProjectMonitorPage() {
               <tr>
                 <th>ID</th>
                 <th>프로젝트명</th>
-                <th>팀장</th>
-                <th>상태</th>
-                <th>인원</th>
-                <th>일정</th>
+                <th>만든 사람</th>
                 <th>관리</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={7}>프로젝트 목록을 불러오는 중입니다.</td>
+                  <td colSpan={4}>프로젝트 목록을 불러오는 중입니다.</td>
                 </tr>
               ) : projectPage.content.length === 0 ? (
                 <tr>
-                  <td colSpan={7}>등록된 프로젝트가 없습니다.</td>
+                  <td colSpan={4}>등록된 프로젝트가 없습니다.</td>
                 </tr>
               ) : (
                 projectPage.content.map((project) => {
                   const isProcessing = processingId === project.projectId;
-                  const isClosed = project.status === "CLOSED" || project.status === "INACTIVE";
 
                   return (
                     <tr key={project.projectId}>
@@ -200,25 +168,18 @@ export default function ProjectMonitorPage() {
                         <S.ProjectName>{getSafeText(project.projectName, "제목 없음")}</S.ProjectName>
                         <S.ProjectDescription>{getSafeText(project.description, "설명 없음")}</S.ProjectDescription>
                       </td>
-                      <td>{getSafeText(project.leaderName || project.leaderId, "정보 없음")}</td>
-                      <td><S.StatusBadge>{project.status || "ACTIVE"}</S.StatusBadge></td>
-                      <td>{project.memberCount}</td>
-                      <td>{formatSchedules(project)}</td>
+                      <td>{project.makers.join(", ") || "—"}</td>
                       <td>
                         <S.ActionGroup>
-                          <S.SecondaryButton
-                            type="button"
-                            onClick={() => void handleCloseProject(project)}
-                            disabled={isProcessing || isClosed}
-                          >
-                            종료
+                          <S.SecondaryButton as={Link} to={`/admin/project/${project.projectId}/edit`}>
+                            수정
                           </S.SecondaryButton>
                           <S.DangerButton
                             type="button"
                             onClick={() => void handleDeleteProject(project)}
-                            disabled={isProcessing}
+                            disabled={processingId !== null}
                           >
-                            삭제
+                            {isProcessing ? "삭제 중…" : "삭제"}
                           </S.DangerButton>
                         </S.ActionGroup>
                       </td>

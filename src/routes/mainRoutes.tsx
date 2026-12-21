@@ -1,3 +1,6 @@
+import { Navigate } from "react-router-dom";
+import GuidelinesPage from "../pages/About/GuidelinesPage";
+import TeamPage from "../pages/About/TeamPage";
 import BoardDetailPage from "../pages/BoardDetailPage/BoardDetailPage";
 import BoardWritePage from "../pages/BoardWritePage/BoardWritePage";
 import CalendarPage from "../pages/CalendarPage";
@@ -14,9 +17,7 @@ import PostManagementPage from "../pages/PostManagementPage/PostManagementPage";
 import ProjectApplyCompletePage from "../pages/ProjectApplyCompletePage/ProjectApplyCompletePage";
 import ProjectApplyPage from "../pages/ProjectApplyPage/ProjectApplyPage";
 import ProjectDetailPage from "../pages/ProjectDetailPage/ProjectDetailPage";
-import ProjectManagementPage from "../pages/ProjectManagementPage/ProjectManagementPage";
 import ProjectPage from "../pages/ProjectPage/ProjectPage";
-import ProjectWritePage from "../pages/ProjectWritePage/ProjectWritePage";
 import RecruitApplyCompletePage from "../pages/RecruitApplyCompletePage/RecruitApplyCompletePage";
 import RecruitApplyPage from "../pages/RecruitApplyPage/RecruitApplyPage";
 import RecruitPage from "../pages/RecruitPage/RecruitPage";
@@ -35,6 +36,8 @@ import AuthRouteGuard from "./AuthRouteGuard";
 import MemberRouteGuard from "./MemberRouteGuard";
 
 export const mainRoutes = [
+  { path: "/about/team", element: <TeamPage /> },
+  { path: "/about/guidelines", element: <GuidelinesPage /> },
   {
     path: "/",
     element: <HomePage />,
@@ -53,15 +56,11 @@ export const mainRoutes = [
   },
   {
     path: "/project/write",
-    element: (
-      <AuthRouteGuard>
-        <ProjectWritePage />
-      </AuthRouteGuard>
-    ),
+    element: <Navigate replace to="/project" />,
   },
   {
     path: "/project/manage",
-    element: <ProjectManagementPage />,
+    element: <Navigate replace to="/admin/project-monitoring" />,
   },
   {
     path: "/project/:projectId",

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { buttonDanger, buttonIcon, buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
+import { buttonDanger, buttonIcon, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.section`
   min-height: calc(100vh - 70px);
@@ -37,17 +37,10 @@ export const HeroText = styled.p`
 `;
 
 export const SummaryBar = styled.div`
-  display: grid;
-  grid-template-columns: 1fr minmax(230px, 300px);
-  align-items: stretch;
   margin-top: 34px;
   border-radius: 22px;
   overflow: hidden;
   background: var(--site-surface);
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-  }
 `;
 
 export const SummaryItem = styled.div`
@@ -56,12 +49,6 @@ export const SummaryItem = styled.div`
   gap: 18px;
   min-height: 74px;
   padding: 0 30px;
-  border-right: 1px solid var(--site-border);
-
-  @media (max-width: 760px) {
-    border-right: none;
-    border-bottom: 1px solid var(--site-border);
-  }
 `;
 
 export const SummaryIcon = styled.img`
@@ -87,24 +74,6 @@ export const SummaryLabel = styled.span`
   color: var(--site-text);
   font-size: 13px;
   font-weight: 700;
-`;
-
-export const SummaryAction = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 22px;
-`;
-
-export const WriteActionButton = styled.button`
-  ${buttonPrimary}
-  width: 100%;
-`;
-
-export const WriteActionIcon = styled.img`
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
 `;
 
 export const SectionHeader = styled.div`

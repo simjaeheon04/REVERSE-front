@@ -7,6 +7,7 @@ import MyPageManagePage from "../pages/myPageManage/MyPageManagePage";
 import NoticeManagePage from "../pages/noticeManage/NoticeManagePage";
 import OfficerManagePage from "../pages/officerManage/OfficerManagePage";
 import ProjectManagePage from "../pages/projectManage/ProjectManagePage";
+import ProjectWritePage, { ProjectEditPage } from "../pages/ProjectWritePage/ProjectWritePage";
 import ProjectMonitorPage from "../pages/projectMonitor/ProjectMonitorPage";
 import RecruitApplicationManagePage from "../pages/recruitApplicationManage/RecruitApplicationManagePage";
 import RecruitManagePage from "../pages/recruitManage/RecruitManagePage";
@@ -54,6 +55,22 @@ export const adminRoutes = [
     element: (
       <AdminRouteGuard>
         <ProjectManagePage />
+      </AdminRouteGuard>
+    ),
+  },
+  {
+    path: "/admin/project/write",
+    element: (
+      <AdminRouteGuard>
+        <ProjectWritePage />
+      </AdminRouteGuard>
+    ),
+  },
+  {
+    path: "/admin/project/:projectId/edit",
+    element: (
+      <AdminRouteGuard>
+        <ProjectEditPage />
       </AdminRouteGuard>
     ),
   },

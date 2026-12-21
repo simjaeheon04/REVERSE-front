@@ -7,6 +7,7 @@ const PROJECT_LIMIT = 6;
 export type ShowcaseProject = Pick<ProjectListItem, "projectName" | "photoUrl" | "description" | "goal"> & {
   projectId: number | null;
   platform?: "APP" | "WEB";
+  makers?: string[];
 };
 
 export function useHomeContent() {

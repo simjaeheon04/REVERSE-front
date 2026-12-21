@@ -11,6 +11,7 @@ type ApiProjectSchedule = {
 };
 
 type ApiProjectPost = {
+  makers?: string[];
   projectId: number;
   projectName: string;
   leaderId: string;
@@ -54,6 +55,7 @@ export type ProjectSchedule = {
 };
 
 export type ProjectListItem = {
+  makers: string[];
   id: number;
   projectId: number;
   projectName: string;
@@ -95,33 +97,17 @@ type ProjectApplyResponse = {
   message: string;
 };
 
-export type ProjectCreateSchedule = {
-  dayOfWeek: number;
-  meetTime: string;
-};
-
-export type ProjectCreatePayload = {
+export type ProjectContent = {
   projectName: string;
-  leaderId?: string;
-  leaderName?: string;
-  photoUrl?: string;
   description: string;
-  goal: string;
-  location: string;
-  notice: string;
-  status: ProjectStatus;
-  schedules: ProjectCreateSchedule[];
+  photoUrl: string;
+  makers: string[];
 };
 
 type ProjectCreateResponse = {
   success: boolean;
   projectId: number;
   message: string;
-};
-
-export type ProjectUpdatePayload = ProjectCreatePayload & {
-  leaderId?: string;
-  leaderName?: string;
 };
 
 type ProjectMutationResponse = {
@@ -135,6 +121,9 @@ export type ProjectManagementList = ProjectListPage & {
 };
 
 const normalizeProject = (project: ApiProjectPost): ProjectListItem => ({
+  makers: Array.isArray(project.makers)
+    ? project.makers.filter((name) => typeof name === "string" && name.trim().length > 0)
+    : [],
   id: project.projectId,
   projectId: project.projectId,
   projectName: project.projectName ?? "",
@@ -250,7 +239,7 @@ export const applyProject = async (
 };
 
 export const createProjectPost = async (
-  payload: ProjectCreatePayload
+  payload: ProjectContent
 ): Promise<ProjectCreateResponse> => {
   const response = await axiosInstance.post<ProjectCreateResponse>(
     "/api/projects",
@@ -267,7 +256,7 @@ export const createProjectPost = async (
 
 export const updateProjectPost = async (
   projectId: number | string,
-  payload: ProjectUpdatePayload
+  payload: ProjectContent
 ): Promise<ProjectMutationResponse> => {
   const response = await axiosInstance.put<ProjectMutationResponse>(
     `/api/projects/${projectId}`,
@@ -292,48 +281,13 @@ export const deleteProjectPost = async (
   return response.data;
 };
 
-export const getAdminProjects = async (
-  params: ProjectListParams = {}
-): Promise<ProjectListPage> => {
-  const response = await axiosInstance.get<ApiProjectPage>("/api/admin/projects", {
-    params: {
-      page: params.page ?? 0,
-      size: params.size ?? 10,
-    },
-  });
-
-  const payload = response.data;
-
-  return {
-    content: Array.isArray(payload.content) ? payload.content.map(normalizeProject) : [],
-    pageNumber: payload.pageable?.pageNumber ?? params.page ?? 0,
-    pageSize: payload.pageable?.pageSize ?? params.size ?? 10,
-    totalPages: payload.totalPages ?? 0,
-    totalElements: payload.totalElements ?? 0,
-    last: Boolean(payload.last),
-  };
-};
-
-export const closeAdminProject = async (
-  projectId: number | string
-): Promise<ProjectMutationResponse> => {
-  const response = await axiosInstance.patch<ProjectMutationResponse>(
-    `/api/admin/projects/${projectId}/close`,
-    {}
-  );
-
-  return response.data;
-};
-
-export const deleteAdminProject = async (
-  projectId: number | string
-): Promise<ProjectMutationResponse> => {
-  const response = await axiosInstance.delete<ProjectMutationResponse>(
-    `/api/admin/projects/${projectId}`
-  );
-
-  return response.data;
-};
+export async function uploadProjectCover(file: File): Promise<string> {
+  const body = new FormData();
+  body.append("file", file);
+  const { data } = await axiosInstance.post<{ photoUrl: string }>("/api/projects/image", body);
+  if (!data.photoUrl?.trim()) throw new Error("이미지 주소를 받지 못했습니다.");
+  return data.photoUrl;
+}
 
 export interface ClubProject {
   projectId: number;

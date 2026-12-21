@@ -1,212 +1,99 @@
+import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { buttonPrimary, buttonSecondary } from "../../styles/buttonStyles";
+import { buttonPrimary, buttonQuiet, buttonSecondary } from "../../styles/buttonStyles";
 
 export const Page = styled.main`
-  min-height: calc(100vh - 70px);
-  padding: 58px 24px 78px;
-  background: var(--site-background);
-  color: var(--site-text);
-`;
-
-export const Inner = styled.div`
-  width: min(100%, 920px);
   margin: 0 auto;
-`;
-
-export const Hero = styled.header`
-  text-align: center;
+  max-width: var(--site-shell);
+  padding: clamp(36px, 5vw, 64px) var(--site-gutter) 88px;
+  line-height: 1.5;
 `;
 
 export const Title = styled.h1`
-  margin: 0;
-  color: var(--site-text);
-  font-size: clamp(48px, 7vw, 74px);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -.04em;
+  margin-bottom: 36px;
 `;
 
-export const SectionTitle = styled.h2`
-  position: relative;
-  width: fit-content;
-  margin: 46px 0 12px;
-  color: var(--site-text);
-  font-size: 30px;
-  font-weight: 900;
-  line-height: 1;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: -48px;
-    bottom: -10px;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.82);
-  }
-`;
-
-export const Form = styled.form`
-  padding: 42px 34px 48px;
-  border: 2px solid var(--site-border);
-  border-radius: 6px;
-  background: var(--site-highlight);
-  box-sizing: border-box;
-`;
-
-export const Row = styled.div`
+export const Columns = styled.div`
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
   align-items: start;
-  margin-bottom: 28px;
+  gap: clamp(36px, 7vw, 100px);
+  @media (max-width: 800px) { grid-template-columns: minmax(0, 1fr); }
+`;
 
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-    gap: 10px;
+export const Fields = styled.fieldset`
+  min-width: 0;
+  border: none;
+  display: grid;
+  gap: 24px;
+
+  > div { min-width: 0; }
+  > div > label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  small { font-weight: 400; color: var(--site-muted); }
+  input:not([type=file]), textarea {
+    display: block;
+    padding: 12px 14px;
+    width: 100%;
+    border-radius: 9px;
+    border: 1px solid var(--site-border);
+    background: var(--site-panel);
+    color: var(--site-text);
+    font-size: 16px;
+    line-height: 1.55;
+    resize: vertical;
+    &::placeholder { color: var(--site-muted); font-size: 14px; }
   }
 `;
 
-export const Label = styled.label`
-  color: var(--site-text);
-  font-size: 15px;
-  font-weight: 900;
-  line-height: 1.4;
-`;
-
-export const Input = styled.input`
-  width: min(100%, 520px);
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  outline: none;
-  background: var(--site-surface);
-  color: var(--site-text);
-  font-size: 14px;
-  font-weight: 600;
-  box-sizing: border-box;
-
-  &::placeholder {
-    color: var(--site-muted);
-  }
-
-  &:focus {
-    border-color: var(--site-text);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.11);
-  }
-`;
-
-export const Textarea = styled.textarea`
-  width: min(100%, 520px);
-  min-height: 92px;
-  padding: 12px 14px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  outline: none;
-  resize: vertical;
-  background: var(--site-surface);
-  color: var(--site-text);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-  box-sizing: border-box;
-
-  &::placeholder {
-    color: var(--site-muted);
-  }
-
-  &:focus {
-    border-color: var(--site-text);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.11);
-  }
-`;
-
-export const FileControl = styled.div`
+export const Upload = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 38px;
-`;
-
-export const FileButton = styled.label`
-  ${buttonSecondary}
-  min-width: 132px;
-
-  input {
-    display: none;
+  label {
+    ${buttonSecondary}
+    position: relative;
+    flex-shrink: 0;
+    background: var(--site-panel);
+    &:focus-within { outline: 2px solid var(--site-accent); outline-offset: 3px; }
   }
-`;
-
-export const FileName = styled.span`
-  min-width: 0;
-  color: var(--site-muted);
-  font-size: 13px;
-  font-weight: 600;
-`;
-
-export const SelectRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-`;
-
-export const Select = styled.select`
-  width: 124px;
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--site-border);
-  border-radius: 4px;
-  outline: none;
-  background: var(--site-surface);
-  color: var(--site-text);
-  font-size: 13px;
-  font-weight: 700;
-
-  option {
-    color: #20242c;
+  input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  span {
+    font-size: 13px;
+    color: var(--site-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
+  button { ${buttonQuiet} flex-shrink: 0; margin-left: auto; }
 `;
 
-export const Message = styled.p<{ $type: "error" | "success" }>`
-  margin: 10px 0 0 160px;
-  color: ${({ $type }) => ($type === "success" ? "var(--site-accent)" : "var(--site-error)")};
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.5;
-
-  @media (max-width: 640px) {
-    margin-left: 0;
-  }
+export const ErrorText = styled.p`
+  color: var(--site-error);
+  font-size: 14px;
 `;
+
+export const Back = styled(Link)`${buttonSecondary}`;
 
 export const Actions = styled.div`
   display: flex;
   justify-content: flex-end;
-  gap: 28px;
-  margin-top: 46px;
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-    gap: 12px;
-  }
+  gap: 10px;
+  button { ${buttonPrimary} }
 `;
 
-export const PrimaryButton = styled.button`
-  ${buttonPrimary}
-  width: 280px;
-
-
-  @media (max-width: 640px) {
-    width: 100%;
-  }
-`;
-
-export const SecondaryButton = styled.button`
-  ${buttonSecondary}
-  width: 124px;
-
-  @media (max-width: 640px) {
-    width: 100%;
-  }
+export const Preview = styled.aside`
+  max-width: 510px;
+  width: 100%;
+  justify-self: center;
+  > h2 { margin-bottom: 12px; font-size: 15px; font-weight: 650; }
+  article { box-shadow: 0 12px 44px rgb(25 54 85 / 9%); }
+  @media (min-width: 801px) { position: sticky; top: 100px; }
 `;

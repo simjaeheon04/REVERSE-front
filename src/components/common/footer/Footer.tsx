@@ -1,8 +1,10 @@
+import { aboutLinks } from "../header/headerData";
 import { clubContacts, instagramUrl } from "../../../constants/clubContact";
 import { SiteWordmark } from "../SiteWordmark";
 import * as S from "./Footer.styles";
 
 const footerMenus = [
+  ...aboutLinks.map(({ label, path }) => ({ label, href: path })),
   { label: "Projects", href: "/#project-intro" },
   { label: "Activities", href: "/#activities" },
   { label: "모집 신청", href: "/#recruitment" },
